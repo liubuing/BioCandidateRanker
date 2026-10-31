@@ -1,0 +1,171 @@
+compound_id,name,pubchem_cid,smiles,n_carbon,class,has_bio_manufacturing,source_database
+225,Thaumatin,1151816,OC(=O)CCCCCCCC\C=C\C=O,12,Fatty Acyls,0,FooDB
+325,Undecanoic acid,8180,CCCCCCCCCCC(O)=O,11,Fatty Acyls,0,FooDB
+570,(E)-2-Octenoic acid,5282714,CCCCC\C=C/C(O)=O,8,Fatty Acyls,0,FooDB
+614,Lactobionic acid,7314,C([C@@H]1[C@@H]([C@@H]([C@H]([C@@H](O1)O[C@H]([C@@H](CO)O)[C@@H]([C@H](C(=O)O)O)O)O)O)O)O,12,Fatty Acyls,1,FooDB
+647,Maltobionic acid,6452827,C([C@@H]1[C@H]([C@@H]([C@H]([C@@H](O1)O[C@H]([C@@H](CO)O)[C@@H]([C@H](C(=O)O)O)O)O)O)O)O,12,Fatty Acyls,1,FooDB
+853,2-Hydroxycampholonic acid,85643153,CC1(C)C(CC(O)=O)CC(=O)C1(C)O,10,Prenol lipids,0,FooDB
+854,alpha-Campholonic acid,57455196,CC1C(=O)CC(CC(O)=O)C1(C)C,10,Prenol lipids,0,FooDB
+858,Isoketocamphoric acid,157009760,CC(=O)C(C)(C)C(CC(O)=O)CC(O)=O,10,Fatty Acyls,0,FooDB
+1364,xi-2-Ethylheptanoic acid,18648,CCCCCC(CC)C(O)=O,9,Fatty Acyls,0,FooDB
+1818,"2,4,6-Octatriynoic acid",20795042,CC#CC#CC#CC(O)=O,8,Fatty Acyls,0,FooDB
+1841,3-Decenoic acid,5312350,CCCCCC\C=C/CC(O)=O,10,Fatty Acyls,0,FooDB
+1842,4-Decenoic acid,439957,CCCCC\C=C/CCC(O)=O,10,Fatty Acyls,0,FooDB
+1843,9-Decenoic acid,61743,OC(=O)CCCCCCCC=C,10,Fatty Acyls,0,FooDB
+1860,Dodecanoic acid,3893,CCCCCCCCCCCC(O)=O,12,Fatty Acyls,1,FooDB
+1902,(Z)-3-Methyl-3-decenoic acid,129711116,CCCCCC\C=C(\C)CC(O)=O,11,Fatty Acyls,0,FooDB
+1903,(Z)-3-Methyl-4-decenoic acid,131751127,CCCCC\C=C/C(C)CC(O)=O,11,Fatty Acyls,0,FooDB
+2042,2-Ethylhexanoic acid,8697,CCCCC(CC)C(O)=O,8,Fatty Acyls,0,FooDB
+2079,Nonanoic acid,8158,CCCCCCCCC(O)=O,9,Fatty Acyls,0,FooDB
+2086,2-Nonenoic acid,97730,CCCCCC\C=C/C(O)=O,9,Fatty Acyls,0,FooDB
+2103,Octanoic acid,379,CCCCCCCC(O)=O,8,Fatty Acyls,1,FooDB
+2106,Octanedioic acid,10457,OC(=O)CCCCCCC(O)=O,8,Fatty Acyls,0,FooDB
+2209,Cyclohexaneacetic acid,21363,OC(=O)CC1CCCCC1,8,Carboxylic acids and derivatives,0,FooDB
+2703,Oct-trans-2-enoic acid,5282714,CCCCC\C=C\C(O)=O,8,Fatty Acyls,0,FooDB
+2965,Aldobionic acid,70680285,O[C@@H]1O[C@H](CO[C@@H]2O[C@@H]([C@@H](O)[C@H](O)[C@H]2O)C(O)=O)[C@H](O)[C@H](O)[C@H]1O,12,Organooxygen compounds,0,FooDB
+2988,Dodecadienoic acid,5312382,CCCCCCC/C=C/C=C/C(=O)O,12,Fatty Acyls,0,FooDB
+2989,Dodecatrienoic acid,87558245,CCCCCC=CC=CC=CC(O)=O,12,Fatty Acyls,0,FooDB
+3028,Isocapric acid,111470,CC(C)CCCCCCC(O)=O,10,Fatty Acyls,0,FooDB
+3184,Neric acid,5275520,CC(=CCC/C(=C/C(=O)O)/C)C,10,Prenol lipids,1,FooDB
+3320,Hex-3-en-1-yl acetate,5282718,CC\C=C/CCCC(O)=O,8,Fatty Acyls,0,FooDB
+3504,9-Hydroxynonanoic acid,138052,OCCCCCCCCC(O)=O,9,Hydroxy acids and derivatives,0,FooDB
+3737,Neodecanoic acid,33503,CCC(C)(CCC(C)C)C(O)=O,10,Fatty Acyls,0,FooDB
+3817,R-2-Hydroxy-3-methylbutanoic acid 3-Methylbutanoyl,22922043,CC(C)CC(=O)OC(C(C)C)C(O)=O,10,Fatty Acyls,0,FooDB
+3858,(±)-4-Methyloctanoic acid,62089,CCCCC(C)CCC(O)=O,9,Fatty Acyls,0,FooDB
+3888,2-Methylheptanoic acid,14475,CCCCCC(C)C(O)=O,8,Fatty Acyls,0,FooDB
+3889,6-Methylheptanoic acid,90716,CC(C)CCCCC(O)=O,8,Fatty Acyls,0,FooDB
+4355,11-Dodecenoic acid,125207,OC(=O)CCCCCCCCCC=C,12,Fatty Acyls,0,FooDB
+4449,3-Isopropenylpentanedioic acid,71586903,CC(=C)C(CC(O)=O)CC(O)=O,8,Fatty Acyls,0,FooDB
+4451,Isopropyl citrate,61986,CC(C)O.CC(=O)CC(O)(CC(O)=O)C(O)=O,10,Keto acids and derivatives,0,FooDB
+4505,Monoglyceride citrate,3033853,OCC(O)COC(=O)CC(O)(CC(O)=O)C(O)=O,9,Carboxylic acids and derivatives,0,FooDB
+4512,3-Octenoic acid,5282716,CCCC/C=C/CC(=O)O,8,Fatty Acyls,0,FooDB
+4897,Sedanonic acid,12367058,CCCCC(=O)C1CCCC=C1C(O)=O,12,Keto acids and derivatives,0,FooDB
+4948,(R)-3-Hydroxyoctanoic acid,5312861,[H][C@@](O)(CCCCC)CC(O)=O,8,Hydroxy acids and derivatives,0,FooDB
+5116,(Z)-3-(1-Formyl-1-propenyl)pentanedioic acid,22394751,C\C=C(/C=O)C(CC(O)=O)CC(O)=O,9,Fatty Acyls,0,FooDB
+5117,3-(1-Hydroxymethyl-1-propenyl)pentanedioic acid,101414422,C\C=C(/CO)C(CC(O)=O)CC(O)=O,9,Fatty Acyls,0,FooDB
+5238,9-Hydroxydecanoic acid,4575239,CC(O)CCCCCCCC(O)=O,10,Hydroxy acids and derivatives,0,FooDB
+5286,6-Epi-7-isocucurbic acid,6123064,CC\C=C\CC1C(O)CCC1CC(O)=O,12,Fatty Acyls,0,FooDB
+5680,Dihydrojasmonic acid,107126,CCCCCC1C(CC(O)=O)CCC1=O,12,Fatty Acyls,0,FooDB
+5811,Undecylenic acid,5634,OC(=O)CCCCCCCCC=C,11,Fatty Acyls,1,FooDB
+5969,Decanoic acid,2969,CCCCCCCCCC(O)=O,10,Fatty Acyls,1,FooDB
+6126,Azelaic acid,2266,OC(=O)CCCCCCCC(O)=O,9,Fatty Acyls,1,FooDB
+6294,"(2E,4E)-2,7-Dimethyl-2,4-octadienedioic acid",10954516,CC(C\C=C\C=C(/C)C(O)=O)C(O)=O,10,Fatty Acyls,0,FooDB
+6754,9-Methyldecanoic acid,5312289,CC(C)CCCCCCCC(O)=O,11,Fatty Acyls,0,FooDB
+6788,(±)-Camphoric acid,21491,CC1(C)C(CCC1(C)C(O)=O)C(O)=O,10,Carboxylic acids and derivatives,0,FooDB
+6996,Perillic acid,1256,CC(=C)C1CCC(=CC1)C(O)=O,10,Prenol lipids,1,FooDB
+7185,(±)-4-Methylnonanoic acid,62003,CCCCCC(C)CCC(O)=O,10,Fatty Acyls,0,FooDB
+7247,xi-3-Nonenoic acid,5312587,[H]\C(CCCCC)=C(/[H])CC(O)=O,9,Fatty Acyls,0,FooDB
+7259,alpha-Teresantalic acid,5321816,CC12C3CC(CC13)C2(C)C(O)=O,10,Prenol lipids,0,FooDB
+7317,"(1R,2R,3S,1'R)-Nepetalinic acid",15560389,CC(C1CCC(C)C1C(O)=O)C(O)=O,10,Prenol lipids,0,FooDB
+7501,"(E)-2,6-Dimethyl-2,5-heptadienoic acid",15885837,CC(C)=CC\C=C(/C)C(O)=O,9,Fatty Acyls,0,FooDB
+7610,"2,4,7-Decatrienoic acid",18916326,CC\C=C\C\C=C\C=C\C(O)=O,10,Fatty Acyls,0,FooDB
+8266,Citronellic acid,10402,CC(CCC=C(C)C)CC(O)=O,10,Prenol lipids,0,FooDB
+8535,Genipic acid,5317549,OC1OCC2=C1C(CC(O)=O)CC2,9,Dihydrofurans,0,FooDB
+8594,(1'R)-Nepetalic acid,12313272,CC(C=O)C1CCC(C)C1C(O)=O,10,Prenol lipids,0,FooDB
+8613,4-Ethyloctanoic acid,6997351,CCCCC(CC)CCC(O)=O,10,Fatty Acyls,0,FooDB
+9077,Jasmonic acid,5281166,CC\C=C/C[C@@H]1[C@@H](CC(O)=O)CCC1=O,12,Fatty Acyls,0,FooDB
+9210,Croscarmellose,24748,CC(O)=O.OCC(O)C(O)C(O)C(O)C=O,8,Organooxygen compounds,0,FooDB
+9228,Matsutakic acid A,10584182,CCCCCC#CC(O)C(O)C(O)=O,10,Hydroxy acids and derivatives,0,FooDB
+9330,Norecasantalic acid,100966488,CC12C3CC(CC13)C2(C)CC(O)=O,11,Prenol lipids,0,FooDB
+9523,Oleuropeic acid,188320,CC(C)([C@H]1CCC(=CC1)C(=O)O)O,10,Prenol lipids,0,FooDB
+9524,(S)-Oleuropeic acid,12313716,CC(C)(O)C1CCC(=CC1)C(O)=O,10,Prenol lipids,0,FooDB
+9704,4-Isopropyl-3-cyclohexene-1-carboxylic acid,62117,CC(C)C1=CCC(CC1)C(O)=O,10,Prenol lipids,0,FooDB
+9915,2-Decenoic acid,5282724,CCCCCCC\C=C\C(O)=O,10,Fatty Acyls,0,FooDB
+10718,1-Isopropyl citrate,9816081,CC(C)OC(=O)CC(O)(CC(O)=O)C(O)=O,9,Carboxylic acids and derivatives,0,FooDB
+10719,2-Isopropyl citrate,57483158,CC(C)OC(=O)C(O)(CC(O)=O)CC(O)=O,9,Carboxylic acids and derivatives,0,FooDB
+10770,Genipinic acid,5317551,COC(=O)C(C1CCC2=C1C(O)OC2)C(O)=O,11,Carboxylic acids and derivatives,0,FooDB
+10886,xi-8-Methyldecanoic acid,21813,CCC(C)CCCCCCC(O)=O,11,Fatty Acyls,0,FooDB
+11676,"(E)-10-Hydroxy-2-decene-4,6-diynoic acid",101411738,OCCCC#CC#C\C=C\C(O)=O,10,Fatty Acyls,0,FooDB
+11855,Elenaic acid,188234,COC(=O)C1=COC(C)C(C=O)C1CC(O)=O,11,Carboxylic acids and derivatives,0,FooDB
+12283,(E)-10-Hydroxy-8-decenoic acid,5312741,OC\C=C\CCCCCCC(O)=O,10,Hydroxy acids and derivatives,0,FooDB
+12405,4-Formyl-3-(formylmethyl)-4-hexenoic acid,59561170,C\C=C(\C=O)C(CC=O)CC(O)=O,9,Fatty Acyls,0,FooDB
+12480,a-L-threo-4-Hex-4-enopyranuronosyl-D-galacturonic acid,3390357,OC1OC(C(OC2OC(=CC(O)C2O)C(O)=O)C(O)C1O)C(O)=O,12,Organooxygen compounds,0,FooDB
+12481,4-O-alpha-D-Galactopyranuronosyl-D-galacturonic acid,439694,[C@@H]1([C@H]([C@H](O[C@@H]([C@@H]1O)O[C@@H]2[C@@H]([C@H](C(O[C@@H]2C(=O)O)O)O)O)C(=O)O)O)O,12,Organooxygen compounds,0,FooDB
+12482,2-O-beta-D-Glucopyranuronosyl-D-mannose,73812535,OCC1OC(O)C(OC2OC(C(O)C(O)C2O)C(O)=O)C(O)C1O,12,Organooxygen compounds,0,FooDB
+12483,3-O-alpha-D-Glucopyranuronosyl-D-xylose,131752710,OCC1OC(O)C(O)C1OC1OC(C(O)C(O)C1O)C(O)=O,11,Organooxygen compounds,0,FooDB
+12485,4-O-(4-O-Methyl-alpha-D-glucopyranuronosyl)-L-arabinose,131752711,COC1C(O)C(O)C(OC2COC(O)C(O)C2O)OC1C(O)=O,12,Organooxygen compounds,0,FooDB
+12486,4-O-alpha-D-Galactopyranuronosyl-D-galactose,12302641,OCC1OC(O)C(O)C(O)C1OC1OC(C(O)C(O)C1O)C(O)=O,12,Organooxygen compounds,0,FooDB
+12487,3-O-beta-D-Galactopyranuronosyl-D-galactose,13915951,OCC1OC(O)C(O)C(OC2OC(C(O)C(O)C2O)C(O)=O)C1O,12,Organooxygen compounds,0,FooDB
+12535,5-Decenoic acid,5362593,CCCC\C=C\CCCC(O)=O,10,Fatty Acyls,0,FooDB
+12560,4E-Octenoic acid,6433715,CCC\C=C\CCC(O)=O,8,Fatty Acyls,0,FooDB
+12655,3-O-(4-O-Methyl-a-D-glucopyranuronosyl)-L-arabinose,131752744,COC1C(O)C(O)C(OC2C(CO)OC(O)C2O)OC1C(O)=O,12,Organooxygen compounds,0,FooDB
+12656,4-O-beta-D-Glucopyranuronosyl-L-fucose,131752745,CC1OC(O)C(O)C(O)C1OC1OC(C(O)C(O)C1O)C(O)=O,12,Organooxygen compounds,0,FooDB
+12948,2-O-a-D-Galactopyranuronosyl-L-rhamnose,73215065,CC1OC(O)C(OC2OC(C(O)C(O)C2O)C(O)=O)C(O)C1O,12,Organooxygen compounds,0,FooDB
+12959,xi-5-Hydroxydodecanoic acid,24520,CCCCCCCC(O)CCCC(O)=O,12,Fatty Acyls,0,FooDB
+13068,Ethyl aconitate,25088425,CCOC(=O)\C=C(\CC(O)=O)C(O)=O,8,Carboxylic acids and derivatives,0,FooDB
+13128,xi-5-Hydroxydecanoic acid,1825,CCCCCC(O)CCCC(O)=O,10,Fatty Acyls,0,FooDB
+13550,7-Epi-12-hydroxyjasmonic acid,6443968,OCC\C=C/C[C@H]1[C@@H](CC(O)=O)CCC1=O,12,Fatty Acyls,0,FooDB
+13585,Aldobiouronic acid D3,5492235,C([C@H]([C@@H]([C@H](C=O)O[C@@H]1[C@@H]([C@H]([C@@H]([C@H](O1)C(=O)O)O)O)O)O)O)O,11,Organooxygen compounds,0,FooDB
+13746,(E)-10-Oxo-8-decenoic acid,12431569,OC(=O)CCCCCC\C=C\C=O,10,Fatty Acyls,0,FooDB
+13889,6-Decenoic acid,5362594,CCC\C=C\CCCCC(O)=O,10,Fatty Acyls,0,FooDB
+13977,Lepidimoic acid,181236,CC1OC(O)C(OC2OC(=CC(O)C2O)C(O)=O)C(O)C1O,12,Organooxygen compounds,0,FooDB
+14591,7-Epijasmonic acid,7251183,CC\C=C/C[C@H]1[C@@H](CC(O)=O)CCC1=O,12,Fatty Acyls,0,FooDB
+14664,"3-Oxobutanoic acid, 9CI",96,CC(=O)CC(O)=O.C\C(O)=C/C(O)=O,8,Keto acids and derivatives,0,FooDB
+14709,trans-Geranic acid,5275520,CC(=CCC/C(=C/C(=O)O)/C)C,10,Prenol lipids,1,FooDB
+14790,3-Hydroxysuberic acid,22328017,OC(CCCCC(O)=O)CC(O)=O,8,Hydroxy acids and derivatives,0,FooDB
+14804,2-Octenedioic acid,6079438,OC(=O)CCCC\C=C\C(O)=O,8,Fatty Acyls,0,FooDB
+14812,3-Hydroxysebacic acid,3017884,OC(CCCCCCC(O)=O)CC(O)=O,10,Hydroxy acids and derivatives,0,FooDB
+14843,3-Hydroxydodecanoic acid,94216,CCCCCCCCCC(O)CC(O)=O,12,Hydroxy acids and derivatives,1,FooDB
+14848,2-Octenoic acid,5282713,CCCCC\C=C\C(O)=O,8,Fatty Acyls,0,FooDB
+14867,3-Hydroxydodecanedioic acid,16663321,OC(CCCCCCCCC(O)=O)CC(O)=O,12,Hydroxy acids and derivatives,0,FooDB
+14875,2-Hydroxydecanedioic acid,128458,OC(CCCCCCCC(O)=O)C(O)=O,10,Hydroxy acids and derivatives,0,FooDB
+14876,3-Deoxy-D-glycero-D-galacto-2-nonulosonic acid,22833524,OC[C@H](O)[C@@H](O)[C@H](O)[C@H](O)[C@@H](O)CC(=O)C(O)=O,9,Organooxygen compounds,0,FooDB
+14892,cis-4-Hydroxycyclohexylacetic acid,12702257,OC1CCC(CC(O)=O)CC1,8,Organooxygen compounds,0,FooDB
+14907,7-Hydroxyoctanoic acid,167627,CC(O)CCCCCC(O)=O,8,Hydroxy acids and derivatives,0,FooDB
+14935,5-Dodecenoic acid,5312378,CCCCCC/C=C\CCCC(=O)O,12,Fatty Acyls,0,FooDB
+14975,cis-4-Decenedioic acid,9543671,C(CCC(=O)O)C/C=C\CCC(=O)O,10,Fatty Acyls,0,FooDB
+14985,Dodecanedioic acid,12736,OC(=O)CCCCCCCCCCC(O)=O,12,Fatty Acyls,1,FooDB
+15033,Hydroxyoctanoic acid,94180,CCCCCCC(O)C(O)=O,8,Fatty Acyls,0,FooDB
+15082,Sebacic acid,5192,OC(=O)CCCCCCCCC(O)=O,10,Fatty Acyls,0,FooDB
+15128,Undecanedioic acid,15816,OC(=O)CCCCCCCCCC(O)=O,11,Fatty Acyls,1,FooDB
+15141,trans-4-Hydroxycyclohexylacetic acid,12702257,O[C@H]1CC[C@H](CC(O)=O)CC1,8,Organooxygen compounds,0,FooDB
+15151,Traumatic acid,5283028,OC(=O)CCCCCCCC\C=C\C(O)=O,12,Fatty Acyls,0,FooDB
+15327,4-Fumarylacetoacetic acid,5280398,OC(=O)CC(=O)CC(=O)\C=C\C(O)=O,8,Keto acids and derivatives,0,FooDB
+15508,Valproic acid,3121,CCCC(CCC)C(O)=O,8,Fatty Acyls,0,FooDB
+15547,3-Hydroxyoctanoic acid,26613,CCCCCC(O)CC(O)=O,8,Hydroxy acids and derivatives,0,FooDB
+15587,Ethyladipic acid,152459,CCC(CCCC(O)=O)C(O)=O,8,Fatty Acyls,0,FooDB
+15605,12-Hydroxydodecanoic acid,79034,OCCCCCCCCCCCC(O)=O,12,Hydroxy acids and derivatives,1,FooDB
+15624,Isovalerylglucuronide,137383,CC(C)CC(=O)O[C@@H]1O[C@@H]([C@@H](O)[C@H](O)[C@H]1O)C(O)=O,11,Organooxygen compounds,0,FooDB
+15681,3-Hydroxycapric acid,26612,CCCCCCCC(O)CC(O)=O,10,Hydroxy acids and derivatives,1,FooDB
+15710,(R)-2-Hydroxycaprylic acid,5312860,CCCCCC[C@@H](O)C(O)=O,8,Fatty Acyls,0,FooDB
+15739,Benzoquinoneacetic acid,21252288,OC(=O)CC1=CC(=O)C=CC1=O,8,Organooxygen compounds,0,FooDB
+15756,"4,6-Dimethylnonanoic acid",13628864,CC(C)CCCC(C)CCC(O)=O,11,Fatty Acyls,0,FooDB
+16320,trans-4-Decenoic acid,5312351,CCCCC/C=C\CCC(=O)O,10,Fatty Acyls,0,FooDB
+16321,cis-4-Decenoic acid,5312351,CCCCC/C=C\CCC(=O)O,10,Fatty Acyls,0,FooDB
+16322,cis-4-Octenedioic acid,11805205,C(CC(=O)O)/C=C\CCC(=O)O,8,Fatty Acyls,0,FooDB
+20212,Ethyl glucuronide,18392195,CCO[C@@H]1O[C@@H]([C@@H](O)[C@H](O)[C@H]1O)C(O)=O,8,Organooxygen compounds,0,FooDB
+20604,3-Oxooctanoic acid,128859,CCCCCC(=O)CC(O)=O,8,Keto acids and derivatives,0,FooDB
+20605,3-Oxodecanoic acid,5282982,CCCCCCCC(=O)CC(O)=O,10,Keto acids and derivatives,0,FooDB
+20606,(R)-3-Hydroxydecanoic acid,5312798,[H][C@@](O)(CCCCCCC)CC(O)=O,10,Hydroxy acids and derivatives,0,FooDB
+20607,3-Oxododecanoic acid,439717,CCCCCCCCCC(=O)CC(O)=O,12,Keto acids and derivatives,0,FooDB
+20608,(R)-3-Hydroxydodecanoic acid,5312804,[H][C@@](O)(CCCCCCCCC)CC(O)=O,12,Hydroxy acids and derivatives,0,FooDB
+20609,trans-Dodec-2-enoic acid,5282729,CCCCCCCCC\C=C\C(O)=O,12,Fatty Acyls,0,FooDB
+21132,Nonate,16058309,CCCCC[C@@H](CC(O)=O)C(O)=O,9,Fatty Acyls,0,FooDB
+21554,8-Methylnonenoate,5365959,CC(C)\C=C\CCCCC(O)=O,10,Fatty Acyls,0,FooDB
+21564,Chorismate,12039,O[C@@H]1C=CC(=C[C@H]1OC(=C)C(O)=O)C(O)=O,10,Carboxylic acids and derivatives,1,FooDB
+21629,Prephenate,1028,OC1C=CC(CC(=O)C(O)=O)(C=C1)C(O)=O,10,Keto acids and derivatives,0,FooDB
+22045,alpha-Ketooctanoic acid,67600,CCCCCCC(=O)C(O)=O,8,Keto acids and derivatives,0,FooDB
+22054,cis-5-Decenedioic acid,7563148,OC(=O)CCC\C=C/CCCC(O)=O,10,Fatty Acyls,0,FooDB
+22083,trans-3-Octenedioic acid,22495178,OC(=O)CCC\C=C\CC(O)=O,8,Fatty Acyls,0,FooDB
+22627,"(1R,6R)-6-hydroxy-2-succinylcyclohexa-2,4-diene-1-carboxylate",5287432,[H][C@@]1(O)C=CC=C(C(=O)CCC(O)=O)[C@@]1([H])C(O)=O,11,Keto acids and derivatives,0,FooDB
+22920,3-deoxy-D-manno-octulosonate,119228,[H][C@@](O)(CO)[C@@]([H])(O)[C@]([H])(O)[C@]([H])(O)CC(=O)C(O)=O,8,Organooxygen compounds,0,FooDB
+23330,isochorismate,5460580,[H][C@]1(O)C(=CC=C[C@]1([H])OC(=C)C(O)=O)C(O)=O,10,Hydroxy acids and derivatives,1,FooDB
+51893,"1,5-Dimethyl citrate",57350689,COC(=O)CC(O)(CC(=O)OC)C(O)=O,8,Carboxylic acids and derivatives,0,FooDB
+72136,"1-Butyl 1',5-dimethyl citrate",153876689,CCCCOC(=O)CC(O)(CC(=O)OCC)C(=O)O,12,Carboxylic acids and derivatives,0,chemtastesdb
+72357,(S)-Morelid,11673776,C([C@@H]1[C@H]([C@@H]([C@H]([C@@H](O1)O[C@@H](CC(=O)O)C(=O)O)O)O)O)O,10,Fatty Acyls,0,chemtastesdb
+72994,10-hydroxycaprate,74300,O=C(O)CCCCCCCCCO,10,Hydroxy acids and derivatives,0,foodatlas
+73349,(e)-10-hydroxydec-2-enoic acid,5312738,O=C(O)/C=C/CCCCCCCO,10,Hydroxy acids and derivatives,0,foodatlas
+73468,[(1->2)-alpha-l-rhamnosyl-(1->4)-alpha-d-galacturonosyl]n polyanion,131801240,C[C@@H]1O[C@@H](O[C@@H]2[C@H](O)[C@@H](O)[C@@H](O)O[C@@H]2C(=O)O)[C@H](O)[C@H](O)[C@H]1O,12,Organooxygen compounds,0,foodatlas
+73533,"9,12-dioxo-dodecanoic acid",5312888,O=CCCC(=O)CCCCCCCC(=O)O,12,Fatty Acyls,0,foodatlas
+73580,2-methyl-octanoic acid,94251,CCCCCCC(C)C(=O)O,9,Fatty Acyls,0,foodatlas
+73702,baa,169492336,C/C=C/[C@@H](O)C/C=C/C=C/C=C\C(=O)O,12,Fatty Acids and Conjugates,0,foodatlas
+73960,"4-[(1R,3S)-2,2,3-trimethylcyclopentyl]butanoic acid",76972708,C[C@H]1CC[C@@H](CCCC(=O)O)C1(C)C,12,Prenol lipids,0,pubchem
+73961,(E)-4-ethoxy-2-(2-ethoxy-2-oxoethyl)-4-oxobut-2-enoic acid,76972668,CCOC(=O)/C=C(\CC(=O)OCC)C(=O)O,10,Fatty Acids and Conjugates,0,pubchem
+73973,(Z)-4-ethoxy-2-(2-ethoxy-2-oxoethyl)-4-oxobut-2-enoic acid,76962275,CCOC(=O)/C=C(/CC(=O)OCC)C(=O)O,10,Fatty Acids and Conjugates,0,pubchem
+74060,"cis-(1R,2R)-2-heptylcyclopropane-1-carboxylic acid",58658354,CCCCCCC[C@@H]1C[C@H]1C(=O)O,11,Carboxylic acids and derivatives,0,pubchem
+74061,"trans-(1S,2R)-2-heptylcyclopropane-1-carboxylic acid",58658352,CCCCCCC[C@@H]1C[C@@H]1C(=O)O,11,Carboxylic acids and derivatives,0,pubchem
+74309,(Z)-dodec-9-enoic acid,5312381,CC/C=C\CCCCCCCC(=O)O,12,Fatty Acyls,0,pubchem
+74312,6-oxo-3-prop-1-en-2-ylheptanoic acid,4488713,C=C(C)C(CCC(C)=O)CC(=O)O,10,Keto acids and derivatives,0,pubchem
+74317,5-oxododecanoic acid,3250790,CCCCCCCC(=O)CCCC(=O)O,12,Fatty Acyls,0,pubchem
+74373,5-oxooctanoic acid,280190,CCCC(=O)CCCC(=O)O,8,Fatty Acyls,0,pubchem
+74486,5-oxodecanoic acid,69346,CCCCCC(=O)CCCC(=O)O,10,Fatty Acyls,0,pubchem

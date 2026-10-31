@@ -1,0 +1,147 @@
+uniprot_id,gene,gene_source_organism,host_species,food_chassis,modification_type,expected_effect,compound,compound_pubchem_cid,doi,in_existing_roster
+P15877,gcd,Escherichia coli,Pseudomonas taetrolens,no,Inactivation,Decreasing by-product synthesis,Lactobionic acid,7314,10.1021/acs.jafc.0c04246,no
+P75804,yliI,Escherichia coli,Pseudomonas taetrolens,no,Inactivation,Decreasing by-product synthesis,Lactobionic acid,7314,10.1021/acs.jafc.0c04246,no
+P15977,malQ,Escherichia coli,Escherichia coli,yes,Inactivation,Increasing substrate utilization,Maltobionic acid,6452827,10.1007/s00449-022-02835-4,no
+A0A0J6GR23,pqqB,Pseudomonas taetrolens,Escherichia coli,yes,Introduction,Increasing substrate utilization,Maltobionic acid,6452827,10.1007/s00449-022-02835-4,no
+A0A0J6GSE3,pqqC,Pseudomonas taetrolens,Escherichia coli,yes,Introduction,Increasing substrate utilization,Maltobionic acid,6452827,10.1007/s00449-022-02835-4,no
+A0A0J6GIQ7,pqqD,Pseudomonas taetrolens,Escherichia coli,yes,Introduction,Increasing substrate utilization,Maltobionic acid,6452827,10.1007/s00449-022-02835-4,no
+A0A0J6JL60,pqqE,Pseudomonas taetrolens,Escherichia coli,yes,Introduction,Increasing substrate utilization,Maltobionic acid,6452827,10.1007/s00449-022-02835-4,no
+Q0K6K9,fadD3,Ralstonia eutropha,Ralstonia eutropha,no,Inactivation,Decreasing product degradation,Dodecanoic acid,3893,10.7717/peerj.1468,no
+P23608,phaC,Ralstonia eutropha,Ralstonia eutropha,no,Inactivation,Increasing product export,Dodecanoic acid,3893,10.7717/peerj.1468,no
+P14611,phaA,Ralstonia eutropha,Ralstonia eutropha,no,Inactivation,Increasing product export,Dodecanoic acid,3893,10.7717/peerj.1468,no
+P14697,phaB,Ralstonia eutropha,Ralstonia eutropha,no,Inactivation,Increasing product export,Dodecanoic acid,3893,10.7717/peerj.1468,no
+A0A1Q2TTT7,fadD,Synechococcus sp.,Synechococcus sp.,no,Inactivation,Increasing product export,Dodecanoic acid,3893,10.3389/fbioe.2015.00048,no
+A5GLA9,glgC,Synechococcus sp.,Synechococcus sp.,no,Inactivation,Decreasing by-product synthesis,Dodecanoic acid,3893,10.3389/fbioe.2015.00048,no
+Q41635,fatB1,Umbellularia californica,Synechococcus sp.,no,Introduction,Increasing product export,Dodecanoic acid,3893,10.3389/fbioe.2015.00048,no
+P0A6A3,ackA,Escherichia coli,Escherichia coli,yes,Inactivation,Decreasing by-product synthesis,Octanoic acid,379,10.1134/S0003683822040196,no
+P0A9M8,pta,Escherichia coli,Escherichia coli,yes,Inactivation,Decreasing by-product synthesis,Octanoic acid,379,10.1134/S0003683822040196,no
+P07003,poxB,Escherichia coli,Escherichia coli,yes,Inactivation,Decreasing by-product synthesis,Octanoic acid,379,10.1134/S0003683822040196,no
+P52643,ldhA,Escherichia coli,Escherichia coli,yes,Inactivation,Decreasing by-product synthesis,Octanoic acid,379,10.1134/S0003683822040196,no
+P0A9Q7,adhE,Escherichia coli,Escherichia coli,yes,Inactivation,Decreasing by-product synthesis,Octanoic acid,379,10.1134/S0003683822040196,no
+P76461,atoB,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing precursor supply,Octanoic acid,379,10.1134/S0003683822040196,no
+P21177,fadB,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing precursor supply,Octanoic acid,379,10.1134/S0003683822040196,no
+P0AGG2,tesB,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1134/S0003683822040196,no
+P0A8Z0,yciA,Escherichia coli,Escherichia coli,yes,Inactivation,Decreasing by-product synthesis,Octanoic acid,379,10.1134/S0003683822040196,no
+Q47146,fadE,Escherichia coli,Escherichia coli,yes,Inactivation,Decreasing by-product synthesis,Octanoic acid,379,10.1134/S0003683822040196,no
+P0AEK4,fabI,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1134/S0003683822040196,no
+P0A9U8,ydiO,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1134/S0003683822040196,no
+P76201,ydiQ,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1134/S0003683822040196,no
+P77378,ydiR,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1134/S0003683822040196,no
+P77337,ydiS,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1134/S0003683822040196,no
+P77714,ydiT,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1134/S0003683822040196,no
+P07149,FAS1,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Other,Increasing product export,Octanoic acid,379,10.1021/acssynbio.0c00600,no
+P39518,FAA2,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Inactivation,Decreasing product degradation,Octanoic acid,379,10.1021/acssynbio.0c00600,yes
+Q05015,FSH2,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1021/acssynbio.0c00600,no
+Q12494,KCS1,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1021/acssynbio.0c00600,no
+P03962,ura3,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Introduction,Other,Octanoic acid,379,10.1021/acssynbio.0c00600,no
+A0A1Q2TWM6,glgP,Synechococcus sp.,Synechococcus sp.,no,Inactivation,Increasing substrate utilization,Octanoic acid,379,10.3389/fenrg.2020.00093,no
+A5GLA9,GlgC,Synechococcus sp.,Synechococcus sp.,no,Overexpression,Increasing substrate utilization,Octanoic acid,379,10.3389/fenrg.2020.00093,no
+A0A920E3P7,malQ,Synechococcus sp.,Synechococcus sp.,no,Inactivation,Other,Octanoic acid,379,10.3389/fenrg.2020.00093,no
+P08204,araB,Escherichia coli,Synechococcus sp.,no,Inactivation,Other,Octanoic acid,379,10.3389/fenrg.2020.00093,no
+P08202,araA,Escherichia coli,Synechococcus sp.,no,Inactivation,Other,Octanoic acid,379,10.3389/fenrg.2020.00093,no
+P08203,araD,Escherichia coli,Synechococcus sp.,no,Inactivation,Other,Octanoic acid,379,10.3389/fenrg.2020.00093,no
+P69451,fadD,Escherichia coli,Synechococcus sp.,no,Inactivation,Other,Octanoic acid,379,10.3389/fenrg.2020.00093,no
+P63235,acsA,Escherichia coli,Synechococcus sp.,no,Inactivation,Other,Octanoic acid,379,10.3389/fenrg.2020.00093,no
+P0A6F3,glpK,Escherichia coli,Synechococcus sp.,no,Inactivation,Other,Octanoic acid,379,10.3389/fenrg.2020.00093,no
+P15977,malQ,Escherichia coli,Synechococcus sp.,no,Inactivation,Other,Octanoic acid,379,10.3389/fenrg.2020.00093,no
+P0AC86,glgP,Escherichia coli,Synechococcus sp.,no,Inactivation,Other,Octanoic acid,379,10.3389/fenrg.2020.00093,no
+P0AAI5,FabF,Escherichia coli,Escherichia coli,yes,Other,Increasing precusor supply,Octanoic acid,379,10.1038/nbt.4022,no
+P0ADA1,tesA,Escherichia coli,Escherichia coli,yes,Other,Increasing precusor supply,Octanoic acid,379,10.1038/nbt.4022,no
+P49327,FASN,Homo sapiens,Saccharomyces cerevisiae,yes,Introduction,Increasing product export,Octanoic acid,379,10.1002/bit.25021,no
+P24224,acpS,Escherichia coli,Saccharomyces cerevisiae,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1002/bit.25021,no
+P39135,sfp,Bacillus subtilis,Saccharomyces cerevisiae,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1002/bit.25021,no
+Q39554,CpFatB1,Cuphea palustris,Saccharomyces cerevisiae,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1002/bit.25021,no
+P24224,ACPS,Escherichia coli,Saccharomyces cerevisiae,yes,Introduction,Other,Octanoic acid,379,10.1002/bit.25021,no
+P19097,FAS2,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Introduction,Other,Octanoic acid,379,10.1002/bit.25021,no
+P0A6Q6,fabZ,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,Octanoic acid,379,10.1186/s13068-018-1078-z,no
+P0AC33,fumA,Escherichia coli,Escherichia coli,yes,Inactivation,Increasing precusor supply,Octanoic acid,379,10.1186/s13068-018-1078-z,no
+P05042,fumC,Escherichia coli,Escherichia coli,yes,Inactivation,Increasing precusor supply,Octanoic acid,379,10.1186/s13068-018-1078-z,no
+P10384,fadL,Escherichia coli,Escherichia coli,yes,Inactivation,Decreasing product degradation,Octanoic acid,379,10.1186/s13068-018-1078-z,no
+P69451,fadD,Escherichia coli,Escherichia coli,yes,Inactivation,Decreasing product degradation,Octanoic acid,379,10.1186/s13068-018-1078-z,no
+P0A8V6,fadR,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing precursor supply,Octanoic acid,379,10.1186/s13068-018-1078-z,no
+P23830,pssA,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing tolerance,Octanoic acid,379,10.1016/j.ymben.2017.08.006,no
+P0ABF8,pgsA,Escherichia coli,Escherichia coli,yes,Overexpression,Other,Octanoic acid,379,10.1016/j.ymben.2017.08.006,no
+P0A6H8,clsA,Escherichia coli,Escherichia coli,yes,Overexpression,Other,Octanoic acid,379,10.1016/j.ymben.2017.08.006,no
+P12691,alkB,Pseudomonas oleovorans,Escherichia coli,yes,Introduction,Increasing substrate utilization,Octanoic acid,379,10.1002/(SICI)1097-0290(19961020)52:2<301::AID-BIT10>3.0.CO;2-M,no
+P12692,alkF,Pseudomonas oleovorans,Escherichia coli,yes,Introduction,Increasing substrate utilization,Octanoic acid,379,10.1002/(SICI)1097-0290(19961020)52:2<301::AID-BIT10>3.0.CO;2-M,no
+P00272,alkG,Pseudomonas oleovorans,Escherichia coli,yes,Introduction,Increasing substrate utilization,Octanoic acid,379,10.1002/(SICI)1097-0290(19961020)52:2<301::AID-BIT10>3.0.CO;2-M,no
+P12693,alkH,Pseudomonas oleovorans,Escherichia coli,yes,Introduction,Increasing substrate utilization,Octanoic acid,379,10.1002/(SICI)1097-0290(19961020)52:2<301::AID-BIT10>3.0.CO;2-M,no
+Q00593,alkJ,Pseudomonas oleovorans,Escherichia coli,yes,Introduction,Increasing substrate utilization,Octanoic acid,379,10.1002/(SICI)1097-0290(19961020)52:2<301::AID-BIT10>3.0.CO;2-M,no
+Q00594,alkK,Pseudomonas oleovorans,Escherichia coli,yes,Introduction,Increasing substrate utilization,Octanoic acid,379,10.1002/(SICI)1097-0290(19961020)52:2<301::AID-BIT10>3.0.CO;2-M,no
+Q00595,alkL,Pseudomonas oleovorans,Escherichia coli,yes,Introduction,Increasing substrate utilization,Octanoic acid,379,10.1002/(SICI)1097-0290(19961020)52:2<301::AID-BIT10>3.0.CO;2-M,no
+P21395,xylM,Pseudomonas putida,Escherichia coli,yes,Introduction,Increasing substrate utilization,Octanoic acid,379,10.1002/(SICI)1097-0290(19961020)52:2<301::AID-BIT10>3.0.CO;2-M,no
+P21394,xylA,Pseudomonas putida,Escherichia coli,yes,Introduction,Increasing substrate utilization,Octanoic acid,379,10.1002/(SICI)1097-0290(19961020)52:2<301::AID-BIT10>3.0.CO;2-M,no
+A6V6X1,cti,Pseudomonas aeruginosa,Escherichia coli,yes,Introduction,Increasing product export,Octanoic acid,379,10.1016/j.ymben.2016.02.004,no
+P60720,lipB,Escherichia coli,Escherichia coli,yes,Inactivation,Increasing substrate utilization,Octanoic acid,379,10.1021/acssynbio.8b00215,no
+Q6USK1,GES,Ocimum basilicum,Pseudomonas putida,no,Introduction,Increasing product export,Neric acid,5275520,10.1186/s12934-014-0170-8,no
+A0AA46PB73,mvk,Myxococcus xanthus,Pseudomonas putida,no,Introduction,Increasing precusor supply,Neric acid,5275520,10.1186/s12934-014-0170-8,no
+P30624,FAA1,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Inactivation,Increasing precursor supply,Undecylenic acid,5634,10.1016/j.ymben.2015.06.009,no
+P47912,FAA4,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Inactivation,Increasing precursor supply,Undecylenic acid,5634,10.1016/j.ymben.2015.06.009,no
+Q00955,ACC1,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Overexpression,Increasing precursor supply,Undecylenic acid,5634,10.1016/j.ymben.2015.06.009,no
+P28789,HEM3,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Overexpression,Increasing precursor supply,Undecylenic acid,5634,10.1016/j.ymben.2015.06.009,no
+P06115,CTT1,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Inactivation,Increasing precursor supply,Undecylenic acid,5634,10.1016/j.ymben.2015.06.009,no
+P15202,CTA1,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Inactivation,Increasing precursor supply,Undecylenic acid,5634,10.1016/j.ymben.2015.06.009,no
+P00431,CCP1,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Inactivation,Increasing precursor supply,Undecylenic acid,5634,10.1016/j.ymben.2015.06.009,no
+P30624,faa1,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Inactivation,Other,Undecylenic acid,5634,10.1016/j.ymben.2015.06.009,no
+P47912,faa4,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Inactivation,Other,Undecylenic acid,5634,10.1016/j.ymben.2015.06.009,no
+P06115,ctt1,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Inactivation,Other,Undecylenic acid,5634,10.1016/j.ymben.2015.06.009,no
+P15202,cta1,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Inactivation,Other,Undecylenic acid,5634,10.1016/j.ymben.2015.06.009,no
+Q0KBP1,bktB,Ralstonia eutropha,Escherichia coli,yes,Introduction,Increasing substrate utilization,Decanoic acid,2969,10.1002/bit.26540,no
+Q5EU90,egTER,Euglena gracilis,Escherichia coli,yes,Introduction,Increasing substrate utilization,Decanoic acid,2969,10.1002/bit.26540,no
+Q93C88,ScFadA,Streptomyces collinus,Escherichia coli,yes,Overexpression,Increasing substrate utilization,Decanoic acid,2969,10.1002/bit.26540,no
+P77712,fadM,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,Decanoic acid,2969,10.1002/bit.26540,no
+P77781,ydiI,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,Decanoic acid,2969,10.1002/bit.26540,no
+P0A8Z3,ybgC,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,Decanoic acid,2969,10.1002/bit.26540,no
+P0A953,FabB,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,Decanoic acid,2969,10.1016/j.fbp.2021.01.001,no
+P0ACJ8,crp,Escherichia coli,Escherichia coli,yes,Deregulation,Balancing cell growth,Azelaic acid,2266,10.1002/biot.202000416,no
+Q9WWW6,AlkB,Pseudomonas putida,Escherichia coli,yes,Introduction,Increasing product export,Azelaic acid,2266,10.1002/biot.202000416,no
+Q9WWW4,AlkG,Pseudomonas putida,Escherichia coli,yes,Introduction,Increasing product export,Azelaic acid,2266,10.1002/biot.202000416,no
+Q9L4M8,AlkT,Pseudomonas putida,Escherichia coli,yes,Introduction,Increasing product export,Azelaic acid,2266,10.1002/biot.202000416,no
+P0ACS9,acrR,Escherichia coli,Escherichia coli,yes,Other,Other,Azelaic acid,2266,10.1002/biot.202000416,no
+P64488,yeaR,Escherichia coli,Escherichia coli,yes,Other,Other,Azelaic acid,2266,10.1002/biot.202000416,no
+P23847,dppA,Escherichia coli,Escherichia coli,yes,Other,Other,Azelaic acid,2266,10.1002/biot.202000416,no
+P05050,AlkB,Escherichia coli,Escherichia coli,yes,Introduction,Increasing product export,Azelaic acid,2266,10.1111/1751-7915.12607,no
+P05050,alkB,Escherichia coli,Escherichia coli,yes,Introduction,Other,Azelaic acid,2266,10.1111/1751-7915.12607,no
+A0A367YK63,ERG13,Candida tropicalis,Candida tropicalis,no,Overexpression,Increasing precusor supply,Perillic acid,1256,10.1007/s00253-024-13279-z,no
+Q96327,CPR,Arabidopsis thaliana,Candida tropicalis,no,Introduction,Increasing product export,Perillic acid,1256,10.1007/s00253-024-13279-z,no
+P41338,ERG10,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Overexpression,Increasing precusor supply,Perillic acid,1256,10.13345/j.cjb.230181,no
+P54839,ERG13,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Overexpression,Increasing precusor supply,Perillic acid,1256,10.13345/j.cjb.230181,no
+P07277,ERG12,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Overexpression,Increasing precusor supply,Perillic acid,1256,10.13345/j.cjb.230181,no
+P24521,ERG8,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Overexpression,Increasing precusor supply,Perillic acid,1256,10.13345/j.cjb.230181,no
+P32377,MVD1,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Overexpression,Increasing precusor supply,Perillic acid,1256,10.13345/j.cjb.230181,no
+P15496,IDI1,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Overexpression,Increasing precusor supply,Perillic acid,1256,10.13345/j.cjb.230181,no
+P08524,ERG20,Saccharomyces cerevisiae,Saccharomyces cerevisiae,yes,Other,Increasing precusor supply,Perillic acid,1256,10.13345/j.cjb.230181,no
+A0A3S8URJ5,phaC,Pseudomonas entomophila,Pseudomonas entomophila,no,Inactivation,Increasing product export,3-Hydroxydodecanoic acid,94216,10.1016/j.ymben.2013.02.001,no
+Q1I7D4,fadB,Pseudomonas entomophila,Pseudomonas entomophila,no,Inactivation,Increasing precursor supply,3-Hydroxydodecanoic acid,94216,10.1016/j.ymben.2013.02.001,no
+Q1I7D5,fadA,Pseudomonas entomophila,Pseudomonas entomophila,no,Inactivation,Increasing precursor supply,3-Hydroxydodecanoic acid,94216,10.1016/j.ymben.2013.02.001,no
+P0AGG2,tesB,Escherichia coli,Pseudomonas entomophila,no,Introduction,Increasing product export,3-Hydroxydodecanoic acid,94216,10.1016/j.ymben.2013.02.001,no
+P41903,PTE1,Saccharomyces cerevisiae,Pseudomonas entomophila,no,Introduction,Increasing product export,3-Hydroxydodecanoic acid,94216,10.1016/j.ymben.2013.02.001,yes
+Q1I3T7,phaC1,Pseudomonas entomophila,Pseudomonas entomophila,no,Inactivation,Decreasing by-product synthesis,3-Hydroxydodecanoic acid,94216,10.1016/j.ymben.2013.02.001,no
+A0A3S8URW2,phaZ,Pseudomonas entomophila,Pseudomonas entomophila,no,Inactivation,Decreasing by-product synthesis,3-Hydroxydodecanoic acid,94216,10.1016/j.ymben.2013.02.001,no
+Q1I3T5,phaC2,Pseudomonas entomophila,Pseudomonas entomophila,no,Inactivation,Decreasing by-product synthesis,3-Hydroxydodecanoic acid,94216,10.1016/j.ymben.2013.02.001,no
+P27250,AHR,Escherichia coli BL21(DE3),Escherichia coli,yes,Introduction,Other,Dodecanedioic acid,12736,10.1016/j.jiec.2021.03.029,no
+W8T4W8,LimB,Escherichia coli BL21(DE3),Escherichia coli,yes,Introduction,Other,Dodecanedioic acid,12736,10.1016/j.jiec.2021.03.029,no
+C7A8S0,CYP153A,Marinobacter aquaeolei,Escherichia coli,yes,Introduction,Increasing substrate utilization,Dodecanedioic acid,12736,10.1021/acs.jafc.5b03833,no
+Q9L4M5,AlkL,Pseudomonas putida,Escherichia coli,yes,Introduction,Increasing substrate utilization,Dodecanedioic acid,12736,10.1021/acs.jafc.5b03833,no
+P00330,ADH1,Saccharomyces cerevisiae,Escherichia coli,yes,Introduction,Increasing substrate utilization,Dodecanedioic acid,12736,10.1021/acs.jafc.5b03833,yes
+C5C7C3,MlADH,Micrococcus luteus,Escherichia coli,yes,Introduction,Increasing substrate utilization,Undecanedioic acid,15816,10.1002/bit.27433,no
+Q9L4M5,alkL,Pseudomonas putida,Escherichia coli,yes,Introduction,Increasing substrate utilization,12-Hydroxydodecanoic acid,79034,10.1111/1751-7915.12073,no
+P16640,CamA,Pseudomonas putida,Escherichia coli,yes,Introduction,Increasing substrate utilization,12-Hydroxydodecanoic acid,79034,10.1002/biot.201700562,no
+P00259,CamB,Pseudomonas putida,Escherichia coli,yes,Introduction,Increasing substrate utilization,12-Hydroxydodecanoic acid,79034,10.1002/biot.201700562,no
+Q9WWW2,AlkJ,Pseudomonas putida,Escherichia coli,yes,Introduction,Increasing substrate utilization,12-Hydroxydodecanoic acid,79034,10.1002/biot.201700562,no
+Q98L27,mll1207,Mesorhizobium loti,Escherichia coli,yes,Introduction,Increasing substrate utilization,12-Hydroxydodecanoic acid,79034,10.1002/biot.201700562,no
+P0A7A9,PPA,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing substrate utilization,Chorismate,12039,10.1002/biot.201200316,no
+P00962,GLNS,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing substrate utilization,Chorismate,12039,10.1002/biot.201200316,no
+Q9X5D1,aroK,Corynebacterium glutamicum,Corynebacterium glutamicum,yes,Introduction,Increasing precusor supply,Chorismate,12039,10.4014/jmb.2305.05031,no
+P06557,trpE,Corynebacterium glutamicum,Corynebacterium glutamicum,yes,Inactivation,Increasing product export,Chorismate,12039,10.4014/jmb.2305.05031,no
+P06558,trpG,Corynebacterium glutamicum,Corynebacterium glutamicum,yes,Inactivation,Increasing product export,Chorismate,12039,10.4014/jmb.2305.05031,no
+A4QI74,trpD,Corynebacterium glutamicum,Corynebacterium glutamicum,yes,Inactivation,Increasing product export,Chorismate,12039,10.4014/jmb.2305.05031,no
+C1KGU5,pabAB,Corynebacterium glutamicum,Corynebacterium glutamicum,yes,Inactivation,Increasing product export,Chorismate,12039,10.4014/jmb.2305.05031,no
+P35170,aroF,Corynebacterium glutamicum,Corynebacterium glutamicum,yes,Deregulation,Increasing precusor supply,Chorismate,12039,10.4014/jmb.2305.05031,no
+A4QB65,aroE,Corynebacterium glutamicum,Corynebacterium glutamicum,yes,Deregulation,Increasing precusor supply,Chorismate,12039,10.4014/jmb.2305.05031,no
+P77845,ack,Corynebacterium glutamicum,Corynebacterium glutamicum,yes,Inactivation,Decreasing by-product synthesis,Chorismate,12039,10.4014/jmb.2305.05031,no
+P77844,pta,Corynebacterium glutamicum,Corynebacterium glutamicum,yes,Inactivation,Decreasing by-product synthesis,Chorismate,12039,10.4014/jmb.2305.05031,no
+P35170,aroG,Corynebacterium glutamicum,Corynebacterium glutamicum,yes,Other,Other,Chorismate,12039,10.4014/jmb.2305.05031,no
+P15770,aroE,Escherichia coli,Corynebacterium glutamicum,yes,Other,Other,Chorismate,12039,10.4014/jmb.2305.05031,no
+P71420,Not,Klebsiella pneumoniae,Klebsiella pneumoniae,no,Other,Increasing substrate utilization,Chorismate,12039,10.1080/10826069608000051,no
+P38051,menF,Escherichia coli,Escherichia coli,yes,Overexpression,Increasing product export,isochorismate,5460580,10.1016/0378-1097(96)00173-5,no

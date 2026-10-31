@@ -112,3 +112,42 @@ Subject: Request for row-level enzyme kinetics data and exact assay constructs
 > a data dictionary, and checksums. We will preserve source attribution, exclude unresolved
 > rows rather than infer missing values, and share the resulting audit with you before any
 > confirmatory evaluation.
+
+## SynBioFooDB-Derived Enzyme Kinetics Requests (intake 2026-10-31)
+
+Source: SynBioFooDB (https://synbiofoodb.biodesign.ac.cn, site version
+20260924-ketcher-portal) download ingested with SHA256 pinning under
+`artifacts/external/synbiofoodb/`; screening in
+`scripts/curate_synbiofoodb_c10_20261031.py` and
+`artifacts/external/synbiofoodb/c10_screen/`. The database carries
+fermentation-engineering records only (titer/yield/rate and gene
+modifications; no kcat/Km anywhere), so these are literature leads whose
+papers must be probed for row-level enzyme assays, not assumed to contain
+them. Each request below serves the C10 anchor families of the 10-HDA
+specialist model (`docs/10HDA_SMALL_MODEL_DATA_SPEC_CN.md`) and the absolute
+kinetics / governed Km gates. Unresolved or kinetics-free sources are recorded
+and skipped per the shared contract.
+
+1. CYP153A omega-hydroxylase anchor. Authors of DOI `10.1021/acs.jafc.5b03833`
+   (Marinobacter aquaeolei CYP153A, UniProt C7A8S0, expressed in E. coli for
+   dodecanedioic acid): request any kcat/Km rows for C8-C12 terminal
+   hydroxylation, ideally on decanoate, (E)-dec-2-enoate, and
+   10-hydroxydecanoate, with reductase-partner identity and NADPH coupling
+   evidence. This is the nearest known alternative to CYP52M1 (B8QHP1) for
+   the 10H2DA terminal step and would give the specialist model a second
+   CYP-family anchor with exact-substrate data.
+2. Bacterial terminal-oxidation cascade anchors. Authors of DOI
+   `10.1002/biot.201700562` (AlkJ Q9WWW2, CamA/CamB P16640/P00259, mll1207
+   Q98L27) and DOI `10.1111/1751-7915.12073` (AlkL Q9L4M5): request alcohol
+   -> aldehyde -> acid kinetic rows on C10-C12 substrates for the ADH/ALDH
+   anchor families (SFA1/HFD1 ortholog space).
+3. Thioesterase chain-length panel. Authors of DOI `10.1002/bit.26540`
+   (fadM P77712, ydiI P77781, ybgC P0A8Z3 for decanoate export) and DOI
+   `10.1134/S0003683822040196` / `10.1016/j.ymben.2013.02.001` (tesB P0AGG2):
+   request chain-length-resolved thioesterase kinetics on C8-C12 acyl-CoA
+   substrates. PTE1 (P41903) appears independently in the source data for
+   3-hydroxydodecanoate export, corroborating the TES1 anchor choice.
+4. Beta-oxidation consumption-side anchor. Authors of DOI
+   `10.1016/j.ymben.2013.02.001` (fadB Q1I7D4, fadA Q1I7D5): request
+   enoyl-CoA hydratase / thiolase kinetic rows on C10-C12 substrates for the
+   POX1/FOX2/POT1 consumption-family anchor.
