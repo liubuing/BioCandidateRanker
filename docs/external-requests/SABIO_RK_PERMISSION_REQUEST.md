@@ -52,3 +52,20 @@ Best regards,
 - Terms: `https://sabiork.h-its.org/ui/terms`.
 - Current audit: `artifacts/external/governed-km-sabio-rk/blocker.json`.
 - Reproducible acquisition audit: `scripts/acquire_sabio_rk_km.py`.
+
+## 2026-11-12 Update: EC 1.2 Long-Chain Aldehyde Dehydrogenase Priority
+
+A quantitative gap analysis on an independently acquired corpus (CatPred-DB, CC-BY-4.0)
+showed aldehyde-dehydrogenase coverage is the binding constraint for fatty-acid modeling:
+EC 1.1 dehydrogenase rows number 3,213 with median log10 kcat 1.15, while EC 1.2 rows
+number 494 (2.3 percent) with median 0.49, and EC 1.2.1.3 specifically only 38 rows.
+Our candidate-ranking use case (medium-chain hydroxy fatty acids in yeast) is blocked on
+exactly this class. Within any permitted export, we would prioritize:
+
+- EC 1.2.1.x (aldehyde dehydrogenase) rows on C6-C18 linear aliphatic aldehydes;
+- yeast Saccharomyces cerevisiae ALDH/ADH entries (HFD1, ALD2-6, SFA1, ADH1-2) with
+  exact construct evidence;
+- Km and kcat/Km rows alongside kcat for the same selections.
+
+This priority list does not change the scope questions above; it only orders the rows we
+would ask to export once permission is granted.

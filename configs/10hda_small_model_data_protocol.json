@@ -1,0 +1,137 @@
+{
+ "schema_version": 1,
+ "protocol_id": "10hda-small-model-data-20261024",
+ "protocol_version": "0.1",
+ "status": "draft_unfrozen",
+ "spec_document": "docs/10HDA_SMALL_MODEL_DATA_SPEC_CN.md",
+ "purpose": "Data requirements and acceptance gates for a 10-HDA (royal jelly acid) specialized small ranking model over the frozen BioCandidateRanker prior",
+ "model_definition": {
+  "prior": "artifacts/full-homology-baseline/best.pt (identity frozen before any specialist training)",
+  "prior_task": "log10_kcat multimodal ESM-2 checkpoint",
+  "specialist_head": "ranking/calibration head over frozen prior representations in the C10 fatty-acid chemistry space (acids, alcohols, aldehydes, CoA thioesters, adjacent oxidation states)",
+  "claim_scope": "in-domain specialization gain over the frozen prior; not homology-cold generalization, not an absolute-activity claim, not a titer or scale-up claim"
+ },
+ "prior_identity": {
+  "specialty_prior": {
+   "path": "artifacts/full-homology-baseline/best.pt",
+   "corpus": "UniKP development corpus",
+   "role": "the only prior used for the 10-HDA specialist head, family split, and prior-ranking baseline",
+   "identity_rule": "record SHA256 before any specialist training"
+  },
+  "exploratory_surface_model": {
+   "path": "artifacts/catpred-baseline/conditional-seed42/best.pt",
+   "corpus": "CatPred-DB kcat",
+   "role": "temperature/pH exploratory surface only; never initializes, trains, or validates the specialist head",
+   "status": "retracted_pending_rerun",
+   "retraction": "configs/catpred_retractions.json"
+  },
+  "mixing_prohibited": "CatPred-DB conditional predictions must not be reported as the specialty prior baseline, and UniKP prior predictions must not be mixed into the conditional surface."
+ },
+ "shortfalls_addressed": {
+  "substrate_specificity_dilution": "EC context hashing diluted specificity signal (HFD1 misranking in artifacts/10hda-yeast-prediction comparison)",
+  "uncalibrated_uncertainty": "pairwise ranking gaps indistinguishable under sd~1.28-1.35",
+  "in_vivo_blindness": "kcat-only view ignores expression and consumption-side enzymes"
+ },
+ "anchor_design": {
+  "anchor_families_minimum": 6,
+  "anchor_families_target": 8,
+  "anchor_family_classes": [
+   "alcohol dehydrogenase (SFA1/ADH1/ADH2-like)",
+   "aldehyde dehydrogenase (HFD1/ALD2-6-like)",
+   "CYP52 omega-hydroxylase",
+   "thioesterase (TES1-like)",
+   "acyl-CoA synthetase (FAA2-like)",
+   "beta-oxidation (POX1/FOX2/POT1-like)"
+  ],
+  "substrate_ladder": {
+   "substrates_per_family_minimum": 4,
+   "chain_lengths_minimum": 3,
+   "chain_length_range": "C4-C18",
+   "chemical_forms_minimum": 2,
+   "chemical_forms": ["acid", "alcohol", "aldehyde", "thioester", "other"]
+  }
+ },
+ "data_requirements": {
+  "direct_measurement_rows_minimum": 300,
+  "direct_measurement_rows_target": 500,
+  "label_endpoints": ["log10_kcat", "log10_km", "log10_kcat_per_km"],
+  "campaigns_minimum": 5,
+  "constructs_per_campaign_minimum": 5,
+  "negatives_minimum": 0,
+  "negatives_policy": "collect best-effort, retain every attempt, declare the gap honestly",
+  "censored_and_not_detected_must_be_retained": true
+ },
+ "row_admission": {
+  "evidence_required": "direct",
+  "provenance_json_required": true,
+  "exact_construct_sequence_required": true,
+  "rdkit_parseable_structure_required": true,
+  "condition_metadata_required": true,
+  "model_predictions_as_labels": "prohibited",
+  "interpolation_or_imputation": "prohibited",
+  "mapping_failure_policy": "fail closed; unmapped or ambiguous rows are rejected with reason_code"
+ },
+ "structure": {
+  "campaign_definition": "same source table, constant pH/temperature/substrate/readout; cross-document joins allowed with per-item evidence",
+  "family_clustering": {
+   "tool": "MMseqs2",
+   "min_identity": 0.3,
+   "coverage": 0.8,
+   "coverage_mode": 0
+  },
+  "specialist_train_eval_family_overlap_allowed": 0,
+  "unikp_dev_overlap": {
+   "allowed": true,
+   "must_be_recorded": true,
+   "note": "evaluation families may share homology with the UniKP development set; this is the design premise of an in-domain specialization claim and must be reported with any result"
+  }
+ },
+ "governance": {
+  "license_priority": ["CC0-1.0", "CC-BY-4.0", "local_only_brenda_derived"],
+  "public_release_governed_by": "configs/data_license_inventory.json release_paths",
+  "acquisition_manifest_required": true,
+  "exclusion_reason_codes": [
+   "license",
+   "saturation_missing",
+   "homology_hit",
+   "construct_unresolved",
+   "substrate_undefined",
+   "condition_missing"
+  ],
+  "silent_deletion": "prohibited",
+  "split_policy": "family-aware, label-independent, frozen once; validation is the only calibration fit set",
+  "field_conventions": "docs/PANEL_DATA_DICTIONARY_20261020_CN.md section 1"
+ },
+ "evaluation": {
+  "prior_identity_frozen_before_training": true,
+  "metrics": ["spearman", "pairwise_accuracy", "top_10pct_enrichment"],
+  "metric_scope": "within-campaign, macro-averaged",
+  "baselines": ["random ranking", "unmodified frozen prior ranking"],
+  "calibration": "fit on validation only; report interval width and coverage before and after",
+  "blind_deposit_required": true,
+  "one_final_evaluation": true,
+  "deviations_logged_before_unblinding": true
+ },
+ "optional_extension_in_vivo": {
+  "status": "not_frozen",
+  "inputs": ["protein abundance (paxDb/literature)", "strain titer weak labels", "FBA flux context"],
+  "admissible_into_frozen_files": false
+ },
+ "acquisition_files": [
+  "hda_families.csv",
+  "hda_constructs.csv",
+  "hda_substrate_ladder.csv",
+  "hda_records.csv",
+  "hda_negatives.csv",
+  "hda_campaigns.csv",
+  "hda_sequences.fasta",
+  "hda_provenance.json",
+  "hda_split.json"
+ ],
+ "relationship_to_other_protocols": {
+  "temporal_absolute_kinetics_pool": "separate; rows admitted here do not count toward the 300/30/50 gates and vice versa",
+  "panel_kcat_20261020": "wet-lab panel remains the preferred source for negatives and missing-condition rows; field conventions shared",
+  "prospective_candidate_ranking": "campaign structure, blind deposit, and one-evaluation policy adopted from it"
+ },
+ "claim_boundary": "Draft data specification only. No families, constructs, substrates, labels, campaigns, predictions, scores, or readiness claims are supplied. Gates are draft values and may change before freezing. Nothing here trains a model or validates one."
+}

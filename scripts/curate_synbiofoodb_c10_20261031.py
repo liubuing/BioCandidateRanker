@@ -30,7 +30,7 @@ import csv
 import hashlib
 import json
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -158,10 +158,6 @@ def main() -> int:
     by_name_key = {
         (row["name"] or "").strip().lower(): row for row in matched
     }
-
-    with (dataset_dir / "compounds.csv").open(encoding="utf-8-sig", newline="") as handle:
-        header = csv.DictReader(handle).fieldnames or []
-    id_column = "compound_id" if "compound_id" in header else "id"
 
     records: list[dict] = []
     with (dataset_dir / "biomanufacturing.csv").open(encoding="utf-8-sig", newline="") as handle:

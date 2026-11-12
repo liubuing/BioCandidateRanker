@@ -1,5 +1,11 @@
 # 投稿元数据待填清单
 
+> **状态（2026-11-03 核对）**：本清单自 2026-09-25 起未再勾选；原定 11-01 投稿未发生（盘上无回执）。剩余人工项：§2 的 5 项元数据 + §3 的 Zenodo DOI + §4 的 `built_from_commit` 核对。归档 zip（`artifacts/release-archive/software-implementation-v6-redacted.zip`）已就绪，2026-11-03 复跑 `scripts/verify_release_archive.py` 返回 `valid: true, issues: []`，只差上传。
+
+> **2026-11-03 第二轮（大修）**：标题去戏剧化（`3.1 The From-Scratch Multimodal Paradox` → `A from-scratch encoder adds no complementary signal`；`4.4 Toward Honest Benchmarking` → `Benchmarking discipline`）；删论点公告式开头（`The central observation is that…`、`核心观察是…`）与泛化开头（`This has practical implications for the field`、`这对领域具有实践启示`）；去 `should serve as` / `你的…` 第二人称 / `we echo the call` 等书面套句；CN 同步镜像。数字以 `(?<![A-Za-z])` + 标识符掩码（ESM-2 等）复核全等，引用全等。四份 DOCX 已再次导出（00:25）。
+
+> **2026-11-03 正文去 AI 味 pass**：EN 18 处、CN 13 处长破折号清零（改逗号、句号、冒号、括号）；删 EN "with implications for the field" 与 CN "领域启示" 各一处；引言三个连续以 We 开头的段落改掉两个。数字、引用、DOI 逐项 multiset 比对一致（`numtokens`/`cites` 全等）。四份 DOCX 已由 `scripts/export_manuscript_docx.py` 重新导出（2026-11-03 00:21）。PDF 已用 LibreOffice 重导（12:48，EN 12 页 / CN 13 页，旧 7-30 版归档为 `*.pdf.bak-20260730`）；CN PDF 页面渲染正确，但文本层提取会乱序（字体子集问题），需要检索文字时以 DOCX 为准。
+
 > 日期：2026-09-25（当日执行批次见文末执行日志）。这份清单是"机器人扫不出来的字段"的唯一权威列表：面板的占位符扫描覆盖稿件正文，本清单覆盖元数据。每填一项在复选框打勾；全部完成后才具备提交条件。
 
 ## 1. 稿件正文中的占位符（双盲投稿的处理方式特殊）

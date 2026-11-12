@@ -1,0 +1,117 @@
+{
+ "schema_version": 1,
+ "protocol_id": "catpred-ensemble-m1-20261112",
+ "protocol_version": "1.0",
+ "status": "leaky_split_reference_only_amendment_2",
+ "purpose": "Preserve the three-member kcat ensemble as a leaky-split reference comparison only. It is no longer a frozen M1 tool: its official-split test rows share 20% sequence clusters with train, and its conditional member was trained and evaluated on the same test split. Rebuild a family-cold ensemble under a new protocol after M2 completes.",
+ "freeze_context": "The three-member ensemble was first observed as a draft-period diagnostic (ensemble-diagnostic.json, test RMSE 1.1064/1.1047 across two context-construction variants). Those numbers were produced on the official CatPred-DB split, which is not family-cold, and with a conditional member whose loader served the test split for training and evaluation. Amendment 2 therefore demotes this protocol from a frozen tool to a leaky-split reference record.",
+ "source_corpus": {
+  "package": "artifacts/catpred-baseline/kcat-normalized.jsonl",
+  "sha256": "cded217053ceb092808bfb92810c1eded0992ab161f4b00885f411377d035bab",
+  "protocol": "configs/catpred_baseline_protocol.json",
+  "overlap_audit": "artifacts/external/catpred-db/overlap-audit.json"
+ },
+ "members": [
+  {
+   "id": "chunk-transformer-seed42",
+   "kind": "biocandidate.cli checkpoint",
+   "checkpoint": "artifacts/catpred-baseline/draft-runs/chunk-transformer-seed42/best.pt",
+   "sha256": "aac7f4c1138e29a43f94122d616760c08d991ef32d184b286d15a110fb4767ed",
+   "test_rmse": 1.2076,
+   "test_pearson": 0.6799
+  },
+  {
+   "id": "esm2-t12-unfrozen-seed42",
+   "kind": "biocandidate.cli checkpoint",
+   "checkpoint": "artifacts/catpred-baseline/draft-runs/esm2-t12-unfrozen-seed42/best.pt",
+   "sha256": "36afc5b96fa5b7687de4b0f4634345111e53f0b6fd8b827303613dd3cdb59d33",
+   "test_rmse": 1.2302,
+   "test_pearson": 0.659
+  },
+  {
+   "id": "conditional-v2-seed42",
+   "kind": "wrapped checkpoint (scripts/train_conditional_kcat.py)",
+   "checkpoint": "artifacts/catpred-baseline/conditional-seed42/best.pt",
+   "sha256": "d78d2d47e77ac6b2418344d6cdf682501dc7336c766bb354a8f510db6d91b650",
+   "test_rmse_official": 1.2125,
+   "note": "checkpoint retrained 2026-11-12 after an output-directory collision destroyed the original seed-42 weights; same seed, data, and hyperparameters; hash amended per amendment 1",
+   "status": "retracted_pending_rerun",
+   "retracted": true,
+   "retraction_reason": "loader closure served the test split for training and evaluation"
+  }
+ ],
+ "aggregation": {
+  "rule": "arithmetic mean of per-row predicted means across the three members",
+  "seed_policy": "seed-42 members are the frozen tool; seeds 7/123 of the two cheap members are robustness replicates reported alongside, not extra ensemble members",
+  "known_caveat": "the conditional member must be invoked through scripts/train_conditional_kcat.py's context construction; mixing context constructions across members is prohibited",
+  "known_bug": "the pre-fix ensemble-diagnostic \"mean_of_3\" actually averaged four members because esm2-t30-frozen was included in the preds dict; the conditional member was also scored with temperature/pH set to None"
+ },
+ "calibration_policy": {
+  "fit_partition": "validation only",
+  "method": "per-member scalar on validation residuals; ensemble sd via independence assumption sqrt(sum sd_i^2)/3, reported as an approximation",
+  "reporting": "test coverage before and after calibration; uncertainty remains uncalibrated-in-the-publication sense until an independent fit is available"
+ },
+ "evaluation_rules": {
+  "primary_metric": "leaky-split historical comparison only; no primary confirmatory metric",
+  "secondary": [
+   "mae",
+   "pearson",
+   "coverage_1sigma",
+   "coverage_2sigma"
+  ],
+  "prohibited": [
+   "claiming the ensemble as an independent external benchmark (all members trained on CatPred-DB train rows)",
+   "scoring UniKP-corpus checkpoints in this ensemble path without a new frozen protocol and the MMseqs2 family control from the overlap audit",
+   "extending the activity-surface grid beyond the corpus-supported temperature range without marking extrapolation"
+  ]
+ },
+ "activity_surface_rule": {
+  "interpolation_range_C": [
+   25.0,
+   37.0
+  ],
+  "reason": "the draft surface showed a monotone low-temperature artifact: all grid optima at the 20 C edge, inconsistent with Arrhenius chemistry; 25-37 C is a conservative interpolation window. The corpus has 89.13% of train rows in 20-40 C and 1,100 rows at >=60 C, so this is not a 95-percent coverage claim.",
+  "marking": "every surface row outside the interpolation range must carry extrapolated=true"
+ },
+ "disposition": {
+  "decision": "leaky_split_reference_only",
+  "decided_on": "2026-11-12",
+  "reasons": [
+   "official CatPred-DB split is not family-cold: 2,226 of 2,316 test rows share a 20% sequence cluster with train, and 1,343 sequences are exact duplicates (artifacts/catpred-baseline/split-leakage-audit.json)",
+   "conditional-v2 member was trained and evaluated on the same test split because of the per-split Dataset closure bug; see configs/catpred_retractions.json",
+   "the published ensemble_mean_of_3 actually averaged four members (t30 was included in the preds dict), and the conditional member was scored with temperature/pH set to None"
+  ],
+  "permitted_use": [
+   "historical comparison against a leaky official split",
+   "member-level diagnostics that are explicitly labelled leaky-split"
+  ],
+  "prohibited_use": [
+   "candidate ranking",
+   "publication claim of generalization",
+   "calling M1 a frozen or governed tool",
+   "mixing it with family-cold M2 numbers"
+  ],
+  "replacement": "M2 family-cold retraining (artifacts/catpred-baseline/kcat-split-familycold.json) plus a new ensemble protocol only after every member has an independent validation/test record and a clean loader-isolation receipt"
+ },
+ "claim_boundary": "Leaky-split reference comparison only. Not a frozen tool, not an independent external benchmark, not homology-cold validation, not a titer or fermentation claim, not factor-optimization advice. All training and evaluation occurred on the CatPred-DB corpus; the official split is sequence-leaky and the conditional member was in-sample. Cross-corpus use requires a new frozen protocol.",
+ "amendments": [
+  {
+   "amendment": 1,
+   "date": "2026-11-12",
+   "reason": "output-directory collision (scripts/train_conditional_kcat.py lacked --output-dir) overwrote the seed-42 conditional checkpoint during seed-7/123 replicates",
+   "action": "conditional seed-42 member retrained with identical configuration; member sha256 updated; all other members unchanged",
+   "old_sha256": "f7ce4b596f6690ee566088225fde0e9b0256bf083495278beae9eda16ac05036",
+   "new_sha256": "d78d2d47e77ac6b2418344d6cdf682501dc7336c766bb354a8f510db6d91b650"
+  },
+  {
+   "amendment": 2,
+   "date": "2026-11-12",
+   "reason": "official-split leakage audit and conditional-loader retraction invalidate the frozen-tool interpretation",
+   "action": "status demoted to leaky_split_reference_only; conditional member and M1 ensemble numbers retracted pending rerun; M2 family-cold becomes the replacement path",
+   "evidence": [
+    "artifacts/catpred-baseline/split-leakage-audit.json",
+    "configs/catpred_retractions.json"
+   ]
+  }
+ ]
+}

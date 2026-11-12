@@ -1,0 +1,81 @@
+{
+ "schema_version": 1,
+ "protocol_id": "catpred-baseline-kcat-20261109",
+ "protocol_version": "0.1",
+ "status": "draft_unfrozen",
+ "purpose": "First standalone CatPred-DB kcat baseline for BioCandidateRanker: establishes the license-clean corpus pipeline, the 3080-20G training profile, and the reference numbers that any multi-factor (contract v2) model must beat.",
+ "claim_boundary": "Draft protocol only. The smoke run (artifacts/catpred-baseline/smoke, 1 epoch) validated the pipeline and carries no scientific claim. Frozen results from the UniKP corpus remain authoritative; CatPred-DB numbers are a new development axis, not an external validation of existing checkpoints. The official CatPred-DB split is NOT family-cold: 2,226 of 2,316 test rows share a 20% sequence cluster with train (artifacts/catpred-baseline/split-leakage-audit.json). Official-split numbers are leaky-split comparisons only; family-cold numbers require the M2 split (artifacts/catpred-baseline/kcat-split-familycold.json).",
+ "split_leakage": {
+  "audit": "artifacts/catpred-baseline/split-leakage-audit.json",
+  "official_split_is_family_cold": false,
+  "test_rows_sharing_train_20pct_cluster": 2226,
+  "test_rows": 2316,
+  "exact_sequence_duplicates_train_test": 1343,
+  "family_cold_split": "artifacts/catpred-baseline/kcat-split-familycold.json",
+  "rule": "official-split metrics must be labelled leaky_split_comparison; they cannot support a generalization claim"
+ },
+ "source": {
+  "corpus": "catpred-db",
+  "role_in_license_inventory": "permitted_with_attribution",
+  "acquisition_manifest": "artifacts/external/catpred-db/acquisition_manifest.json",
+  "attribution": "CatPred-DB by RosettaCommons, CC-BY-4.0; cite the CatPred publication",
+  "package": {
+   "jsonl": "artifacts/catpred-baseline/kcat-normalized.jsonl",
+   "jsonl_sha256": "cded217053ceb092808bfb92810c1eded0992ab161f4b00885f411377d035bab",
+   "size_bytes": 28455662,
+   "manifest": "artifacts/catpred-baseline/kcat-manifest.json",
+   "split_manifest": "artifacts/catpred-baseline/kcat-split.json"
+  }
+ },
+ "scope_decisions": {
+  "endpoint": "log10_kcat only",
+  "standalone": "CatPred-DB trained and evaluated on its own official stage splits; UniKP corpus is NOT mixed in, so the 385 pair-overlap duplicates (overlap-audit.json) require no decision in this protocol",
+  "km_deferred": "Km (41,174 rows) is a separate later protocol; UniKP has no Km, so Km brings no duplicate question but doubles run cost",
+  "contract": "strict v1 (no temperature/pH conditioning); factor conditioning is contract v2 scope",
+  "overlap_gate_status": "passed: artifacts/external/catpred-db/overlap-audit.json records 385/23147 kcat pair overlap (1.7%), kcat test split pair overlap 36/2316 rows; sequence-level homology control (MMseqs2) remains mandatory before any cross-corpus claim"
+ },
+ "training_profile": {
+  "seeds": [7, 42, 123],
+  "epochs": 30,
+  "batch_size": 64,
+  "learning_rate": 0.0002,
+  "early_stopping_patience": 5,
+  "primary_rung": {
+   "protein_encoder": "esm2",
+   "esm2_model": "esm2_t12_35M_UR50D",
+   "esm2_unfreeze": false,
+   "note": "matches the strongest historical single rung; t30/t33 and unfreezing are follow-up rungs under the ESM-2 ladder protocol"
+  },
+  "reference_rung": {
+   "protein_encoder": "chunk_transformer",
+   "d_model": 128,
+   "note": "the historical default architecture for continuity with UniKP-corpus results"
+  },
+  "uncertainty_mode": "heteroscedastic",
+  "fusion_mode": "task_query",
+  "conflict_policy": "not_applicable_standalone",
+  "smoke_completed": {
+   "output_dir": "artifacts/catpred-baseline/smoke",
+   "epochs": 1,
+   "validation_rmse": 1.6124,
+   "mean_baseline_rmse": 1.6145,
+   "validation_pearson": 0.1779,
+   "coverage_1sigma": 0.7438,
+   "coverage_2sigma": 0.9511,
+   "role": "pipeline validation only"
+  }
+ },
+ "evaluation": {
+  "primary_metric": "validation_rmse",
+  "secondary_metrics": ["test_rmse", "mae", "pearson", "coverage_1sigma", "coverage_2sigma"],
+  "mean_baseline_required": true,
+  "external_rule": "CatPred test split is a development test for this protocol, not an independent benchmark; UniKP-trained checkpoints must not be scored here and presented as external validation",
+  "cross_corpus_rule": "any future joint UniKP+CatPred training or CatPred-test scoring of UniKP checkpoints requires a new frozen protocol and must respect artifacts/external/catpred-db/overlap-audit.json"
+ },
+ "freeze_policy": {
+  "protocol_frozen_before_labels_reuse": true,
+  "source_identity_bound": true,
+  "results_only_from_checkpoints_trained_under_this_protocol": true,
+  "deviations_logged": true
+ }
+}
