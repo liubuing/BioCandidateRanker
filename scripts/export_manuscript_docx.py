@@ -17,6 +17,7 @@ import re
 from pathlib import Path
 
 from docx import Document
+from docx.oxml import OxmlElement
 from docx.shared import Pt
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,6 +75,12 @@ def add_table(doc: Document, rows: list[list[str]]) -> None:
                 run.font.size = Pt(9)
                 if i == 0:
                     run.bold = True
+    # Repeat the header row and keep each row intact when a long table crosses
+    # a page boundary; otherwise the continuation loses its column labels.
+    trPr = table.rows[0]._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:tblHeader"))
+    for row in table.rows:
+        row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
 
 
 def convert(md_path: Path, docx_path: Path) -> None:
@@ -112,6 +119,7 @@ def convert(md_path: Path, docx_path: Path) -> None:
             else:
                 para = doc.add_heading("", level=level - 1)
             add_runs(para, heading.group(2))
+            para.paragraph_format.keep_with_next = True
             i += 1
             continue
 
@@ -137,6 +145,8 @@ def convert(md_path: Path, docx_path: Path) -> None:
         if line.strip():
             para = doc.add_paragraph()
             add_runs(para, line.strip())
+            if re.match(r"^\*\*(Table|表)\b", line.strip()):
+                para.paragraph_format.keep_with_next = True
         i += 1
 
     doc.save(docx_path)

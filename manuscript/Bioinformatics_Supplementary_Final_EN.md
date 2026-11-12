@@ -1,6 +1,6 @@
 # Supplementary Material
 
-**Pretrained Protein Representations Improve Enzyme Kinetic Prediction under Homology-Cold Evaluation**
+**Leakage-controlled re-benchmarking of enzyme kinetic predictors**
 
 [Authors anonymized for review]
 

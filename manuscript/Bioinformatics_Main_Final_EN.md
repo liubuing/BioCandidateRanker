@@ -1,14 +1,16 @@
-# Pretrained Protein Representations Improve Enzyme Kinetic Prediction under Homology-Cold Evaluation
+# Leakage-controlled re-benchmarking of enzyme kinetic predictors
 
 [Authors anonymized for review]
 
 ## Abstract
 
-**Motivation:** Multimodal architectures jointly encoding protein sequence, substrate graph, and reaction context have been proposed for enzyme kinetic prediction, yet their advantage over single-modality baselines remains poorly characterized under homology-cold evaluation.
+**Motivation:** Machine-learning models for enzyme turnover number (kcat) are increasingly used to prioritize enzyme candidates, and each new framework reports a higher leaderboard position than the last. Those rankings usually come from random or partially held-out splits in which test enzymes can share sequence homology with training enzymes. How much of a reported advantage survives leakage control, and whether absolute kcat prediction transfers to candidate ranking, has not been systematically measured.
 
-**Results:** We evaluate BioCandidateRanker for log10(kcat) prediction under a frozen MMseqs2 homology-cold split (30% identity, 16,838 pairs). With a from-scratch encoder, a Morgan fingerprint MLP nearly matches the multimodal model (RMSE 1.4756 vs. 1.4699). With frozen ESM-2, three-seed RMSE is 1.5025 for protein only, 1.4454 for protein plus substrate, and 1.3916 for the full model. Retrained modern predictors achieve RMSE 1.4093 (UniKP), 1.3893 (CatPred), and 1.3876 (CataPro) on the same split; family-level paired bootstrap intervals for every RMSE difference cross zero. These modality comparisons are post-hoc diagnostics on an already observed internal test. Zero-shot transfer to EnzEngDB fitness ranking (Spearman 0.071) and the IMDH landscape (Spearman −0.166) is poor.
+**Results:** We audit four published predictors and re-benchmark them on a frozen MMseqs2 30%-identity homology-cold split. The published UniKP/DLKcat corpus contains every test sequence (1,646/1,646); CataPro's published table shares 1,127/1,646 exact sequence-substrate pairs (68.5%) with the test set; and the CatPred-DB official split places 2,226/2,316 test rows (96.1%) in 20% sequence clusters that also occur in training. After retraining all methods on the same frozen training partition, test RMSE clusters at 1.3876–1.4093 (CataPro, CatPred, our model, UniKP), every family-level paired bootstrap interval for RMSE differences includes zero, and DLKcat collapses to 1.7138. On a zero-cluster-overlap family-cold split, the same three-member ensemble degrades from 1.1399 to 1.5129 (+0.373 RMSE, 33%), and a conditional temperature/pH variant that is the strongest member on the leaky split becomes the weakest on the cold split. Zero-shot transfer to EnzEngDB campaign ranking (Spearman 0.071) and the IMDH mutation landscape (−0.166) is no better than random. The one reproducible positive result is representational: with frozen ESM-2, RMSE improves from 1.5025 to 1.4454 to 1.3916 as substrate and reaction context are added, whereas a from-scratch encoder shows no fusion gain (1.4699 vs. 1.4756 for a Morgan fingerprint MLP).
 
-**Availability and Implementation:** All code, frozen evaluation protocols, and generated result artifacts are deposited in a public archive (DOI to be inserted upon acceptance). The log10(kcat) development corpus is not redistributed; scripts that reconstruct the frozen split from a locally obtained copy are provided. The evaluated external benchmarks (EnzEngDB v1, CC BY 4.0; Lunzer IMDH landscape, CC0) are redistributed with attribution under their original licenses.
+**Conclusions:** Reported leaderboard positions in kcat prediction are not reproducible under leakage control. Fair evaluation yields parity among modern methods, and absolute kcat accuracy does not establish candidate-ranking utility. Prospective, endpoint-matched, family-cold campaigns are required before kcat models can be used to prioritize enzymes.
+
+**Availability and Implementation:** All code, frozen evaluation protocols, audit scripts, and the retraction ledger are deposited in a public archive (DOI to be inserted upon acceptance). The log10(kcat) development corpus is not redistributed; scripts that reconstruct the frozen split from a locally obtained copy are provided. The evaluated external benchmarks (EnzEngDB v1, CC BY 4.0; Lunzer IMDH landscape, CC0) are redistributed with attribution under their original licenses.
 
 **Supplementary information:** Supporting information is provided with the submission.
 
@@ -16,19 +18,17 @@
 
 ## 1 Introduction
 
-Enzyme kinetic parameters, particularly the catalytic turnover number kcat, are fundamental to metabolic engineering, enzyme discovery, and systems biology (Bar-Even et al., 2011; Kroll et al., 2023). Experimental measurement of kcat is labor-intensive, motivating computational prediction methods that can prioritize candidates for wet-lab validation (Schomburg et al., 2004).
+Enzyme kinetic parameters, particularly the catalytic turnover number kcat, are fundamental to metabolic engineering, enzyme discovery, and systems biology (Bar-Even et al., 2011; Kroll et al., 2023). Measuring kcat is slow and expensive, so computational predictors are increasingly used to decide which enzyme variants are worth assaying (Schomburg et al., 2004). A new predictor is typically justified by a lower error than its predecessors on a held-out test set.
 
-Recent approaches frame kcat prediction as a multimodal learning problem, jointly encoding protein sequence, substrate molecular structure, and reaction context (Li et al., 2022; Yu et al., 2023; Kroll et al., 2023; Boorla and Maranas, 2025). The implicit assumption is that multimodal fusion provides complementary signal beyond what any single modality captures. That principle is well established in other domains (Baltrušaitis et al., 2019), but it has not been rigorously tested for enzyme kinetics under evaluation conditions that prevent information leakage through sequence homology.
+That justification is only as strong as the test set. When test proteins share sequence homology with training proteins, a model can succeed by recalling a near-duplicate rather than by learning kinetics. The problem is well documented in machine learning under the name of leakage (Kaufman et al., 2012; Kapoor and Narayanan, 2023), and protein benchmarks have long used homology-aware splits to avoid it (Rost, 1999). Yet kcat prediction papers rarely report how much of their test set overlaps the training corpora of the methods they compare against, and reported rankings are often treated as stable properties of the methods.
 
-Protein language models pretrained on evolutionary-scale sequence databases have transformed protein representation learning (Rives et al., 2021; Lin et al., 2023; Elnaggar et al., 2022). ESM-2 (Lin et al., 2023) and ProtTrans (Elnaggar et al., 2022) produce per-residue embeddings that capture structural and functional information without explicit structure determination (Jumper et al., 2021). Whether these representations provide actionable signal for kinetic parameter prediction, beyond what simpler sequence features capture, remains an open question (Hie et al., 2022).
+The stakes are practical. If the ranking is an artifact of split construction, then a laboratory choosing a predictor for candidate prioritization is choosing based on noise. If absolute kcat accuracy does not imply the ability to rank variants within an engineering campaign, then even an accurate predictor may be the wrong tool for the decision at hand.
 
-We identify a confound: when the protein encoder is trained from scratch on limited data (~13K training pairs), the protein modality contributes negligible signal, and a substrate-only Morgan fingerprint baseline (Rogers and Hahn, 2010) achieves comparable performance. The architecture therefore looks effective, but only in the weak sense that it does not underperform the substrate-only baseline; it provides no measurable fusion benefit. This matches a recurring observation in molecular property prediction, where simple baselines often match or exceed complex architectures (Wu et al., 2018; Yang et al., 2019).
+We therefore ask three questions. First, how much of the published kcat evidence survives leakage control? Second, after retraining modern predictors on an identical, homology-cold training partition, do their errors separate? Third, does absolute kcat prediction transfer to candidate-ranking endpoints that matter for enzyme engineering?
 
-Pretrained protein language model representations resolve this limitation. Replacing the from-scratch protein encoder with frozen ESM-2 embeddings (Lin et al., 2023) transforms the multimodal signal from negligible to substantial, yielding consistent improvements across three random seeds on a frozen homology-cold test set.
+We address them with a frozen re-benchmarking design. We audit sequence-, pair-, cluster-, and family-level overlap between four published predictors and our evaluation sets; we retrain UniKP, DLKcat, CataPro, and CatPred under their published settings on one frozen training partition; we evaluate a zero-cluster-overlap family-cold split; and we test zero-shot transfer to two external ranking endpoints. We also decompose the modality contribution under matched controls, because a from-scratch multimodal model can appear effective simply by matching a substrate-only baseline.
 
-That internal predictive gain does not transfer to practical candidate ranking tasks. Zero-shot evaluation on EnzEngDB engineering fitness data (Long et al., 2026) and the Lunzer ancient adaptive IMDH landscape (Lunzer et al., 2005) both produce results indistinguishable from or worse than random ranking. The gap between absolute kcat prediction and relative engineering fitness is itself a scientifically informative negative result (Hie et al., 2022).
-
-Our contributions are: (1) an evaluation of pretrained protein representations and post-hoc modality controls under a frozen homology-cold split; (2) a comparison with retrained UniKP, DLKcat, CataPro, and CatPred under the same split; and (3) a characterization of poor transfer from kcat prediction to engineering-fitness ranking.
+Our contributions are: (1) a leakage audit showing that published kcat evaluation sets overlap their training corpora at sequence, pair, and cluster level; (2) a same-split re-benchmark in which modern predictors are statistically indistinguishable, with DLKcat as the exception that collapses; (3) a family-cold quantification of the leakage gap, including the reversal of the strongest leaky-split member; (4) evidence that absolute kcat prediction does not transfer to two candidate-ranking endpoints; and (5) a reproducible protocol and retraction ledger that make these claims checkable rather than asserted. We do not claim a new state of the art; the paper's claim is about what the current evidence supports.
 
 ---
 
@@ -36,146 +36,171 @@ Our contributions are: (1) an evaluation of pretrained protein representations a
 
 ### 2.1 Architecture
 
-BioCandidateRanker encodes three modalities into a shared d-dimensional space before task-query fusion, following the general paradigm of multimodal transformer architectures (Vaswani et al., 2017; Baltrušaitis et al., 2019):
+BioCandidateRanker encodes protein sequence, substrate molecular graph, and reaction context into a shared space and fuses them with task-specific query tokens; the architecture is described in full in the Supplementary Methods and summarized here because it is not the paper's main variable. Protein sequences are encoded either by a chunked Transformer trained from scratch or by a frozen ESM-2 backbone (esm2_t6_8M_UR50D; Lin et al., 2023) followed by chunk pooling. Substrates are encoded by a sparse message-passing network with GRU updates (Gilmer et al., 2017; Cho et al., 2014). Organism, EC number, enzyme type, and reaction string are hashed into 4,096 buckets (Weinberger et al., 2009). A cross-attention fusion layer combines the modality tokens with learnable task queries, and per-task heads output a mean and log-variance under a heteroscedastic Gaussian likelihood (Nix and Weigend, 1994; Kendall and Gal, 2017). An optional eight-dimensional FBA context interface is present but inactive in every experiment reported here.
 
-**Protein sequence.** We evaluate two protein encoders. The *chunk Transformer* partitions the amino acid sequence into fixed-size chunks (default 128 residues), applies a local Transformer encoder (Vaswani et al., 2017) within each chunk with O(L × chunk_size) complexity, and produces one pooled token per chunk. This design balances receptive field with computational tractability for long sequences, analogous to chunked attention strategies in long-document NLP (Beltagy et al., 2020). The *ESM-2 encoder* remaps the 20 standard amino acids to the ESM-2 vocabulary, runs the frozen pretrained backbone (esm2_t6_8M_UR50D, 6 layers, 320 dimensions; Lin et al., 2023), projects per-residue representations to d dimensions through a learned linear-SiLU-LayerNorm module, and applies the same chunk-pooling strategy. Sequences exceeding 512 residues are truncated before the ESM-2 backbone.
+### 2.2 Data and leakage audit
 
-**Substrate molecular graph.** Atoms are embedded from six categorical features (atomic number, degree, formal charge, aromaticity, hybridization, hydrogen count) and bonds from type, conjugation, and ring membership. A sparse message-passing neural network (Gilmer et al., 2017) with GRU updates (Cho et al., 2014) and mean aggregation produces a single graph-level token per molecule. This follows the molecular graph neural network paradigm established by MPNN (Gilmer et al., 2017) and extended by SchNet (Schütt et al., 2018) and DimeNet (Gasteiger et al., 2020).
+The development corpus derives from the UniKP/DLKcat-associated dataset (Li et al., 2022; Yu et al., 2023): 17,010 raw rows, 16,838 accepted after removing non-positive values and multi-component SMILES, with 395 duplicate enzyme-substrate pairs aggregated by median on the log10 scale. The source provides corpus-level provenance only; record-level citations are unavailable. The underlying measurements originate primarily from BRENDA (Schomburg et al., 2004).
 
-**Reaction context.** Organism, EC number, enzyme type, and reaction string are hashed into a fixed vocabulary (4096 buckets) and embedded with learned field positions, following feature hashing strategies for high-cardinality categorical data (Weinberger et al., 2009). An optional FBA context vector (reserved interface for flux balance analysis integration; Orth et al., 2010) is projected to the shared dimension but inactive in all reported experiments.
+We define four overlap levels. *Sequence overlap* counts test rows whose protein sequence occurs in a published training corpus. *Pair overlap* counts test rows whose exact (sequence, canonical substrate SMILES) pair occurs in that corpus. *Cluster overlap* counts CatPred-DB test rows assigned to a 20% sequence cluster that also contains a training row. *Family overlap* counts CatPred-DB sequences that share an MMseqs2 30%-identity/80%-coverage family with the UniKP development corpus. Exact matches are computed after whitespace stripping, uppercasing, and RDKit canonicalization; no fuzzy matching is used.
 
-**Task-query fusion.** Three modality token sequences are concatenated with learnable task-specific query vectors. A cross-attention layer (Vaswani et al., 2017) followed by a Transformer encoder fuses information, and per-task MLP heads produce mean and log-variance outputs for heteroscedastic Gaussian prediction (Nix and Weigend, 1994; Kendall and Gal, 2017).
+### 2.3 Frozen homology-cold split
 
-### 2.2 Data
+Protein sequences are clustered with MMseqs2 (Steinegger and Söding, 2017; version 5d152c612b6ad2a56f657b7a02c127eceaea2a75) at 30% minimum identity, 80% coverage, and coverage mode 0. The frozen split assigns 2,204 clusters to train/validation/test partitions: 13,157 / 1,640 / 1,646 rows after median aggregation. No test cluster shares homology above the threshold with a training cluster. The split manifest is SHA256-bound to the source file identity (Pineau et al., 2021).
 
-The development corpus derives from a UniKP/DLKcat-associated dataset (Li et al., 2022; Yu et al., 2023): 17,010 raw rows, 16,838 accepted after filtering non-positive values and multi-component SMILES. Duplicate enzyme-substrate pairs (395) are aggregated by median on the log10 scale. The source has corpus-level provenance only; record-level citations are unavailable. The underlying kinetic data originates primarily from BRENDA (Schomburg et al., 2004) as compiled by the UniKP project.
+### 2.4 Family-cold split
 
-### 2.3 Homology-Cold Split
+To test whether conclusions survive a stricter, zero-overlap partition, we use the sequence-cluster labels distributed with CatPred-DB (Boorla and Maranas, 2025). Whole 20% clusters are assigned 80/10/10 by cluster count with seed 20261112, producing 19,168 / 2,279 / 1,704 rows and 2,047 / 256 / 256 clusters with zero cluster overlap. This split is stricter than the 30% identity threshold used for the UniKP corpus and is the only split in this paper that supports a leakage-controlled CatPred-DB comparison.
 
-Protein sequences are clustered with MMseqs2 (Steinegger and Söding, 2017; version 5d152c612b6ad2a56f657b7a02c127eceaea2a75) at 30% minimum identity, 80% coverage, coverage mode 0. This threshold follows established practice for homology-aware protein benchmarks (Rost, 1999). The frozen split assigns 2,204 clusters to train/validation/test partitions: 13,157 / 1,640 / 1,646 rows after median aggregation. No test cluster shares homology with any training cluster above the threshold. The split manifest is SHA256-bound to the source file identity, ensuring reproducibility (Pineau et al., 2021).
+### 2.5 Training protocol
 
-### 2.4 Training Protocol
+All models use AdamW (Loshchilov and Hutter, 2019) with weight decay 0.01, gradient clipping at norm 1.0, and heteroscedastic Gaussian NLL with masked multitask support. The ESM-2 experiments use batch size 4 with gradient accumulation over 8 micro-batches (effective batch 32), cosine annealing with 2-epoch warmup (Loshchilov and Hutter, 2017), and early stopping with patience 4 on validation loss. The from-scratch baseline uses batch size 32 for 3 epochs. Three seeds (7, 42, 123) are run under a protocol frozen before execution (Pineau et al., 2021; Bouthillier et al., 2021). The CatPred-DB family-cold runs use seed 42 because the split is single-seed by design; no seed variance is claimed for them.
 
-All models use AdamW (Loshchilov and Hutter, 2019) with weight decay 0.01, gradient clipping at norm 1.0, and heteroscedastic Gaussian NLL loss (Nix and Weigend, 1994) with masked multitask support. The ESM-2 experiments use batch size 4 with gradient accumulation over 8 micro-batches (effective batch 32), cosine annealing learning rate schedule (Loshchilov and Hutter, 2017) with 2-epoch linear warmup, and early stopping with patience 4 on validation loss. The from-scratch baseline uses batch size 32 for 3 epochs following the original protocol. Three seeds (7, 42, 123) are run under a protocol frozen before execution, following multi-seed evaluation best practices (Pineau et al., 2021; Bouthillier et al., 2021).
+### 2.6 Baselines and Mode B retraining
 
-### 2.5 Baselines
+Baselines are: train-set mean; amino-acid composition MLP; Morgan radius-2 2048-bit fingerprint MLP (Rogers and Hahn, 2010); ridge variants of both feature sets; a late-concatenation multimodal model with identical encoders and budget; and four published predictors retrained on the frozen training partition under their published settings. UniKP uses frozen SMILES-Transformer and ProtT5 features with an ExtraTrees regressor (Yu et al., 2023). DLKcat uses its pinned upstream commit and published hyperparameters (Li et al., 2022). CataPro uses its official prediction head and default optimizer over cached ProtT5 and MolT5 features, with fixed-validation early stopping replacing the official ten-fold scheme (Wang et al., 2025). CatPred uses an adapted pipeline (non-standard residues mapped to a zero embedding, memory-mapped feature cache, per-member seed revision) around frozen 650M-parameter ESM-2 features and official ensemble inference; it is not a bit-level reproduction of the upstream training run (Boorla and Maranas, 2025).
 
-(1) Train-set mean predictor. (2) Amino-acid composition MLP (20-dim, 128→64, 40 epochs). (3) Morgan radius-2 2048-bit fingerprint MLP (Rogers and Hahn, 2010; same architecture). (4) Ridge regression variants of both feature sets (alpha selected from {0.1, 1, 10, 100} on validation). (5) Late-concatenation multimodal model with identical encoders and training budget, representing the common early-fusion vs. late-fusion comparison (Baltrušaitis et al., 2019). (6) DLKcat (Li et al., 2022) evaluated under GPL-3.0-only on the IMDH landscape. (7) Published predictors retrained on the frozen training partition under their published settings: UniKP (Yu et al., 2023; frozen SMILES-transformer and ProtT5 features with an ExtraTrees regressor), DLKcat (Li et al., 2022; pinned upstream commit and published hyperparameters), CataPro (Wang et al., 2025; official prediction head and default optimizer over cached ProtT5 and MolT5 features, with fixed-validation early stopping replacing the official ten-fold scheme), and CatPred (Boorla and Maranas, 2025; adapted pipeline, with non-standard residues mapped to a zero embedding, a memory-mapped feature cache and per-member seed revision, around the frozen 650M-parameter ESM-2 features and official ensemble inference; not a bit-level reproduction of the upstream training run).
+Differences between models are assessed with a family-level paired bootstrap: the 219 MMseqs families of the test partition are resampled with replacement 5,000 times (seed 20260918), the same resample is applied to every model and seed, per-seed metrics are averaged, and seeds are not treated as independent samples. No multiple-comparison correction is applied, and the intervals reflect family resampling only; they do not capture retraining, re-splitting, or data-shift uncertainty.
 
-Differences between models were assessed with an exploratory family-level paired bootstrap: the 219 MMseqs families of the test partition are resampled with replacement 5,000 times (seed 20260918), the same resample weighting is applied to every model and seed, per-seed metrics are averaged, and seeds are not treated as independent samples. No multiple-comparison correction is applied, and the intervals reflect family resampling only; they do not capture retraining, re-splitting, or data-shift uncertainty.
+### 2.7 External evaluation
 
-### 2.6 External Evaluation
+**EnzEngDB v1** (Long et al., 2026; Zenodo DOI 10.5281/zenodo.17310823, CC BY 4.0): 462,092 experiment CSV rows, 245,945 strictly accepted across 160 campaigns. The frozen homology-cold selection removes sequences with MMseqs2 hits to UniKP, retaining 6,423 rows across 51 campaigns. Metrics are computed within each campaign and macro-averaged.
 
-**EnzEngDB v1** (Long et al., 2026; Zenodo DOI 10.5281/zenodo.17310823, CC BY 4.0): 462,092 experiment CSV rows, 245,945 strictly accepted across 160 campaigns. The frozen homology-cold selection removes all sequences with MMseqs2 hits to UniKP, retaining 6,423 rows across 51 campaigns. Metrics are computed within each campaign and macro-averaged, following campaign-aware evaluation protocols for enzyme engineering data (Hie et al., 2022).
+**Lunzer IMDH landscape** (Lunzer et al., 2005; Dryad DOI 10.5061/dryad.7nd70, CC0): 512 complete six-site genotypes of *E. coli* 3-isopropylmalate dehydrogenase with fitted ln(Km) and ln(kcat/Km) for NAD and NADP. All 512 variants have UniKP homologs (67–69% identity), so this is a mutation-sensitivity test, not homology-cold validation.
 
-**Lunzer IMDH landscape** (Lunzer et al., 2005; Dryad DOI 10.5061/dryad.7nd70, CC0): 512 complete six-site genotypes of *E. coli* 3-isopropylmalate dehydrogenase with fitted ln(Km) and ln(kcat/Km) for NAD and NADP. All 512 variants have UniKP homologs (67–69% identity), making this a mutation-sensitivity test rather than homology-cold validation. This landscape has been widely used as a benchmark for fitness prediction methods (Starr and Thornton, 2016).
+### 2.8 Reproducibility and retraction governance
 
-### 2.7 Reproducibility
-
-All data sources, splits, checkpoints, and evaluation outputs are bound by SHA256 file identities. Training fails if the source file hash changes. The software implementation is frozen with file-level manifests. MMseqs2 version, clustering parameters, and split assignments are recorded in machine-readable manifests. This approach addresses reproducibility concerns documented across machine learning (Pineau et al., 2021) and computational biology (Hutson, 2018).
+Every data source, split, checkpoint, and evaluation output is bound by a SHA256 file identity; training fails if a source hash changes, and evaluation refuses a checkpoint whose training manifest or split identity differs. The software implementation is frozen with a 38-file release manifest. Auxiliary experiments are covered by a checkpoint-level retraction ledger: a conditional temperature/pH experiment was withdrawn after an internal loader-isolation audit, and its numbers are not used here. The retraction is recorded as part of the release, not silently removed.
 
 ---
 
 ## 3 Results
 
-### 3.1 A from-scratch encoder adds no complementary signal
+### 3.1 Published evaluation splits overlap their training data
 
-Under the frozen homology-cold split, the task-query multimodal model with a from-scratch chunk Transformer protein encoder achieves a three-seed mean test RMSE of 1.4699 ± 0.0064 and Pearson of 0.2471 ± 0.0282. A Morgan fingerprint MLP, a single-modality model that ignores protein sequence entirely, achieves 1.4756 ± 0.0024 RMSE and 0.2566 ± 0.0188 Pearson. The multimodal model's RMSE advantage is 0.006 log10(s⁻¹), well within one standard deviation of the seed variability.
+We first measured how much of each evaluation set could be recovered from a published training corpus (Figure 1; Table 1). For UniKP and DLKcat, every one of the 1,646 test sequences occurs in the published training corpus, and 107 test rows (6.5%) share an exact sequence-substrate pair. For CataPro, 1,232 test rows (74.8%) share a sequence and 1,127 (68.5%) share an exact pair. The CatPred-DB official split is not family-cold: 2,226 of 2,316 test rows (96.1%) belong to a 20% sequence cluster that also contains a training row, and 1,343 sequences are exact duplicates. At the cross-corpus level, 5,174 of 7,177 unique CatPred-DB sequences (72.1%) share a 30%/80% MMseqs2 family with the UniKP development corpus, and 1,306 of 1,704 family-cold test rows (76.6%) fall in such shared families.
 
-The from-scratch protein encoder, trained on ~13K pairs with 64 hidden dimensions for 3 epochs, does not extract signal that complements the substrate graph. The architecture is not harmful; its fusion mechanism simply provides no measurable benefit over substrate-only prediction. This finding aligns with observations in molecular property prediction where graph neural networks frequently fail to outperform Morgan fingerprint baselines on modest datasets (Wu et al., 2018; Yang et al., 2019).
+**Table 1.** Overlap between evaluation sets and published training corpora.
 
-### 3.2 Pretrained Representations Improve Internal Prediction
+| Evaluation set | Comparison | Sequence-level | Exact-pair or cluster-level |
+|---|---|---:|---:|
+| UniKP/DLKcat corpus, 1,646 test rows | published training corpus | 1,646 (100%) | 107 pairs (6.5%) |
+| CataPro, 1,646 test rows | published kcat table | 1,232 (74.8%) | 1,127 pairs (68.5%) |
+| CatPred-DB official, 2,316 test rows | official train split | — | 2,226 rows in shared 20% clusters (96.1%) |
+| CatPred-DB family-cold, 1,704 test rows | UniKP 30%/80% families | 5,174/7,177 unique sequences (72.1%) | 1,306 rows in shared families (76.6%) |
 
-Replacing the protein encoder with frozen ESM-2 (esm2_t6_8M_UR50D) representations and increasing the shared dimension to 256 changes this picture (Table 1). The three-seed ESM-2 multimodal model achieves RMSE 1.3916 ± 0.0183, MAE 1.0708 ± 0.0117, and Pearson 0.3810 ± 0.0222.
+These are not marginal overlaps. A model evaluated on the published split can score well by recognizing training sequences, and a leaderboard built from such splits is not a comparison of kinetic learning. The cluster-level audit is the most consequential: even the split distributed with a 2025 framework places 96% of its test rows in clusters seen during training.
 
-**Table 1.** Three-seed test results on the frozen homology-cold split (1,646 records).
+### 3.2 Same-split retraining removes the apparent ranking
 
-| Model | RMSE (mean ± SD) | MAE (mean ± SD) | Pearson (mean ± SD) |
-|---|---|---|---|
+To separate method quality from split quality, we retrained all four published predictors on the same frozen training partition and evaluated them once on the same 1,646-row test set (Table 2; Figure 2). CataPro, CatPred, our ESM-2 model, and UniKP cluster within 0.022 RMSE: 1.3876, 1.3893, 1.3916, and 1.4093. DLKcat is the exception, at 1.7138 with large seed variance, consistent with its dependence on features that do not survive the cold split.
+
+**Table 2.** Same-split re-benchmark, three seeds, 1,646 test rows.
+
+| Model | RMSE | MAE | Pearson |
+|---|---:|---:|---:|
 | Train mean | 1.5101 | 1.1795 | 0.0000 |
-| AA composition MLP | 1.5777 ± 0.0121 | 1.2185 ± 0.0104 | 0.0428 ± 0.0064 |
-| Morgan MLP | 1.4756 ± 0.0024 | 1.1469 ± 0.0022 | 0.2566 ± 0.0188 |
-| Chunk Transformer multimodal | 1.4699 ± 0.0064 | 1.1268 ± 0.0063 | 0.2471 ± 0.0282 |
-| Late-concat multimodal | 1.4801 ± 0.0230 | 1.1396 ± 0.0114 | 0.2821 ± 0.0278 |
-| ESM-2 protein only | 1.5025 ± 0.0064 | 1.1656 ± 0.0051 | 0.2174 ± 0.0410 |
-| ESM-2 protein + substrate | 1.4454 ± 0.0156 | 1.1200 ± 0.0149 | 0.2791 ± 0.0294 |
-| **ESM-2 multimodal (ours)** | **1.3916 ± 0.0183** | **1.0708 ± 0.0117** | **0.3810 ± 0.0222** |
-| UniKP Mode B, retrained | 1.4093 ± 0.0094 | 1.0785 ± 0.0041 | 0.3777 ± 0.0222 |
-| DLKcat Mode B, retrained | 1.7138 ± 0.1415 | 1.3351 ± 0.1251 | 0.1463 ± 0.0764 |
-| CataPro Mode B, retrained | 1.3876 ± 0.0195 | 1.0650 ± 0.0105 | 0.4320 ± 0.0004 |
-| CatPred Mode B, retrained (adapted) | 1.3893 ± 0.0175 | 1.0744 ± 0.0144 | 0.3897 ± 0.0279 |
+| Morgan fingerprint MLP | 1.4756 ± 0.0024 | 1.1469 ± 0.0022 | 0.2566 ± 0.0188 |
+| From-scratch multimodal | 1.4699 ± 0.0064 | 1.1268 ± 0.0063 | 0.2471 ± 0.0282 |
+| ESM-2 multimodal (historical) | 1.3916 ± 0.0183 | 1.0708 ± 0.0117 | 0.3810 ± 0.0222 |
+| ESM-2 multimodal (current code) | 1.4173 ± 0.0357 | 1.0962 ± 0.0306 | 0.3677 ± 0.0177 |
+| UniKP Mode B | 1.4093 ± 0.0094 | 1.0785 ± 0.0041 | 0.3777 ± 0.0222 |
+| CatPred Mode B (adapted) | 1.3893 ± 0.0175 | 1.0744 ± 0.0144 | 0.3897 ± 0.0279 |
+| CataPro Mode B | 1.3876 ± 0.0195 | 1.0650 ± 0.0105 | 0.4320 ± 0.0004 |
+| DLKcat Mode B | 1.7138 ± 0.1415 | 1.3351 ± 0.1251 | 0.1463 ± 0.0764 |
 
-The Mode B predictors were retrained on the frozen training partition with published settings. As-published checkpoints were excluded because every test sequence overlaps the published training corpus. CataPro and CatPred, the two 2025 frameworks, reach numerically lower mean RMSE and, for CataPro, numerically higher Pearson (0.4320 ± 0.0004). CatPred's features come from a 650M-parameter ESM-2, whereas the encoder evaluated here has 8M parameters, so the comparison spans unequal representation capacity. An exploratory family-level paired bootstrap (Methods) gives 95% intervals for the RMSE differences that cross zero in every comparison: +0.0023 [−0.0555, +0.0634] against CatPred (historical implementation), +0.0080 [−0.0731, +0.0967] against CataPro (current-code replay of the historical weights), and −0.0137 [−0.0717, +0.0511] against UniKP. Neither superiority nor equivalence is established against any modern baseline. The ESM-2 modality controls were added after this internal test had been observed, so they diagnose rather than confirm the fusion contribution.
+Family-level paired bootstrap intervals for the RMSE differences all include zero: +0.0023 [−0.0555, +0.0634] against CatPred, +0.0080 [−0.0731, +0.0967] against CataPro, and −0.0137 [−0.0717, +0.0511] against UniKP (model minus comparator). Neither superiority nor equivalence is established. The current-code retrain is 0.0257 RMSE worse than the historical implementation; that difference is reported rather than folded into a single “ours” row, because it reflects an implementation change, not a scientific gain.
 
-The improvement over the from-scratch multimodal model is 0.078 RMSE (5.3%) and 0.134 Pearson (54%). The improvement over the strongest single-modality baseline (Morgan MLP) is 0.084 RMSE (5.7%) and 0.124 Pearson (48%). All three seeds show consistent direction; no seed crosses (per-seed breakdown in Supplementary Table S2). The direction of improvement is consistent with reports on pretrained protein representations (Rives et al., 2021; Hie et al., 2022).
+The practical consequence is that the published ordering (CataPro > CatPred > UniKP > DLKcat) is not reproduced as a property of the methods. What reproduces is a cluster of methods within roughly 0.02 RMSE, and a legacy method that fails when homology is controlled.
 
-### 3.3 Architecture Ablations
+### 3.3 Family-cold evaluation removes a third of the apparent accuracy
 
-With the ESM-2 backbone and training settings held fixed, adding substrate input to the protein-only model lowers mean RMSE by 0.0571; adding reaction context lowers it by a further 0.0538. Both paired differences have the same direction for all three seeds (Supplementary Table S3). These are sequential input ablations, so they do not isolate biological mechanisms or establish performance on independent kcat data.
+The UniKP test split is homology-cold at 30% identity but still contains 219 families and was observed during model development. To obtain a stricter, zero-cluster-overlap estimate, we retrained three members on the CatPred-DB 20% family-cold split and compared them with their official-split counterparts (Table 3; Figure 3).
 
-Single-seed, post-hoc ablations on the from-scratch model (seed 42, baseline RMSE 1.4638; Supplementary Table S1) suggest that several components contribute under that training budget: removing reaction context increases RMSE by +0.041, replacing task-specific queries with a shared vector by +0.027, and replacing the chunk Transformer with global-mean pooling by +0.027. These effects are modest but directionally consistent, suggesting that the architecture provides incremental benefit conditional on adequate input representations.
+**Table 3.** Official-split versus family-cold RMSE (seed 42 for the family-cold runs).
 
-The heteroscedastic Gaussian NLL objective (Nix and Weigend, 1994; Kendall and Gal, 2017) lowered point RMSE relative to fixed-variance MSE by 0.032 ± 0.005 across three seeds under the fixed internal budget. Calibration remains imperfect.
+| Member | Official split (leaky) | Family-cold (20% clusters) | Change |
+|---|---:|---:|---:|
+| Chunk Transformer | 1.2076 | 1.5282 | +0.3206 |
+| ESM-2 t12, frozen | 1.2743 | 1.5445 | +0.2702 |
+| Conditional temperature/pH | 1.2117 | 1.5589 | +0.3472 |
+| Three-member ensemble | 1.1399 | 1.5129 | +0.3730 |
 
-### 3.4 Uncertainty Calibration
+Every member loses 0.27–0.35 RMSE, and the ensemble loses the most: 1.1399 → 1.5129 (+0.373, 33%). The ranking also reverses. On the official split, the conditional variant is the strongest single member (1.2117, and 1.1984 ± 0.0177 across three seeds); on the family-cold split it is the weakest (1.5589), and its condition-zero ablation (1.5663) is slightly better than the conditioned model. The temperature/pH signal is real—removing it costs 0.02–0.04 RMSE on the leaky split—but it does not produce a family-cold gain. A model that exploits leakage most efficiently on the official split is the one that loses most when leakage is removed.
 
-Validation-only scalar calibration (mean scale 1.002 ± 0.051) does not materially improve test NLL or move coverage toward nominal values. One-sigma coverage is 0.66–0.70 against a nominal 0.68; two-sigma coverage is 0.89–0.95 against nominal 0.95. Uncertainty outputs should be interpreted as relative confidence rather than calibrated probabilities. This miscalibration is consistent with findings in deep learning uncertainty estimation (Guo et al., 2017; Kuleshov et al., 2018) and suggests that conformal prediction methods (Vovk et al., 2005; Angelopoulos and Bates, 2023) may be necessary for reliable interval estimates.
+The family-cold ensemble is only 0.015 RMSE better than its best member (1.5129 vs. 1.5282), compared with 0.068 on the official split. Ensembling therefore does not rescue the cold-split result. These are single-seed estimates; the member differences are not interpreted as a ranking.
 
-### 3.5 External Transfer Failure
+### 3.4 Pretrained representations, not fusion, carry the modality gain
 
-**EnzEngDB zero-shot ranking.** The kcat checkpoint applied as a proxy for within-campaign fitness ranking achieves macro-averaged Spearman 0.071 and pairwise accuracy 0.524 across 51 homology-cold campaigns, barely above random (0.000 and 0.500). A dedicated campaign-aware ranker trained with pairwise logistic loss (Burges et al., 2005) achieves three-seed mean Spearman of −0.026 ± 0.080, with confidence intervals overlapping zero. No trained model exceeds random top-decile enrichment.
+The re-benchmark above evaluates complete systems. To ask which component carries the signal, we held the training budget fixed and varied the protein encoder and inputs (Table 4).
 
-**IMDH mutation landscape.** On 512 six-site variants of a familiar homolog (67–69% identity to training data), BioCandidateRanker achieves within-cofactor Spearman of −0.166 and DLKcat (Li et al., 2022) achieves −0.259. Both predictors perform worse than random ranking. The landscape is closed to further model selection.
+**Table 4.** Modality decomposition on the frozen UniKP homology-cold split (three seeds).
 
-These failures are not attributable to encoder quality: the ESM-2 model's superior internal Pearson (0.38 vs. 0.25) does not rescue external ranking. The bottleneck is endpoint semantics: kcat prediction does not imply engineering fitness ranking, and absolute kinetic prediction does not imply relative mutational effect ordering. This observation is consistent with the broader finding that protein language model representations, while powerful for some tasks, do not universally transfer to all downstream applications (Hie et al., 2022; Madani et al., 2023).
+| Model | RMSE | Pearson |
+|---|---:|---:|
+| Morgan fingerprint MLP | 1.4756 ± 0.0024 | 0.2566 ± 0.0188 |
+| From-scratch multimodal | 1.4699 ± 0.0064 | 0.2471 ± 0.0282 |
+| ESM-2 protein only | 1.5025 ± 0.0064 | 0.2174 ± 0.0410 |
+| ESM-2 protein + substrate | 1.4454 ± 0.0156 | 0.2791 ± 0.0294 |
+| ESM-2 protein + substrate + context | 1.3916 ± 0.0183 | 0.3810 ± 0.0222 |
+
+With a from-scratch encoder, the multimodal model is statistically indistinguishable from a substrate-only Morgan fingerprint MLP (1.4699 vs. 1.4756). The protein modality contributes no measurable complementary signal at this data scale. Replacing the encoder with frozen ESM-2 changes the picture: protein-only is 1.5025, adding substrate lowers it to 1.4454, and adding reaction context lowers it to 1.3916, with the same direction in all three seeds. The gain is representational, not architectural. This is the one positive mechanism result that survives the audit, and it is consistent with reports that pretrained protein representations carry useful signal for kinetic prediction (Rives et al., 2021; Hie et al., 2022).
+
+### 3.5 Uncertainty intervals are not calibrated
+
+Heteroscedastic training lowers point RMSE relative to a fixed-variance objective by 0.032 ± 0.005, but the resulting intervals are not calibrated. One-sigma coverage is 0.66–0.70 against a nominal 0.68, and two-sigma coverage is 0.89–0.95 against 0.95. Validation-only scalar calibration (mean scale 1.002 ± 0.051) does not materially change test NLL or coverage, and a grouped cross-validation comparison selects the identity calibrator over scalar and affine alternatives. On the family-cold split, the ensemble's one-sigma coverage is 0.471, far below nominal. Intervals should therefore be read as relative confidence, not as decision-grade uncertainty; conformal methods would need a separate, prospective calibration set.
+
+### 3.6 Absolute kcat does not transfer to candidate ranking
+
+The external tests ask whether a kcat checkpoint can rank variants within an engineering campaign (Figure 4). On 51 homology-cold EnzEngDB campaigns, the zero-shot kcat proxy achieves macro-averaged Spearman 0.071 and pairwise accuracy 0.524, barely above random (0 and 0.5). A campaign-aware ranker trained with pairwise logistic loss reaches −0.026 ± 0.080 Spearman, and no trained model exceeds random top-decile enrichment. On the 512-genotype IMDH landscape, BioCandidateRanker achieves within-cofactor Spearman −0.166 and DLKcat −0.259; both are worse than random, and the landscape is closed to further model selection.
+
+These failures are not explained by encoder quality: the ESM-2 model's higher internal Pearson (0.38 vs. 0.25) does not improve external ranking. The binding constraint is endpoint semantics. EnzEngDB fitness values mix expression, stability, and process-condition activity; the IMDH ranking depends on Km and kcat/Km trade-offs. A kcat-only predictor is not trained on the quantity the campaign selects for, and no amount of architecture search on a kcat objective fixes that mismatch.
 
 ---
 
 ## 4 Discussion
 
-### 4.1 Representation Quality as the Binding Constraint
+### 4.1 What survives leakage control
 
-Under the frozen internal split, the improvement comes from the protein representation: pretrained ESM-2 helps where the from-scratch encoder does not. The matched ESM-2 modality controls show lower internal error when substrate and then reaction context are included. These post-hoc results do not establish a prospective fusion benefit, and the from-scratch versus ESM-2 comparison also changes the shared dimension.
+Three things survive. First, pretrained protein representations improve kcat prediction under a homology-cold split, and the improvement is ordered by modality: protein, then substrate, then context. Second, modern predictors are statistically indistinguishable when retrained on the same partition; the honest summary is parity, not a ranking. Third, absolute kcat accuracy is not candidate-ranking ability. The first is a modest positive mechanism result; the second and third are boundary results that constrain how the field should read its own leaderboards.
 
-Claims about multimodal superiority that rest on from-scratch encoders and modest datasets may be measuring noise. The Morgan MLP result is a cheap sanity check: when a fingerprint baseline (Rogers and Hahn, 2010) matches a multimodal model, the protein encoder is not contributing. This is the same baseline discipline argued for in molecular machine learning (Wu et al., 2018; Bouthillier et al., 2021).
+What does not survive is the leaderboard itself. DLKcat's published position collapses under the cold split, and the 2022–2025 frameworks cluster within about 0.02 RMSE. The published ordering is an upper reference computed under leakage, not a reproducible property of the methods.
 
-The same discipline applies to published predictors. Under random splits their reported advantages partly reflect sequence-homology leakage. DLKcat, a reported state of the art, collapses under the cold split while the 2022–2025 frameworks cluster within roughly 0.02 RMSE of one another and of this model. Reported rankings on leaky splits are therefore upper references; what reproduces is cold-split parity, not leaderboard position.
+### 4.2 Why leaderboards dissolve
 
-### 4.2 The Endpoint Non-Transferability Gap
+Three mechanisms are visible in the audits. Sequence and cluster leakage let a model recall near-duplicates; the CatPred-DB official split is the clearest case, with 96% of test rows in clusters seen during training. Unequal representation capacity confounds method comparisons: CatPred uses 650M-parameter ESM-2 features while the model evaluated here uses an 8M-parameter encoder, so a difference in RMSE cannot be attributed to the fusion architecture. And evaluation power is limited: with 219 families, the paired bootstrap interval for a 0.02–0.07 RMSE difference is wide enough to include zero, so “no significant difference” is not equivalence either.
 
-The external evaluations limit what a kcat model can be used for. EnzEngDB fitness values (Long et al., 2026) reflect campaign-specific engineering objectives (expression, stability, activity under process conditions) that are not reducible to kcat. The IMDH landscape (Lunzer et al., 2005) measures relative fitness effects of mutations in a specific cofactor-binding context, where the ranking depends on Km and kcat/Km trade-offs that a kcat-only predictor cannot capture.
+The family-cold experiment adds a fourth mechanism: leakage inflates complex models more than simple ones. The conditional variant is the strongest member on the leaky split and the weakest on the cold split; the ensemble, which combines three leaky-split members, loses the most. This is the signature of a model exploiting shared clusters rather than learning transferable kinetics.
 
-This gap suggests that candidate ranking applications require either (a) multi-objective prediction (kcat, Km, expression, stability) with task-specific ranking heads, or (b) direct fitness prediction from campaign-specific training data, as explored by protein fitness landscape methods (Starr and Thornton, 2016; Hie et al., 2022). Neither is achievable with current public data at the scale and provenance quality required for independent validation.
+### 4.3 What candidate ranking would require
 
-### 4.3 Limitations
+The external results imply that a kcat predictor cannot be repurposed as a ranking tool by changing the loss or adding a ranking head. What is missing is endpoint-matched supervision: absolute kcat, Km, and kcat/Km measured on the same construct, substrate, and assay conditions, with enough families to support a family-cold split. It also requires a prospective design: the candidate roster and checkpoint are frozen before labels are seen, predictions are deposited blindly, and the campaign is evaluated once. The current public pool (209 accepted records, 28 families) is below its own 300-record/30-family readiness gate and has never been scored; the wet-lab panel designed to close this gap (8+2 families, 64 constructs, 108–128 records) has not been funded or frozen.
 
-The evaluated ESM-2 experiments use the smallest variant (t6, 8M parameters, 6 layers) due to GPU memory constraints (8 GB); CatPred's 650M-parameter ESM-2 features mean the capacity frontier for this architecture is untested. A t12 run was trained but has no test evaluation; larger variants were not evaluated. The CatPred result comes from an adapted pipeline rather than a bit-level reproduction of the upstream run. The 512-residue truncation affects a minority of long enzymes. The development corpus lacks record-level citations, preventing audit of overlap with existing predictors' training data, a known limitation of aggregated kinetic databases (Schomburg et al., 2004; Kroll et al., 2023). The paired bootstrap intervals are exploratory and carry no multiple-comparison correction. The prospective independent benchmark (209/300 records, 28/30 families) remains incomplete; no model predictions have been generated for this pool.
+Calibration is a second requirement. The intervals reported here are too narrow on the family-cold split and too wide after scalar rescaling on the leaky split; a ranking tool that reports uncertainty needs a calibration set that is independent of both training and model selection.
 
-### 4.4 Benchmarking discipline
+### 4.4 Limitations and benchmarking discipline
 
-We froze the prospective external evaluation protocol before observing its results; some internal robustness and ablation analyses were post-hoc. We recorded negative external results without post-hoc rescue attempts, and closed external benchmarks to further model selection after evaluation. The prospective temporal benchmark protocol requires 300 records across 30 families with zero training overlap before any prediction is permitted, a standard that current public data cannot satisfy. We report this gap as a finding rather than a limitation to be silently worked around, following recommendations for responsible benchmarking in computational biology (Pineau et al., 2021; Hutson, 2018).
+The UniKP corpus lacks record-level citations, so the overlap audit can establish sequence- and pair-level identity but not the provenance of every measurement. The CatPred-DB family-cold split is zero-cluster-overlap within that corpus, but 72% of its sequences share a UniKP family, so it is not a cross-corpus independent validation. The family-cold runs are single-seed, and the ensemble comparison is descriptive. The 650M-parameter CatPred features mean the capacity frontier of our architecture is untested. The external benchmarks are closed after evaluation; we do not reselect models on them.
+
+We also report a process failure against ourselves. An auxiliary conditional temperature/pH experiment was initially evaluated with a loader-isolation bug that served the test split for training and evaluation. The affected numbers were retracted, the loader was fixed, the reaction context was aligned with the CLI baselines, and all four runs were repeated. The retraction ledger is part of the release. We mention it because the same discipline used to audit published splits must apply to our own pipeline; a paper about leakage that hid its own leakage would not be credible.
 
 ---
 
 ## 5 Conclusion
 
-The model benefits from pretrained protein representations under the frozen internal split. Post-hoc ESM-2 controls show lower error after adding substrate and reaction context, and the full model is statistically indistinguishable from retrained modern baselines (UniKP, CataPro, CatPred). The internal gain does not establish engineering candidate-ranking utility: transfer to the two evaluated ranking endpoints is poor. Independent, same-endpoint kcat validation remains necessary before a generalization claim.
+Under leakage-controlled evaluation, modern kcat predictors are statistically indistinguishable, and the published leaderboard is not reproducible. The reproducible gain comes from pretrained protein representations, not from multimodal fusion. Absolute kcat accuracy does not transfer to candidate ranking, and the gap is endpoint mismatch rather than encoder quality. Closing that gap requires endpoint-matched, family-cold, prospectively collected data and a blind, one-time evaluation; until then, kcat predictions should be used as priors, not as ranking decisions.
 
 ---
 
-## Acknowledgements
+## Figure legends
 
-The authors thank the anonymous reviewers for constructive feedback. Computational resources were provided by [institution anonymized for review].
+**Figure 1. Published kcat evaluation sets overlap their training corpora.** Left: sequence-level and exact sequence-substrate pair overlap between each evaluation set and the corresponding published training corpus. Right: fraction of CatPred-DB unique sequences and family-cold test rows sharing a UniKP 30%/80% MMseqs2 family. Values are from the frozen overlap audits.
 
-## Funding
+**Figure 2. Same-split re-benchmarking removes the apparent ranking.** Test RMSE for models retrained on the same frozen homology-cold training partition. Family-level paired bootstrap intervals for every RMSE difference include zero; DLKcat collapses under the cold split. Error bars are seed standard deviations where available.
 
-No external funding was received for this work.
+**Figure 3. Family-cold evaluation removes about a third of the apparent accuracy.** Official-split versus zero-cluster-overlap family-cold RMSE for the CatPred-DB members and their ensemble. The conditional temperature/pH member is the strongest on the leaky split and the weakest on the cold split.
 
-## Competing interests
-
-None declared.
-
----
+**Figure 4. Absolute kcat prediction does not transfer to candidate ranking.** Zero-shot and campaign-aware ranking on EnzEngDB and the IMDH mutation landscape. Both endpoints are at or below random-ranking expectations; the IMDH landscape is closed to further model selection.
 
 ## References
 
@@ -185,9 +210,11 @@ Baltrušaitis,T., Ahuja,C. and Morency,L.P. (2019) Multimodal machine learning: 
 
 Bar-Even,A., Noor,E., Savir,Y., Liebermeister,W., Davidi,D., Tawfik,D.S. and Milo,R. (2011) The moderately efficient enzyme is evolutionary and physicochemical trend shaping kinetic parameters. *Biochemistry*, **50**, 4402–4410.
 
+Beltagy,I., Peters,M.E. and Cohan,A. (2020) Longformer: the long-document transformer. *arXiv*, arXiv:2004.05150.
+
 Boorla,V.S. and Maranas,C.D. (2025) CatPred: a comprehensive framework for deep learning in vitro enzyme kinetic parameters. *Nat. Commun.* DOI: 10.1038/s41467-025-57215-9.
 
-Beltagy,I., Peters,M.E. and Cohan,A. (2020) Longformer: the long-document transformer. *arXiv*, arXiv:2004.05150.
+Bouthillier,X., Delaunay,P., Bronzi,M. et al. (2021) Accounting for variance in machine learning benchmarks. In *Proceedings of Machine Learning and Systems*, **3**.
 
 Burges,C., Shaked,T., Renshaw,E., Lazier,A., Deeds,M., Hamilton,N. and Hullender,G. (2005) Learning to rank using gradient descent. In *Proceedings of the 22nd International Conference on Machine Learning*, pp. 89–96.
 
@@ -207,6 +234,10 @@ Hutson,M. (2018) Artificial intelligence faces a replication crisis. *Science*, 
 
 Jumper,J., Evans,R., Pritzel,A., Green,T., Figurnov,M., Ronneberger,O. et al. (2021) Highly accurate protein structure prediction with AlphaFold. *Nature*, **596**, 583–589.
 
+Kapoor,S. and Narayanan,A. (2023) Leakage and the reproducibility crisis in machine-learning-based science. *Patterns*, **4**, 100804.
+
+Kaufman,S., Rosset,S., Perlich,C. and Stitelman,O. (2012) Leakage in data mining: formulation, detection, and avoidance. *ACM Trans. Knowl. Discov. Data*, **6**, 1–21.
+
 Kendall,A. and Gal,Y. (2017) What uncertainties do we need in Bayesian deep learning for computer vision? In *Advances in Neural Information Processing Systems*, pp. 5574–5584.
 
 Kroll,A., Ranjan,S., Engqvist,M.K.M. and Lercher,M.J. (2023) Turnover number predictions for kinetically uncharacterized enzymes using machine and deep learning. *Nat. Commun.*, **14**, 4138. DOI: 10.1038/s41467-023-39840-4.
@@ -217,6 +248,8 @@ Li,F., Yuan,L., Lu,H. et al. (2022) Deep learning-based kcat prediction enables 
 
 Lin,Z., Akin,H., Rao,R., Hie,B., Zhu,Z., Lu,W. et al. (2023) Evolutionary-scale prediction of atomic-level protein structure with a language model. *Science*, **379**, 1123–1130.
 
+Long,Y., Abbasinejad,F., Li,F.-Z. et al. (2026) Enzyme Engineering Database (EnzEngDB): a platform for sharing and interpreting sequence–function relationships across protein engineering campaigns. *Nucleic Acids Res.*, **54**, D564–D571. DOI: 10.1093/nar/gkaf1142. Dataset: DOI 10.5281/zenodo.17310823.
+
 Loshchilov,I. and Hutter,F. (2017) SGDR: stochastic gradient descent with warm restarts. In *International Conference on Learning Representations*.
 
 Loshchilov,I. and Hutter,F. (2019) Decoupled weight decay regularization. In *International Conference on Learning Representations*.
@@ -224,8 +257,6 @@ Loshchilov,I. and Hutter,F. (2019) Decoupled weight decay regularization. In *In
 Lunzer,M., Miller,G.J., Felsheim,R. and Dean,A.M. (2005) The evolutionary biochemistry of an adaptive landscape. *Science*, **310**, 1779–1783.
 
 Madani,A., Krause,B., Greene,E.R., Subramanian,S., Mohr,B.P., Holton,J.M. et al. (2023) Large language models generate functional protein sequences across diverse families. *Nat. Biotechnol.*, **41**, 1099–1106.
-
-Bouthillier,X., Delaunay,P., Bronzi,M. et al. (2021) Accounting for variance in machine learning benchmarks. In *Proceedings of Machine Learning and Systems*, **3**.
 
 Nix,D.A. and Weigend,A.S. (1994) Estimating the mean and variance of the target probability distribution. In *Proceedings of the IEEE International Conference on Neural Networks*, pp. 55–60.
 
@@ -247,13 +278,12 @@ Starr,T.N. and Thornton,J.W. (2016) Epistasis in protein evolution. *Protein Sci
 
 Steinegger,M. and Söding,J. (2017) MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets. *Nat. Biotechnol.*, **35**, 1026–1028.
 
-Long,Y., Abbasinejad,F., Li,F.-Z. et al. (2026) Enzyme Engineering Database (EnzEngDB): a platform for sharing and interpreting sequence–function relationships across protein engineering campaigns. *Nucleic Acids Res.*, **54**, D564–D571. DOI: 10.1093/nar/gkaf1142. Dataset: DOI 10.5281/zenodo.17310823.
-
 Vaswani,A., Shazeer,N., Parmar,N., Uszkoreit,J., Jones,L., Gomez,A.N. et al. (2017) Attention is all you need. In *Advances in Neural Information Processing Systems*, pp. 5998–6008.
 
 Vovk,V., Gammerman,A. and Shafer,G. (2005) *Algorithmic Learning in a Random World*. Springer.
 
 Wang,Z., Xie,D. et al. (2025) Robust enzyme discovery and engineering with deep learning using CataPro. *Nat. Commun.*, **16**. DOI: 10.1038/s41467-025-58038-4.
+
 Weinberger,K., Dasgupta,A., Langford,J., Smola,A. and Attenberg,J. (2009) Feature hashing for large scale multitask learning. In *Proceedings of the 26th International Conference on Machine Learning*, pp. 1113–1120.
 
 Wu,Z., Ramsundar,B., Feinberg,E.N., Gomes,J., Geniesse,C., Pappu,A.S. et al. (2018) MoleculeNet: a benchmark for molecular machine learning. *Chem. Sci.*, **9**, 513–530.

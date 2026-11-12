@@ -1,6 +1,8 @@
 # 投稿元数据待填清单
 
-> **状态（2026-11-03 核对）**：本清单自 2026-09-25 起未再勾选；原定 11-01 投稿未发生（盘上无回执）。剩余人工项：§2 的 5 项元数据 + §3 的 Zenodo DOI + §4 的 `built_from_commit` 核对。归档 zip（`artifacts/release-archive/software-implementation-v6-redacted.zip`）已就绪，2026-11-03 复跑 `scripts/verify_release_archive.py` 返回 `valid: true, issues: []`，只差上传。
+> **2026-11-12 框架 A 改写（进行中）**：主稿标题改为 "Leakage-controlled re-benchmarking of enzyme kinetic predictors"；摘要、引言、结果顺序（泄漏审计 → 同划分平手 → 家族冷落差 → 模态分解 → 迁移失败）、讨论、Author Summary、Cover Letter 全部按评估研究重写。新增图 1（泄漏审计）和图 3（official→family-cold 落差）。旧稿的“预训练表示改善预测”降为第 3.4 节的正结果。DOCX/PDF 需重新导出后复核。
+
+> **状态（2026-11-03 核对）**：本清单自 2026-09-25 起未再勾选；原定 11-01 投稿未发生（盘上无回执）。剩余人工项：§2 的 5 项元数据 + §3 的 Zenodo DOI + §4 的 `built_from_commit` 核对。归档 zip（`artifacts/release-archive/software-implementation-v12-redacted.zip`）已从 `dc3da27` 重建并通过校验，只差上传。
 
 > **2026-11-03 第二轮（大修）**：标题去戏剧化（`3.1 The From-Scratch Multimodal Paradox` → `A from-scratch encoder adds no complementary signal`；`4.4 Toward Honest Benchmarking` → `Benchmarking discipline`）；删论点公告式开头（`The central observation is that…`、`核心观察是…`）与泛化开头（`This has practical implications for the field`、`这对领域具有实践启示`）；去 `should serve as` / `你的…` 第二人称 / `we echo the call` 等书面套句；CN 同步镜像。数字以 `(?<![A-Za-z])` + 标识符掩码（ESM-2 等）复核全等，引用全等。四份 DOCX 已再次导出（00:25）。
 
