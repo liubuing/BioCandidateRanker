@@ -7,9 +7,12 @@
 > runs were repeated with loader isolation and with `reaction_smiles` matching the CLI
 > adapter. Aligned official-split test RMSE is **1.1984 ± 0.0177** (1.1783 / 1.2117 /
 > 1.2053); condition-zero ablations are 1.2008 / 1.2529 / 1.2380. The official split is
-> still sequence-leaky (2,226/2,316 test rows share a 20% train cluster), and family-cold
-> conditional is **1.5589**, worse than chunk 1.5282. The recomputed three-member ensemble
-> is **1.1399**, still a leaky-split reference, not a tool. See
+> still sequence-leaky (2,226/2,316 test rows share a 20% train cluster). The M2
+> family-cold split (zero cluster overlap, 19,168/2,279/1,704 rows) gives chunk **1.5282**,
+> ESM2-t12 frozen **1.5445**, conditional **1.5589**, and a three-member ensemble **1.5129**:
+> the official-split ensemble **1.1399** degrades by **0.373 RMSE (33%)** under
+> leakage-controlled evaluation. The recomputed three-member ensemble remains a leaky-split
+> reference, not a tool. See `docs/CATPRED_M2_FAMILYCOLD_RESULTS_CN.md`,
 > `docs/CATPRED_CONDITIONAL_RETRACTION_CN.md`, `docs/CATPRED_M1_DISPOSITION_CN.md`, and
 > `configs/catpred_retractions.json`.
 

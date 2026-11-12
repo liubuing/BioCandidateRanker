@@ -56,7 +56,7 @@
 可引用的表述：
 
 - official split 上 conditional 三种子 1.1984 ± 0.0177，低于 chunk 1.2400 ± 0.0299 与 ESM2-t12 frozen 1.2743；但 official split 有 2,226/2,316 test 行与 train 共享 20% cluster，只能作 leaky-split 比较。
-- family-cold 上 conditional 1.5589，**差于** chunk 1.5282；条件化没有带来 family-cold 泛化增益。
+- family-cold 上 conditional 1.5589，**差于** chunk 1.5282；条件化没有带来 family-cold 泛化增益。M2 三成员 family-cold 集成为 1.5129，相对 official-split 集成 1.1399 恶化 0.373 RMSE（33%）；详见 `docs/CATPRED_M2_FAMILYCOLD_RESULTS_CN.md`。
 - 条件置零消融稳定变差 0.02–0.04，说明 T/pH 信号被模型使用；但它是“使用了条件”，不是“条件带来泛化”。
 
 ## 重跑计划（已完成）

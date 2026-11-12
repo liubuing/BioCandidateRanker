@@ -46,8 +46,10 @@ v12 is a governance repair, not a new scientific claim: it fixes the conditional
 DataLoader leak, demotes the M1 ensemble to a leaky-split reference, adds
 `configs/catpred_retractions.json`, and makes the CI freeze gate verify tracked files on a
 fresh clone. The CatPred-DB official split is not family-cold; aligned conditional reruns
-give 1.1984 ± 0.0177 on that leaky split, while family-cold conditional is 1.5589. The
-recomputed three-member ensemble is 1.1399 and remains a leaky-split reference only.
+give 1.1984 ± 0.0177 on that leaky split, while the M2 family-cold split gives 1.5282
+(chunk), 1.5445 (ESM2-t12), 1.5589 (conditional), and 1.5129 (three-member ensemble). The
+official-split ensemble 1.1399 therefore degrades by 0.373 RMSE (33%) under
+leakage-controlled evaluation; the recomputed ensemble remains a leaky-split reference only.
 
 Absolute-kinetics benchmark expansion, governed Km training, governed absolute-activity
 training, experimental-flux training, and prospective candidate-ranking evaluation are

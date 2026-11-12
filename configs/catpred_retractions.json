@@ -116,8 +116,16 @@
    "sample_sd": 0.0177,
    "familycold_seed42": 1.5589,
    "ensemble_of_3_leaky_split": 1.1399,
-   "familycold_chunk_seed42": 1.5282
+   "familycold_chunk_seed42": 1.5282,
+   "familycold_ensemble_of_3": 1.5129,
+   "familycold_esm2_t12": 1.5445
   },
-  "boundary": "official-split numbers remain leaky-split comparisons; family-cold is the only leakage-controlled number"
+  "boundary": "official-split numbers remain leaky-split comparisons; family-cold is the only leakage-controlled number",
+  "official_to_familycold_degradation": {
+   "ensemble": 0.373,
+   "chunk": 0.3206,
+   "conditional": 0.3472,
+   "interpretation": "official-split metrics are inflated by 20% cluster sharing between train and test"
+  }
  }
 }

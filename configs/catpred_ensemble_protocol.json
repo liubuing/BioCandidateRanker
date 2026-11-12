@@ -97,7 +97,14 @@
    "conditional_member_test_rmse": 1.2117,
    "ensemble_mean_of_3_rmse": 1.1399,
    "familycold_conditional_test_rmse": 1.5589,
-   "still_not_a_tool": "official split is not family-cold; M1 remains a historical comparison"
+   "still_not_a_tool": "official split is not family-cold; M1 remains a historical comparison",
+   "m2_familycold_ensemble_rmse": 1.5129,
+   "m2_familycold_members": {
+    "chunk": 1.5282,
+    "esm2_t12": 1.5445,
+    "conditional": 1.5589
+   },
+   "official_to_familycold_degradation": 0.373
   }
  },
  "claim_boundary": "Leaky-split reference comparison only. Not a frozen tool, not an independent external benchmark, not homology-cold validation, not a titer or fermentation claim, not factor-optimization advice. All training and evaluation occurred on the CatPred-DB corpus; the official split is sequence-leaky and the conditional member was in-sample. Cross-corpus use requires a new frozen protocol.",
