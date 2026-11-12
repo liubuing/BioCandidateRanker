@@ -1,13 +1,14 @@
-"""M1 seed-variance analysis for the ensemble members and the ensemble itself.
+"""Seed-variance analysis for the chunk and conditional members.
 
 Reads per-seed test metrics for the chunk-transformer reference and the
-conditional (v2) member, combines each seed with the fixed unfrozen seed-42
-member into a per-seed three-member ensemble, and reports mean +/- sample SD.
-The unfrozen member stays single-seed (Windows backward cost); its
-contribution is held fixed across the pseudo-ensembles.
+conditional (v2) member, then reports each member's mean +/- sample SD and the
+arithmetic mean of the three member RMSEs per seed. The unfrozen member stays
+single-seed (Windows backward cost). The arithmetic mean is NOT a row-level
+ensemble; row-level ensemble RMSE is produced by ensemble_diagnostic.py.
 
-中文: 汇总参照与条件化成员的三种子 test 指标,并与固定的解冻 seed42 组成逐种子
-三模型集成,报告均值±样本 SD;解冻成员因 Windows 反向代价保持单种子。
+中文: 汇总参照与条件化成员的三种子 test 指标，报告各成员均值±样本 SD，以及每个
+种子下三个成员 RMSE 的算术平均。该算术平均不是逐行集成；逐行集成见
+ensemble_diagnostic.py。
 """
 
 from __future__ import annotations

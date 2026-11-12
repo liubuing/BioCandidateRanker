@@ -1,13 +1,17 @@
 # Current Results
 
-> **2026-11-12 retraction:** CatPred-DB conditional-v2 metrics (1.2004 ± 0.0307, the
-> condition-zero ablations), the M1 ensemble (1.1064 / 1.1047), its calibration and seed
-> variance, and the 10-HDA conditional activity surface are **withdrawn**. The conditional
-> trainer's per-split Dataset closed over the loop variable, so train/validation/test all
-> served the test split; the official CatPred-DB split is also not family-cold (2,226/2,316
-> test rows share a 20% train cluster). See `docs/CATPRED_CONDITIONAL_RETRACTION_CN.md`,
-> `docs/CATPRED_M1_DISPOSITION_CN.md`, and `configs/catpred_retractions.json`. Do not cite
-> these numbers until the family-cold rerun completes.
+> **2026-11-12 retraction, resolved:** the original CatPred-DB conditional-v2 metrics
+> (1.2004 ± 0.0307), the M1 ensemble (1.1064 / 1.1047), its calibration and seed variance,
+> and the 10-HDA conditional surface were produced by a per-split Dataset that closed over
+> the loop variable, so train/validation/test all served the test split. Four conditional
+> runs were repeated with loader isolation and with `reaction_smiles` matching the CLI
+> adapter. Aligned official-split test RMSE is **1.1984 ± 0.0177** (1.1783 / 1.2117 /
+> 1.2053); condition-zero ablations are 1.2008 / 1.2529 / 1.2380. The official split is
+> still sequence-leaky (2,226/2,316 test rows share a 20% train cluster), and family-cold
+> conditional is **1.5589**, worse than chunk 1.5282. The recomputed three-member ensemble
+> is **1.1399**, still a leaky-split reference, not a tool. See
+> `docs/CATPRED_CONDITIONAL_RETRACTION_CN.md`, `docs/CATPRED_M1_DISPOSITION_CN.md`, and
+> `configs/catpred_retractions.json`.
 
 > October 20 prospective-panel drafting: the wet-lab kcat panel now has a draft protocol,
 > data dictionary, budget/timeline, and machine-readable parameter file. It is a separate

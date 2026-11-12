@@ -45,8 +45,9 @@ python scripts\verify_software_release.py --manifest configs\software_implementa
 v12 is a governance repair, not a new scientific claim: it fixes the conditional kcat
 DataLoader leak, demotes the M1 ensemble to a leaky-split reference, adds
 `configs/catpred_retractions.json`, and makes the CI freeze gate verify tracked files on a
-fresh clone. The CatPred-DB official split is not family-cold; conditional and M1 numbers
-remain retracted until the family-cold rerun completes.
+fresh clone. The CatPred-DB official split is not family-cold; aligned conditional reruns
+give 1.1984 ± 0.0177 on that leaky split, while family-cold conditional is 1.5589. The
+recomputed three-member ensemble is 1.1399 and remains a leaky-split reference only.
 
 Absolute-kinetics benchmark expansion, governed Km training, governed absolute-activity
 training, experimental-flux training, and prospective candidate-ranking evaluation are

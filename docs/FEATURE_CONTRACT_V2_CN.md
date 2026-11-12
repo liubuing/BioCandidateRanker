@@ -4,8 +4,10 @@
 日期:2026-11-09（2026-11-12 修订）
 状态:**草案,未冻结。** 原“已冻结为 M1 工具契约”的说法已撤回：条件化训练脚本存在
 DataLoader 闭包泄漏，训练/早停/测试都在 test 分片上完成；official CatPred-DB split
-也不是 family-cold。证据与影响见 `docs/CATPRED_CONDITIONAL_RETRACTION_CN.md` 与
-`configs/catpred_retractions.json`。在干净重跑完成前，本文中的条件化数字不得引用。
+也不是 family-cold。泄漏修复后的第一轮干净重跑又发现反应上下文未对齐（conditional
+用空 reaction，CLI 基线用 reaction_smiles），已按对齐上下文重跑。证据与影响见
+`docs/CATPRED_CONDITIONAL_RETRACTION_CN.md` 与 `configs/catpred_retractions.json`。
+在对齐重跑完成前，本文中的条件化数字不得引用。
 前置:`docs/10HDA_SMALL_MODEL_DATA_SPEC_CN.md`、`configs/catpred_baseline_protocol.json`
 动因:CatPred-DB 入库审计显示温度覆盖 96.2%（train 18,043/18,751，144 个取值）、
 pH 覆盖约 96.8%（227 个取值），第一次使“因子条件化的活性面模型”拥有许可干净、
@@ -56,10 +58,23 @@ pH 覆盖约 96.8%（227 个取值），第一次使“因子条件化的活性�
 
 - UniKP 语料无温度/pH 列:v1 行为对其完全不变;
 - CatPred-DB kcat 基线(`catpred_baseline_protocol.json`)在 v1 契约下运行,
-  作为"无条件化参照";v2 模型训练完成后,首个必答问题是
-  **在温度/pH 覆盖的行上,v2 是否比 v1 参照降低 RMSE**——这是条件化是否有增益的
-  直接检验,也是 10-HDA 活性面落地的前置证据;
-- 10-HDA 候选池(`artifacts/10h2da-yeast-prediction/`)的活性面扫描在 v2 冻结后启动。
+  作为"无条件化参照";
+- 对齐后的条件化结果(2026-11-12,`reaction_smiles` 上下文与 CLI 一致):
+
+| 运行 | test RMSE | 条件置零消融 |
+|---|---:|---:|
+| conditional seed 7 | 1.1783 | 1.2008 |
+| conditional seed 42 | 1.2117 | 1.2529 |
+| conditional seed 123 | 1.2053 | 1.2380 |
+| **三种子均值 ± SD** | **1.1984 ± 0.0177** | 1.2306 |
+| family-cold seed 42 | 1.5589 | 1.5663 |
+
+结论:
+
+1. **official split 上条件化有边际收益**：1.1984 低于 chunk 1.2400 与 ESM2-t12 frozen 1.2743；条件置零消融稳定变差 0.02–0.04，说明 T/pH 信号确实被使用。
+2. **这个收益不能当作泛化证据**：official split 有 2,226/2,316 test 行与 train 共享 20% cluster；family-cold 下 conditional 1.5589 反而差于 chunk 1.5282，且消融 1.5663 略好于条件化。
+3. 因此契约 v2 目前只能作为“条件输入接口 + 泄漏对照实验”，不能冻结为工具契约，也不能用于 10-HDA 专精头的初始化。
+4. 10-HDA 活性面仍是 exploratory surface，不是专精先验；其 checkpoint 与 SHA256 记录在 `conditional_surface_summary.json`。
 
 ## 6. 开放问题(冻结前必须解决)
 

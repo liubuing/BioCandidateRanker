@@ -49,9 +49,23 @@
 
 ## 替代路径
 
-1. 先完成 conditional 的干净重跑（seed 7/42/123 + family-cold），确认 `loader_isolation_verified: true`。
+1. 先完成 conditional 的干净重跑（seed 7/42/123 + family-cold），确认 `loader_isolation_verified: true`，并且 `reaction` 与 CLI 基线同为 `reaction_smiles`。
 2. 完成 M2 的 chunk / conditional / ESM2-t12-frozen 三个成员在 `kcat-split-familycold.json` 上的独立 test 评估。
 3. 只有三个成员都有独立 test 记录后，才起草 **M2 ensemble protocol**；新协议不得复用 M1 的 official-split 数字，也不得把 M1 作为先验。
+
+## 最终重算（2026-11-12，仍为 leaky-split 参考）
+
+条件化对齐重跑完成后，`ensemble_diagnostic.py` 已用干净 checkpoint 重算：
+
+| 项 | 值 |
+|---|---:|
+| 成员 chunk / unfrozen / conditional | 1.2076 / 1.2302 / 1.2117 |
+| 三成员逐行集成 RMSE | **1.1399** |
+| 加入 t30 的四成员对照 | 1.1358 |
+| 条件化成员校准 scale | 1.2847（1σ 0.630 → 0.744） |
+| 集成校准 scale | 1.5522（1σ 0.551 → 0.739） |
+
+这些数字**仍然不能恢复 M1 的工具地位**：official split 的 2,226/2,316 test 行与 train 共享 20% cluster，全部数字仍是泄漏分片上的比较；family-cold 下 chunk 1.5282、conditional 1.5589，集成尚未评估。M1 继续只作历史/泄漏对照。
 
 ## 一句话
 

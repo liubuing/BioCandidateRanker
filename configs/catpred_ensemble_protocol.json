@@ -33,10 +33,10 @@
    "kind": "wrapped checkpoint (scripts/train_conditional_kcat.py)",
    "checkpoint": "artifacts/catpred-baseline/conditional-seed42/best.pt",
    "sha256": "d78d2d47e77ac6b2418344d6cdf682501dc7336c766bb354a8f510db6d91b650",
-   "test_rmse_official": 1.2125,
-   "note": "checkpoint retrained 2026-11-12 after an output-directory collision destroyed the original seed-42 weights; same seed, data, and hyperparameters; hash amended per amendment 1",
-   "status": "retracted_pending_rerun",
-   "retracted": true,
+   "test_rmse_official": 1.2117,
+   "note": "recomputed 2026-11-12 with loader isolation and reaction_smiles context; official split remains sequence-leaky",
+   "status": "aligned_but_leaky_split",
+   "retracted": false,
    "retraction_reason": "loader closure served the test split for training and evaluation"
   }
  ],
@@ -78,7 +78,7 @@
   "decided_on": "2026-11-12",
   "reasons": [
    "official CatPred-DB split is not family-cold: 2,226 of 2,316 test rows share a 20% sequence cluster with train, and 1,343 sequences are exact duplicates (artifacts/catpred-baseline/split-leakage-audit.json)",
-   "conditional-v2 member was trained and evaluated on the same test split because of the per-split Dataset closure bug; see configs/catpred_retractions.json",
+   "conditional-v2 member was trained and evaluated on the same test split because of the per-split Dataset closure bug; this was fixed and rerun on 2026-11-12, so the member number is now a valid leaky-split diagnostic, not an in-sample number",
    "the published ensemble_mean_of_3 actually averaged four members (t30 was included in the preds dict), and the conditional member was scored with temperature/pH set to None"
   ],
   "permitted_use": [
@@ -91,7 +91,14 @@
    "calling M1 a frozen or governed tool",
    "mixing it with family-cold M2 numbers"
   ],
-  "replacement": "M2 family-cold retraining (artifacts/catpred-baseline/kcat-split-familycold.json) plus a new ensemble protocol only after every member has an independent validation/test record and a clean loader-isolation receipt"
+  "replacement": "M2 family-cold retraining (artifacts/catpred-baseline/kcat-split-familycold.json) plus a new ensemble protocol only after every member has an independent validation/test record and a clean loader-isolation receipt",
+  "final_recompute": {
+   "date": "2026-11-12",
+   "conditional_member_test_rmse": 1.2117,
+   "ensemble_mean_of_3_rmse": 1.1399,
+   "familycold_conditional_test_rmse": 1.5589,
+   "still_not_a_tool": "official split is not family-cold; M1 remains a historical comparison"
+  }
  },
  "claim_boundary": "Leaky-split reference comparison only. Not a frozen tool, not an independent external benchmark, not homology-cold validation, not a titer or fermentation claim, not factor-optimization advice. All training and evaluation occurred on the CatPred-DB corpus; the official split is sequence-leaky and the conditional member was in-sample. Cross-corpus use requires a new frozen protocol.",
  "amendments": [

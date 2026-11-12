@@ -42,7 +42,7 @@
 
 - **探索模型（exploratory surface model）**：`artifacts/catpred-baseline/conditional-seed42/best.pt`（CatPred-DB 语料、T/pH 条件化）。它只用于回答“温度/pH 是否值得进入契约 v2”，不参与 10-HDA 专精头的初始化、训练或验收；其 checkpoint 目前因 DataLoader 泄漏被撤回，重跑前不得生成任何表面。
 
-两者语料、端点、划分、许可都不同，禁止把 CatPred-DB 条件模型的预测当作专精先验基线，也禁止把 `full-homology-baseline` 的预测混入条件活性面。`scripts/predict_conditional_surface.py` 的输出必须记录 `prior_role: exploratory_conditional_surface_not_specialty_prior` 与 checkpoint SHA256。
+两者语料、端点、划分、许可都不同，禁止把 CatPred-DB 条件模型的预测当作专精先验基线，也禁止把 `full-homology-baseline` 的预测混入条件活性面。`scripts/predict_conditional_surface.py` 的输出必须记录 `prior_role: exploratory_conditional_surface_not_specialty_prior` 与 checkpoint SHA256。2026-11-12 对齐重跑后，活性面已用 `conditional-seed42` 的干净 checkpoint（SHA256 `4860fcef...`）重新生成，共 360 行；它仍是探索性表面，不是专精模型输出。
 
 ## 3. 数据类型清单
 

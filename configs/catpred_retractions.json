@@ -1,55 +1,123 @@
 {
-  "schema_version": 1,
-  "updated_on": "2026-11-12",
-  "purpose": "Checkpoint-level retraction ledger. Consumers must refuse listed checkpoints unless they explicitly opt into historical inspection.",
-  "retractions": [
-    {
-      "id": "conditional-dataloader-leak-20261112",
-      "status": "retracted_pending_rerun",
-      "detected_on": "2026-11-12",
-      "reason": "scripts/train_conditional_kcat.py built per-split Dataset classes inside a loop and closed over the loop variable `pairs`; after the loop all three loaders served the final split (test). Conditional training, early stopping, test evaluation, and the condition-zero ablation were therefore in-sample.",
-      "evidence": [
-        "scripts/train_conditional_kcat.py:196-212 (pre-fix)",
-        "conditional-seed7.log epoch 30 'val' equals artifacts/catpred-baseline/conditional-seed7/result.json test_metrics",
-        "conditional-seed123.log epoch 30 'val' equals artifacts/catpred-baseline/conditional-seed123/result.json test_metrics",
-        "m2-conditional-seed42.log epoch 29 'val' equals artifacts/catpred-baseline/familycold/conditional-seed42/result.json test_metrics"
-      ],
-      "checkpoint_sha256": [
-        "f7ce4b596f6690ee566088225fde0e9b0256bf083495278beae9eda16ac05036",
-        "d78d2d47e77ac6b2418344d6cdf682501dc7336c766bb354a8f510db6d91b650",
-        "780042bf891dcaf7648acc3bae2073e35e342a73c3fac487ae1bb4a2da7633c5",
-        "a20e841c2a7408b38a4b29161c27875ae43a150081273f649e405ecef1c3af4d",
-        "5af8d0d040cb7b0cbe6dc5200b0abfeeb5ab2f92dc7b5f7c4f9e03a4422b53da"
-      ],
-      "affected_artifacts": [
-        "artifacts/catpred-baseline/conditional-seed7/result.json",
-        "artifacts/catpred-baseline/conditional-seed42/result.json",
-        "artifacts/catpred-baseline/conditional-seed123/result.json",
-        "artifacts/catpred-baseline/familycold/conditional-seed42/result.json",
-        "artifacts/catpred-baseline/draft-runs/ensemble-diagnostic.json",
-        "artifacts/catpred-baseline/draft-runs/m1-ensemble-rowlevel-variance.json",
-        "artifacts/catpred-baseline/draft-runs/m1-seed-variance.json",
-        "artifacts/catpred-baseline/calibration/calibration-summary.json",
-        "artifacts/10hda-small-model/conditional_surface_summary.json",
-        "artifacts/10hda-small-model/conditional_activity_surface.csv",
-        "artifacts/10hda-small-model/conditional_optimum_summary.csv",
-        "artifacts/10hda-small-model/conditional_optimum_interpolated.csv"
-      ],
-      "affected_claims": [
-        "conditional v2 test RMSE 1.2004 +/- 0.0307",
-        "condition-zero ablation 1.2912 / 1.3041 / 1.3768 as evidence that T/pH is used",
-        "M1 ensemble RMSE 1.1064 / 1.1047",
-        "per-member scalar calibration for the conditional member and the ensemble",
-        "conditional seed variance 1.2004 +/- 0.0307",
-        "10-HDA conditional activity-surface optima"
-      ],
-      "resolution": "Fixed by a module-level _PairsDataset and build_split_loaders() factory with an explicit row-count isolation guard. Preserve old outputs under artifacts/catpred-baseline/retracted-20261112/ and rerun seed 7/42/123 plus family-cold conditional. Do not reuse any affected number until the rerun result includes loader_isolation_verified=true and independent validation/test row counts.",
-      "rerun_commands": [
-        "python -u scripts/train_conditional_kcat.py --seed 7 --output-dir artifacts/catpred-baseline/conditional-seed7",
-        "python -u scripts/train_conditional_kcat.py --seed 42 --output-dir artifacts/catpred-baseline/conditional-seed42",
-        "python -u scripts/train_conditional_kcat.py --seed 123 --output-dir artifacts/catpred-baseline/conditional-seed123",
-        "python -u scripts/train_conditional_kcat.py --seed 42 --output-dir artifacts/catpred-baseline/familycold/conditional-seed42 --split-json artifacts/catpred-baseline/kcat-split-familycold.json"
-      ]
-    }
-  ]
+ "schema_version": 1,
+ "updated_on": "2026-11-12",
+ "purpose": "Checkpoint-level retraction ledger. Consumers must refuse listed checkpoints unless they explicitly opt into historical inspection.",
+ "retractions": [
+  {
+   "id": "conditional-dataloader-leak-20261112",
+   "status": "resolved",
+   "detected_on": "2026-11-12",
+   "reason": "scripts/train_conditional_kcat.py built per-split Dataset classes inside a loop and closed over the loop variable `pairs`; after the loop all three loaders served the final split (test). Conditional training, early stopping, test evaluation, and the condition-zero ablation were therefore in-sample.",
+   "evidence": [
+    "scripts/train_conditional_kcat.py:196-212 (pre-fix)",
+    "conditional-seed7.log epoch 30 'val' equals artifacts/catpred-baseline/conditional-seed7/result.json test_metrics",
+    "conditional-seed123.log epoch 30 'val' equals artifacts/catpred-baseline/conditional-seed123/result.json test_metrics",
+    "m2-conditional-seed42.log epoch 29 'val' equals artifacts/catpred-baseline/familycold/conditional-seed42/result.json test_metrics"
+   ],
+   "checkpoint_sha256": [
+    "f7ce4b596f6690ee566088225fde0e9b0256bf083495278beae9eda16ac05036",
+    "d78d2d47e77ac6b2418344d6cdf682501dc7336c766bb354a8f510db6d91b650",
+    "780042bf891dcaf7648acc3bae2073e35e342a73c3fac487ae1bb4a2da7633c5",
+    "a20e841c2a7408b38a4b29161c27875ae43a150081273f649e405ecef1c3af4d",
+    "5af8d0d040cb7b0cbe6dc5200b0abfeeb5ab2f92dc7b5f7c4f9e03a4422b53da"
+   ],
+   "affected_artifacts": [
+    "artifacts/catpred-baseline/conditional-seed7/result.json",
+    "artifacts/catpred-baseline/conditional-seed42/result.json",
+    "artifacts/catpred-baseline/conditional-seed123/result.json",
+    "artifacts/catpred-baseline/familycold/conditional-seed42/result.json",
+    "artifacts/catpred-baseline/draft-runs/ensemble-diagnostic.json",
+    "artifacts/catpred-baseline/draft-runs/m1-ensemble-rowlevel-variance.json",
+    "artifacts/catpred-baseline/draft-runs/m1-seed-variance.json",
+    "artifacts/catpred-baseline/calibration/calibration-summary.json",
+    "artifacts/10hda-small-model/conditional_surface_summary.json",
+    "artifacts/10hda-small-model/conditional_activity_surface.csv",
+    "artifacts/10hda-small-model/conditional_optimum_summary.csv",
+    "artifacts/10hda-small-model/conditional_optimum_interpolated.csv"
+   ],
+   "affected_claims": [
+    "conditional v2 test RMSE 1.2004 +/- 0.0307",
+    "condition-zero ablation 1.2912 / 1.3041 / 1.3768 as evidence that T/pH is used",
+    "M1 ensemble RMSE 1.1064 / 1.1047",
+    "per-member scalar calibration for the conditional member and the ensemble",
+    "conditional seed variance 1.2004 +/- 0.0307",
+    "10-HDA conditional activity-surface optima"
+   ],
+   "resolution": "Fixed by a module-level _PairsDataset and build_split_loaders() factory with an explicit row-count isolation guard. Preserve old outputs under artifacts/catpred-baseline/retracted-20261112/ and rerun seed 7/42/123 plus family-cold conditional. Do not reuse any affected number until the rerun result includes loader_isolation_verified=true and independent validation/test row counts.",
+   "rerun_commands": [
+    "python -u scripts/train_conditional_kcat.py --seed 7 --output-dir artifacts/catpred-baseline/conditional-seed7",
+    "python -u scripts/train_conditional_kcat.py --seed 42 --output-dir artifacts/catpred-baseline/conditional-seed42",
+    "python -u scripts/train_conditional_kcat.py --seed 123 --output-dir artifacts/catpred-baseline/conditional-seed123",
+    "python -u scripts/train_conditional_kcat.py --seed 42 --output-dir artifacts/catpred-baseline/familycold/conditional-seed42 --split-json artifacts/catpred-baseline/kcat-split-familycold.json"
+   ],
+   "resolved_on": "2026-11-12",
+   "resolution_checkpoint_sha256": [
+    "4860fcef9c7e25c9d38307b49d33dbd4563dacada517fdd8cd8217af06409090",
+    "62bb363f69c8fc08e94784320eaf0708e085dce4e21a53eb8d22d2b5c6c90c25",
+    "94d0c71a1d8411a1bc3e397a49cdea279bed53470bdaec25d955e06f6efc5e94",
+    "6d7c4697671d83c540819be8e53b4238278d5df099cdc576063a5d59321d0d65"
+   ],
+   "resolution_note": "All four conditional runs were repeated with the loader-isolation fix and with reaction=reaction_smiles matching the CLI adapter. The aligned checkpoints are recorded in resolution_checkpoint_sha256; the checkpoint_sha256 list remains the deny-list so old or superseded weights are still refused."
+  },
+  {
+   "id": "conditional-context-mismatch-20261112",
+   "status": "resolved",
+   "detected_on": "2026-11-12",
+   "reason": "The post-fix conditional trainer set reaction='' while the CLI-trained chunk/ESM2 baselines and the ensemble diagnostic use reaction_smiles as the reaction context. Conditional-versus-baseline comparisons, and any ensemble mixing conditional with CLI members, were therefore confounded by a context difference. The condition-zero ablation remains internally valid (same context), but the absolute comparison does not.",
+   "evidence": [
+    "scripts/train_conditional_kcat.py make_record previously passed reaction=''",
+    "artifacts/catpred-baseline/kcat-normalized.jsonl rows carry reaction (reaction_smiles)",
+    "scripts/ensemble_diagnostic.py make_record passes reaction_smiles"
+   ],
+   "checkpoint_sha256": [
+    "fde6eaa271856853ffe68332da45b709f9efd644a789d2e46cfe751e95791122",
+    "fa7233e2c2ed2b7ca269b54a29f8132f90e38815e87ec36aabf50f83b02c7c9f",
+    "e30c81cb03b708d6bddf6015d117c8697bcf68a54819ce0bf9b7c90f76447858",
+    "37dc56ad4a7b55c3dbafd81e2700946b89de8d6f37d1789ec6c14979a71b9b90"
+   ],
+   "affected_artifacts": [
+    "artifacts/catpred-baseline/conditional-seed7/result.json",
+    "artifacts/catpred-baseline/conditional-seed42/result.json",
+    "artifacts/catpred-baseline/conditional-seed123/result.json",
+    "artifacts/catpred-baseline/familycold/conditional-seed42/result.json",
+    "artifacts/catpred-baseline/draft-runs/ensemble-diagnostic.json"
+   ],
+   "affected_claims": [
+    "conditional test RMSE 1.1929 +/- 0.0092 versus the unconditional reference",
+    "three-member ensemble RMSE 1.1315",
+    "family-cold conditional 1.5708 versus chunk 1.5282"
+   ],
+   "resolution": "train_conditional_kcat.py now reads reaction_smiles into EnzymeSubstrateRecord.reaction, matching the CLI adapter. Preserve the pre-alignment outputs under artifacts/catpred-baseline/superseded-20261112-context/ and rerun all four conditional runs; only the context-aligned results may be compared with the CLI baselines or used in an ensemble.",
+   "rerun_commands": [
+    "python -u scripts/train_conditional_kcat.py --seed 42 --device cuda --output-dir artifacts/catpred-baseline/conditional-seed42",
+    "python -u scripts/train_conditional_kcat.py --seed 7 --device cuda --output-dir artifacts/catpred-baseline/conditional-seed7",
+    "python -u scripts/train_conditional_kcat.py --seed 123 --device cuda --output-dir artifacts/catpred-baseline/conditional-seed123",
+    "python -u scripts/train_conditional_kcat.py --seed 42 --device cuda --output-dir artifacts/catpred-baseline/familycold/conditional-seed42 --split-json artifacts/catpred-baseline/kcat-split-familycold.json"
+   ],
+   "resolved_on": "2026-11-12",
+   "resolution_checkpoint_sha256": [
+    "4860fcef9c7e25c9d38307b49d33dbd4563dacada517fdd8cd8217af06409090",
+    "62bb363f69c8fc08e94784320eaf0708e085dce4e21a53eb8d22d2b5c6c90c25",
+    "94d0c71a1d8411a1bc3e397a49cdea279bed53470bdaec25d955e06f6efc5e94",
+    "6d7c4697671d83c540819be8e53b4238278d5df099cdc576063a5d59321d0d65"
+   ],
+   "resolution_note": "All four conditional runs were repeated with the loader-isolation fix and with reaction=reaction_smiles matching the CLI adapter. The aligned checkpoints are recorded in resolution_checkpoint_sha256; the checkpoint_sha256 list remains the deny-list so old or superseded weights are still refused."
+  }
+ ],
+ "last_resolved_on": "2026-11-12",
+ "summary": {
+  "retracted_checkpoint_count": 9,
+  "resolved_checkpoint_count": 4,
+  "final_aligned_test_rmse": {
+   "seed7": 1.1783,
+   "seed42": 1.2117,
+   "seed123": 1.2053,
+   "mean": 1.1984,
+   "sample_sd": 0.0177,
+   "familycold_seed42": 1.5589,
+   "ensemble_of_3_leaky_split": 1.1399,
+   "familycold_chunk_seed42": 1.5282
+  },
+  "boundary": "official-split numbers remain leaky-split comparisons; family-cold is the only leakage-controlled number"
+ }
 }

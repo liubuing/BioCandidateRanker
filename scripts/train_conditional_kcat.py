@@ -163,6 +163,7 @@ def load_rows() -> list[dict]:
                 rows.append({
                     "sequence": (row.get("sequence") or "").strip(),
                     "smiles": (row.get("reactant_smiles") or "").strip(),
+                    "reaction": (row.get("reaction_smiles") or "").strip(),
                     "log10_kcat": value,
                     "temperature": temp,
                     "ph": ph,
@@ -176,7 +177,7 @@ def make_record(row: dict, index: int) -> EnzymeSubstrateRecord:
     return EnzymeSubstrateRecord(
         sequence=row["sequence"], substrate_smiles=row["smiles"], organism="",
         ec=row["ec"], enzyme_type="wildtype", candidate_id=f"cpd-{index}",
-        substrate_name="", reaction="", evidence_tier=EvidenceTier.DIRECT,
+        substrate_name="", reaction=row["reaction"], evidence_tier=EvidenceTier.DIRECT,
         source_dataset="catpred-db", source_row=index, split=row["split"],
         kinetic_label_metadata=(), log10_kcat=row["log10_kcat"],
         log10_km=None, log10_kcat_per_km=None,

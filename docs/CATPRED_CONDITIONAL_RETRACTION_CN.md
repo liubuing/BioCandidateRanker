@@ -35,7 +35,31 @@
 - 新增回归测试 `tests/test_train_conditional_kcat.py`，钉住 split 隔离与行数不匹配的 fail-closed 行为。
 - `scripts/ensemble_diagnostic.py` 与 `scripts/predict_conditional_surface.py` 默认拒绝 `configs/catpred_retractions.json` 中的 checkpoint。
 
-## 重跑计划
+## 第二层撤回：反应上下文未对齐（2026-11-12 下午）
+
+泄漏修复后的第一轮干净重跑（test 1.1827 / 1.2009 / 1.1951）仍然是**不可比**的：conditional 训练把 `reaction` 设为空字符串，而 CLI 训练的 chunk/ESM2 基线、以及 `ensemble_diagnostic.py` 都用 `reaction_smiles`。因此“conditional vs 无条件参照”和“三成员集成”混入了反应上下文差异；只有条件置零消融（同一上下文内）仍然有效。
+
+修复：`train_conditional_kcat.py` 现在从 CSV 读取 `reaction_smiles` 并写入 `EnzymeSubstrateRecord.reaction`，与 CLI 适配器一致。第一轮干净重跑产物已复制到 `artifacts/catpred-baseline/superseded-20261112-context/`，checkpoint hash 登记在 `configs/catpred_retractions.json` 的第二条记录（`conditional-context-mismatch-20261112`）。四条 conditional 正在按对齐后的上下文重跑；**只有对齐版结果**可以与 CLI 基线比较或进入集成。
+
+## 最终对齐结果（2026-11-12 完成）
+
+四条 conditional 已在“无泄漏 loader + reaction_smiles 上下文对齐”下重跑完成：
+
+| 运行 | best epoch | val RMSE | test RMSE | 条件置零消融 | 结论 |
+|---|---:|---:|---:|---:|---|
+| seed 7 | 30 | 1.1659 | **1.1783** | 1.2008 | T/pH −0.0225 |
+| seed 42 | 23 | 1.2074 | **1.2117** | 1.2529 | T/pH −0.0412 |
+| seed 123 | 30 | 1.1892 | **1.2053** | 1.2380 | T/pH −0.0327 |
+| **三种子** | — | — | **1.1984 ± 0.0177** | 1.2306 | official split（有泄漏） |
+| family-cold seed 42 | 2 | 1.5836 | **1.5589** | 1.5663 | family-cold 下 T/pH 无增益 |
+
+可引用的表述：
+
+- official split 上 conditional 三种子 1.1984 ± 0.0177，低于 chunk 1.2400 ± 0.0299 与 ESM2-t12 frozen 1.2743；但 official split 有 2,226/2,316 test 行与 train 共享 20% cluster，只能作 leaky-split 比较。
+- family-cold 上 conditional 1.5589，**差于** chunk 1.5282；条件化没有带来 family-cold 泛化增益。
+- 条件置零消融稳定变差 0.02–0.04，说明 T/pH 信号被模型使用；但它是“使用了条件”，不是“条件带来泛化”。
+
+## 重跑计划（已完成）
 
 旧产物先复制到 `artifacts/catpred-baseline/retracted-20261112/` 保留审计，再原地重跑：
 
