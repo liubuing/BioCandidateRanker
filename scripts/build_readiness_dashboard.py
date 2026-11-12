@@ -28,7 +28,7 @@ from typing import Any
 DEFAULT_OUTPUT = Path("artifacts/dashboard/readiness-dashboard.html")
 
 SOURCES = {
-    "archive": Path("artifacts/release-archive/software-implementation-v6-manifest.json"),
+    "archive": Path("artifacts/release-archive/software-implementation-v12-manifest.json"),
     "pool": Path("artifacts/prospective-pool/dashboard.json"),
     "licenses": Path("artifacts/license-audit/development-corpus-license-audit.json"),
     "requests": Path("artifacts/external-requests/status.json"),

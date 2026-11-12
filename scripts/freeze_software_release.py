@@ -16,7 +16,7 @@ silently dropped.
 
 Usage:
     python scripts/freeze_software_release.py \
-        --predecessor configs/software_implementation_release_v6.json \
+        --predecessor configs/software_implementation_release_v12.json \
         --release-id software-implementation-v7 \
         --note "Fixes the MMseqs2 subprocess decoding ..." --write
 

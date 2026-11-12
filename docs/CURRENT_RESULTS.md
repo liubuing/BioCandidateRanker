@@ -1,5 +1,14 @@
 # Current Results
 
+> **2026-11-12 retraction:** CatPred-DB conditional-v2 metrics (1.2004 ± 0.0307, the
+> condition-zero ablations), the M1 ensemble (1.1064 / 1.1047), its calibration and seed
+> variance, and the 10-HDA conditional activity surface are **withdrawn**. The conditional
+> trainer's per-split Dataset closed over the loop variable, so train/validation/test all
+> served the test split; the official CatPred-DB split is also not family-cold (2,226/2,316
+> test rows share a 20% train cluster). See `docs/CATPRED_CONDITIONAL_RETRACTION_CN.md`,
+> `docs/CATPRED_M1_DISPOSITION_CN.md`, and `configs/catpred_retractions.json`. Do not cite
+> these numbers until the family-cold rerun completes.
+
 > October 20 prospective-panel drafting: the wet-lab kcat panel now has a draft protocol,
 > data dictionary, budget/timeline, and machine-readable parameter file. It is a separate
 > unpublished cohort targeting 108–128 records across 8 primary + 2 backup families; it
@@ -112,9 +121,11 @@ implementation has advanced through maintenance releases:
   flagged 467 findings the pinned gate does not. Frozen file scope unchanged from v8.
 - `software-implementation-v10` (2026-10-23): documentation pass; English module docstrings and targeted comments across src/, scripts/ and tests/ with zero behavior change (AST-verified), frozen scope inherited from v9.
 
-- `software-implementation-v11` (2026-10-23): bilingual documentation pass; Chinese translations appended to the English docstrings across src/, scripts/ and tests/ with zero behavior change (AST-verified on all 216 files), frozen scope inherited from v10.
+- `software-implementation-v11` (2026-10-24): bilingual documentation pass; Chinese translations appended to the English docstrings across src/, scripts/ and tests/ with zero behavior change (AST-verified on all 216 files), frozen scope inherited from v10.
 
-The closed baseline is `configs/software_implementation_release_v11.json`; v1 through v10
+- `software-implementation-v12` (2026-11-12): governance repair release. Fixed the conditional kcat DataLoader closure leak, added `configs/catpred_retractions.json`, demoted the M1 ensemble to a leaky-split reference, made the CI freeze gate verify tracked files on a fresh clone, migrated archive/dashboard/workbench defaults off v6, and fixed UTF-8 git path decoding. Frozen file list unchanged (38 files); no new scientific claim.
+
+The closed baseline is `configs/software_implementation_release_v12.json`; v1 through v11
 remain as historical records.
 
 Calibration coverage is partial: `artifacts/uncertainty-calibration-v2/grouped-cv.json`

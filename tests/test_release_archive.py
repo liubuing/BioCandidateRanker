@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import subprocess
 import zipfile
 from pathlib import Path
 
@@ -166,3 +167,12 @@ def test_excluded_paths_are_not_archived(relative):
 @pytest.mark.parametrize("relative", ["src/a.py", "artifacts/x.json", "docs/notes.md"])
 def test_source_paths_are_archived(relative):
     assert builder._excluded(relative) is False
+
+
+def test_run_git_decodes_utf8_paths(monkeypatch):
+    """GBK locale decoding used to raise on Chinese paths and drop all tracked files."""
+    completed = subprocess.CompletedProcess(
+        ["git"], 0, stdout="src/中文.py\0docs/说明.md\0".encode("utf-8"), stderr=b"")
+    monkeypatch.setattr(builder.subprocess, "run", lambda *args, **kwargs: completed)
+    output = builder._run_git(Path("."), "ls-files", "-z")
+    assert output == "src/中文.py\0docs/说明.md\0"

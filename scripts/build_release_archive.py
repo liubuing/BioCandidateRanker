@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-DEFAULT_RELEASE_MANIFEST = Path("configs/software_implementation_release_v6.json")
+DEFAULT_RELEASE_MANIFEST = Path("configs/software_implementation_release_v12.json")
 DEFAULT_LICENSE_INVENTORY = Path("configs/data_license_inventory.json")
 MANIFEST_MEMBER_NAME = "RELEASE_MANIFEST.json"
 ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
@@ -53,12 +53,15 @@ def _run_git(root: Path, *args: str) -> str | None:
             ["git", *args],
             cwd=root,
             capture_output=True,
-            text=True,
+            text=False,
             check=True,
         )
     except (subprocess.CalledProcessError, FileNotFoundError):
         return None
-    return completed.stdout
+    # git emits UTF-8 paths; decoding with the locale codec (GBK on this
+    # Windows host) raises on non-ASCII names and silently drops every tracked
+    # file from the archive.
+    return completed.stdout.decode("utf-8", errors="surrogateescape")
 
 
 def _excluded(relative: str) -> bool:

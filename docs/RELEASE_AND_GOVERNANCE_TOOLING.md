@@ -67,7 +67,7 @@ python scripts/build_release_archive.py
 Writes `artifacts/release-archive/<release-id>.zip` plus a sidecar manifest.
 
 The archive holds every Git-tracked file and every frozen evidence artifact named by
-`configs/software_implementation_release_v6.json`. Entries are sorted with fixed
+`configs/software_implementation_release_v12.json`. Entries are sorted with fixed
 timestamps, so rebuilding the same commit yields a byte-identical archive — the
 SHA256 is stable enough to cite in a manuscript.
 
@@ -80,12 +80,27 @@ The builder refuses to produce an archive when:
 ### Verify an archive
 
 ```bash
-python scripts/verify_release_archive.py artifacts/release-archive/software-implementation-v6.zip
+python scripts/verify_release_archive.py artifacts/release-archive/software-implementation-v12.zip
 ```
 
 Recomputes every member hash against the embedded `RELEASE_MANIFEST.json`, checks that
 nothing is unlisted or absent, confirms frozen evidence still matches the release
 manifest, and confirms the archive was built from the current manifest snapshot.
+
+### CI freeze gate
+
+A fresh clone cannot carry the gitignored `artifacts/` evidence, so CI runs:
+
+```bash
+python scripts/verify_software_release.py \
+  --manifest configs/software_implementation_release_v12.json \
+  --skip-missing-artifacts
+```
+
+This verifies every tracked frozen file (source, tests, configs) and records missing
+`artifacts/` entries in `skipped`. It is not a substitute for the full local gate: release
+and deposit still require the command without `--skip-missing-artifacts`, with every
+artifact present.
 
 ### Corpus license audit
 

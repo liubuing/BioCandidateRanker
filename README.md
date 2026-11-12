@@ -20,8 +20,8 @@ checkpoints, and reports stay under this repository.
   `torch.torch_version.TorchVersion`, which `weights_only=True` loading in
   `training.load_checkpoint` rejects, so `predict` and `evaluate` fail on this
   machine's torch 2.12. `training.py` is part of the frozen release manifests
-  (v6–v9) and cannot be edited in place; the workbench server
-  (`scripts/serve_workbench.py`) wraps checkpoint loading in a
+  (currently v12) and must not be edited in place without a re-freeze; the
+  workbench server (`scripts/serve_workbench.py`) wraps checkpoint loading in a
   `safe_globals` allowlist and is the working inference path. For CLI-only
   reproduction, install `torch<2.6`.
 - **Calibration coverage is partial**: a validation-only grouped-CV artifact at
@@ -33,14 +33,20 @@ checkpoints, and reports stay under this repository.
 
 ## Software Implementation Release
 
-The current software implementation is formally closed as `software-implementation-v11`.
+The current software implementation is formally closed as `software-implementation-v12`.
 Its file-level SHA256 freeze and claim boundary are in
-`configs/software_implementation_release_v11.json`; v1 through v10 remain as historical records
+`configs/software_implementation_release_v12.json`; v1 through v11 remain as historical records
 under `configs/software_implementation_release_v*.json`. Verify the closed baseline with:
 
 ```powershell
-python scripts\verify_software_release.py --manifest configs\software_implementation_release_v11.json
+python scripts\verify_software_release.py --manifest configs\software_implementation_release_v12.json
 ```
+
+v12 is a governance repair, not a new scientific claim: it fixes the conditional kcat
+DataLoader leak, demotes the M1 ensemble to a leaky-split reference, adds
+`configs/catpred_retractions.json`, and makes the CI freeze gate verify tracked files on a
+fresh clone. The CatPred-DB official split is not family-cold; conditional and M1 numbers
+remain retracted until the family-cold rerun completes.
 
 Absolute-kinetics benchmark expansion, governed Km training, governed absolute-activity
 training, experimental-flux training, and prospective candidate-ranking evaluation are

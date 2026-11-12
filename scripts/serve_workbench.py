@@ -49,7 +49,7 @@ GOVERNANCE_ACTIONS: dict[str, list[str]] = {
     "archive_verify": [
         sys.executable,
         "scripts/verify_release_archive.py",
-        "artifacts/release-archive/software-implementation-v6.zip",
+        "artifacts/release-archive/software-implementation-v12.zip",
     ],
 }
 GOVERNANCE_TIMEOUT_SECONDS = 120

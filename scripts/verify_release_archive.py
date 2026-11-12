@@ -23,7 +23,7 @@ import re
 import zipfile
 from pathlib import Path
 
-DEFAULT_RELEASE_MANIFEST = Path("configs/software_implementation_release_v6.json")
+DEFAULT_RELEASE_MANIFEST = Path("configs/software_implementation_release_v12.json")
 MANIFEST_MEMBER_NAME = "RELEASE_MANIFEST.json"
 
 # Mirrors scripts/build_release_archive.py; a deposit archive must be free of

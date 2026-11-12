@@ -131,7 +131,7 @@ def main() -> int:
         type=Path,
         default=Path("artifacts/license-audit/development-corpus-license-audit.json"),
     )
-    parser.add_argument("--release-id", default="software-implementation-v6")
+    parser.add_argument("--release-id", default="software-implementation-v12")
     parser.add_argument("--archive-note", default=None)
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()

@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_INVENTORY = Path("configs/data_license_inventory.json")
-DEFAULT_RELEASE_MANIFEST = Path("configs/software_implementation_release_v6.json")
+DEFAULT_RELEASE_MANIFEST = Path("configs/software_implementation_release_v12.json")
 
 # Declarations this project records elsewhere; the inventory must agree with them.
 CROSS_CHECKS = (

@@ -24,7 +24,8 @@ jobs:
       - name: Test
         run: python -m pytest -q
       - name: Verify frozen release
-        # The release manifest also freezes gitignored artifact identities (checkpoints,
-        # audit receipts) that only exist in a prepared workspace, not a fresh clone.
-        if: ${{ hashFiles('artifacts/unikp_audit.json') != '' }}
-        run: python scripts/verify_software_release.py --manifest configs/software_implementation_release_v11.json
+        # A fresh clone cannot carry the gitignored artifacts/ evidence, so this
+        # gate verifies every tracked frozen file (source, tests, configs) and
+        # records missing artifacts/ entries in "skipped". A full local run
+        # without the flag remains the release gate for artifact identities.
+        run: python scripts/verify_software_release.py --manifest configs/software_implementation_release_v12.json --skip-missing-artifacts
