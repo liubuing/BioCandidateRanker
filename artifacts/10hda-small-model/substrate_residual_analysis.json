@@ -1,0 +1,312 @@
+{
+  "analysis": "substrate_residual_analysis",
+  "date": "2026-11-28",
+  "claim_boundary": "Exploratory diagnostic on the already-observed 2026-09-28 internal test; no multiple-comparison correction; motivates the specialist head's substrate-context features; validates nothing and selects nothing.",
+  "question": "Do the prior's residuals depend on substrate features inside an EC family (the dilution signature), supporting substrate-aware context in the specialist head?",
+  "inputs": {
+    "test_csv": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\external\\sota-homology-cold\\data\\test.csv",
+      "sha256": "0abe4d7f91e0355736060ccc736c08ba97893eba0374d502003e9b05af13c55f"
+    },
+    "predictions": {
+      "seed7": {
+        "path": "D:\\biological\\BioCandidateRanker\\artifacts\\current-code-retrain\\internal-test\\seed7-predictions.csv",
+        "sha256": "54b3216b20a77e6411343ea9a3379236f659776ef25d59d6404ce24b276dd904"
+      },
+      "seed42": {
+        "path": "D:\\biological\\BioCandidateRanker\\artifacts\\current-code-retrain\\internal-test\\seed42-predictions.csv",
+        "sha256": "86c3713c9b29efafa042aed78c9b92e065c11c43a9231b332e80fdfabf5ba77f"
+      },
+      "seed123": {
+        "path": "D:\\biological\\BioCandidateRanker\\artifacts\\current-code-retrain\\internal-test\\seed123-predictions.csv",
+        "sha256": "8f164a7c1fd08d7a18ab6fa6524ce4497459529a9c04ba746efd76b7f88343f2"
+      }
+    },
+    "unikp_source": {
+      "path": "C:\\biological\\Metabolic model prediction\\Integrated_Yeast_MetaTwin_Deployment\\04_prediction_plugins\\UniKP\\datasets\\Kcat_combination_0918_wildtype_mutant.json",
+      "sha256": "13643b0b36374f8d3f64d8b014882cf1b3b58946eeaae2b9dcd59e8b2c2d6719"
+    },
+    "feature_contract": [
+      "heavy_atoms",
+      "mol_weight",
+      "clogp",
+      "rotatable_bonds",
+      "h_bond_donors",
+      "h_bond_acceptors",
+      "n_carbons",
+      "carbon_chain_length",
+      "n_double_bonds",
+      "n_triple_bonds",
+      "aromatic_atom_ratio",
+      "flag_carboxylic_acid",
+      "flag_alcohol",
+      "flag_aldehyde",
+      "flag_ketone",
+      "flag_thioester",
+      "flag_coa",
+      "flag_diacid",
+      "flag_ester",
+      "flag_phosphate",
+      "flag_omega_hydroxy_acid"
+    ]
+  },
+  "counts": {
+    "test_rows": 1646,
+    "joined": 1646,
+    "descriptor_failures": 0,
+    "ec_family_missing": 0,
+    "families_at_threshold": 18
+  },
+  "global_residual_descriptor_association": {
+    "heavy_atoms": {
+      "pearson": 0.023006881258170287,
+      "spearman": -0.004559667712076677
+    },
+    "mol_weight": {
+      "pearson": 0.025875650361299365,
+      "spearman": -0.0020348228382090798
+    },
+    "clogp": {
+      "pearson": -0.06978862683750148,
+      "spearman": -0.03631965415792315
+    },
+    "rotatable_bonds": {
+      "pearson": 0.014084342832189687,
+      "spearman": 0.005616140983604824
+    },
+    "h_bond_donors": {
+      "pearson": 0.06727587982464597,
+      "spearman": 0.06055976072254625
+    },
+    "h_bond_acceptors": {
+      "pearson": 0.04230394876948415,
+      "spearman": 0.014415284432380365
+    },
+    "n_carbons": {
+      "pearson": 0.01666505730559392,
+      "spearman": 0.000409812527207723
+    },
+    "carbon_chain_length": {
+      "pearson": -0.015308936021096741,
+      "spearman": 0.01233716306745925
+    },
+    "n_double_bonds": {
+      "pearson": 0.01044347452170015,
+      "spearman": -0.02820533956466664
+    },
+    "n_triple_bonds": {
+      "pearson": null,
+      "spearman": null
+    },
+    "aromatic_atom_ratio": {
+      "pearson": -0.0519282041809081,
+      "spearman": -0.06327635237786461
+    },
+    "flag_carboxylic_acid": {
+      "pearson": 0.06487382009267692,
+      "spearman": 0.08271737521166693
+    },
+    "flag_alcohol": {
+      "pearson": 0.07534521623886835,
+      "spearman": 0.07107500168171738
+    },
+    "flag_aldehyde": {
+      "pearson": -0.05446612322720102,
+      "spearman": -0.061673037136199364
+    },
+    "flag_ketone": {
+      "pearson": -0.05824300511680607,
+      "spearman": -0.04754416525764384
+    },
+    "flag_thioester": {
+      "pearson": 0.0514421412618388,
+      "spearman": 0.0601060356870223
+    },
+    "flag_coa": {
+      "pearson": null,
+      "spearman": null
+    },
+    "flag_diacid": {
+      "pearson": 0.002369370605841589,
+      "spearman": 0.009677799242059339
+    },
+    "flag_ester": {
+      "pearson": -0.024159937507381175,
+      "spearman": -0.02753785319512836
+    },
+    "flag_phosphate": {
+      "pearson": -0.022774885033983065,
+      "spearman": -0.007441107193856014
+    },
+    "flag_omega_hydroxy_acid": {
+      "pearson": null,
+      "spearman": null
+    }
+  },
+  "family_report_min30": {
+    "1.1.1": {
+      "n": 135,
+      "mean_residual": 0.21837764717152552,
+      "residual_sd": 1.7714389765164886,
+      "residual_vs_chain_spearman": 0.033120622576189175,
+      "substrate_ols_r2": 0.09993595669670596
+    },
+    "1.1.3": {
+      "n": 101,
+      "mean_residual": 0.665859173657361,
+      "residual_sd": 1.268858692463581,
+      "residual_vs_chain_spearman": -0.3950767233697668,
+      "substrate_ols_r2": 0.37432494151607354
+    },
+    "1.3.1": {
+      "n": 36,
+      "mean_residual": 0.19686699807656483,
+      "residual_sd": 1.2612015598876096,
+      "residual_vs_chain_spearman": 0.1384116490083058,
+      "substrate_ols_r2": 0.2562109295016862
+    },
+    "1.4.3": {
+      "n": 98,
+      "mean_residual": 0.08843489086488214,
+      "residual_sd": 0.7453613717521248,
+      "residual_vs_chain_spearman": -0.19907376335369978,
+      "substrate_ols_r2": 0.20673081149458594
+    },
+    "1.5.1": {
+      "n": 50,
+      "mean_residual": -1.2747361557240195,
+      "residual_sd": 0.6530074692709249,
+      "residual_vs_chain_spearman": 0.21567485996083688,
+      "substrate_ols_r2": 0.12054392197842467
+    },
+    "1.6.5": {
+      "n": 30,
+      "mean_residual": -1.1533126276220729,
+      "residual_sd": 1.1207696529873805,
+      "residual_vs_chain_spearman": -0.11648860332225827,
+      "substrate_ols_r2": 0.5355659670897117
+    },
+    "2.1.1": {
+      "n": 209,
+      "mean_residual": 0.4940797417895128,
+      "residual_sd": 1.1800914352550549,
+      "residual_vs_chain_spearman": 0.2537709225889133,
+      "substrate_ols_r2": 0.3502225068284005
+    },
+    "2.3.1": {
+      "n": 85,
+      "mean_residual": -0.2942543596210855,
+      "residual_sd": 1.5564260988396919,
+      "residual_vs_chain_spearman": 0.16595007824780272,
+      "substrate_ols_r2": 0.34942385422817324
+    },
+    "2.4.1": {
+      "n": 43,
+      "mean_residual": 0.18921298498730274,
+      "residual_sd": 1.1737610331104495,
+      "residual_vs_chain_spearman": 0.1992084378085903,
+      "substrate_ols_r2": 0.3751581016574089
+    },
+    "2.5.1": {
+      "n": 65,
+      "mean_residual": 0.05822918360777816,
+      "residual_sd": 1.7692673720602394,
+      "residual_vs_chain_spearman": 0.17930781248760913,
+      "substrate_ols_r2": 0.10251799042011711
+    },
+    "2.7.1": {
+      "n": 33,
+      "mean_residual": 0.34883608599790245,
+      "residual_sd": 1.0097792185949577,
+      "residual_vs_chain_spearman": 0.0573699543271422,
+      "substrate_ols_r2": 0.03503309052534709
+    },
+    "3.1.2": {
+      "n": 31,
+      "mean_residual": -0.061639257684218164,
+      "residual_sd": 1.375247298798642,
+      "residual_vs_chain_spearman": -0.1119779295707945,
+      "substrate_ols_r2": 0.27732825131166605
+    },
+    "3.2.1": {
+      "n": 54,
+      "mean_residual": 1.1058461533689399,
+      "residual_sd": 2.1526452586432705,
+      "residual_vs_chain_spearman": -0.18700289709033377,
+      "substrate_ols_r2": 0.05565098717079486
+    },
+    "3.6.1": {
+      "n": 31,
+      "mean_residual": -0.6413320337882605,
+      "residual_sd": 1.2577176733038873,
+      "residual_vs_chain_spearman": 0.18428697659610685,
+      "substrate_ols_r2": 0.3831683370503035
+    },
+    "4.1.1": {
+      "n": 101,
+      "mean_residual": -0.19417763985029204,
+      "residual_sd": 1.2489389191213547,
+      "residual_vs_chain_spearman": -0.44069459054512033,
+      "substrate_ols_r2": 0.3773969158157139
+    },
+    "4.1.2": {
+      "n": 34,
+      "mean_residual": -0.29294110076524604,
+      "residual_sd": 0.7656918173050344,
+      "residual_vs_chain_spearman": 0.21596142001797777,
+      "substrate_ols_r2": 0.24836722279918078
+    },
+    "5.4.99": {
+      "n": 30,
+      "mean_residual": 0.7283324997683476,
+      "residual_sd": 1.233484658272888,
+      "residual_vs_chain_spearman": 0.08703401082200589,
+      "substrate_ols_r2": 0.0842016990802048
+    },
+    "6.1.1": {
+      "n": 36,
+      "mean_residual": 0.07010574017176605,
+      "residual_sd": 1.0783836235392326,
+      "residual_vs_chain_spearman": 0.3841128239642944,
+      "substrate_ols_r2": 0.6127959290612415
+    }
+  },
+  "spotlight_families": {
+    "1.1.1": {
+      "n": 135,
+      "mean_residual": 0.21837764717152552,
+      "residual_sd": 1.7714389765164886,
+      "residual_vs_chain_spearman": 0.033120622576189175,
+      "substrate_ols_r2": 0.09993595669670596
+    },
+    "1.2.1": {
+      "n": 6,
+      "mean_residual": 0.8309671300661905,
+      "residual_sd": 0.502809061299424,
+      "residual_vs_chain_spearman": 0.6789347398332043,
+      "substrate_ols_r2": null
+    }
+  },
+  "chemical_form_residual_bias": {
+    "acid": {
+      "n": 294,
+      "mean_residual": 0.3114055557410635
+    },
+    "alcohol": {
+      "n": 658,
+      "mean_residual": 0.124320904293221
+    },
+    "aldehyde": {
+      "n": 62,
+      "mean_residual": -0.4237666912014519
+    },
+    "dicarboxylic_acid": {
+      "n": 229,
+      "mean_residual": 0.09091172391049515
+    },
+    "other": {
+      "n": 403,
+      "mean_residual": -0.07877480179867738
+    }
+  }
+}

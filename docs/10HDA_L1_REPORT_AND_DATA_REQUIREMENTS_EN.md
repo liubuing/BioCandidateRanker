@@ -73,10 +73,10 @@ If the target is **10-oxo or sebacate**, the SFA1/ADH/ALDH role flips to overexp
 | Priority | Gene (UniProt) | Substrate | Predicted kcat (s⁻¹) | Action and rationale |
 |---:|---|---|---:|---|
 | A3 | FOX2 (Q02207) | 10-HO-dec-2-enoyl-CoA | **28.6** | Knock down/delete; highest consumption-side prediction, bypasses POX1 |
-| A4 | SFA1 (P32771) | 10-HDA | 23.7 | Knock down/delete; strongest 10-HDA terminal-oxidation evidence, easiest assay |
+| A4 | SFA1 (P32771) | 10-HDA | 23.0 | Knock down/delete; strongest 10-HDA terminal-oxidation evidence, easiest assay |
 | A5 | POT1 (P27796) | 3-oxodecanoyl-CoA | 15.0 | Knock down/delete; beta-oxidation chain shortening |
 | A6 | POX1 (P13711) | decanoyl-CoA | 9.4 | Delete; standard target, but single knockout may be insufficient |
-| A7 | HFD1 (Q04458) | 10-oxodecanoate | 5.0 | Knock down/delete; literature over model |
+| A7 | HFD1 (Q04458) | 10-oxodecanoate | 4.6 | Knock down/delete; literature over model |
 
 Tier B (8 entries): ADH1, ADH2, ALD2, FAA2 (production and consumption rows), CYP52M1 route A, CYP153A, AlkJ.
 Tier C: ALD3, ALD6, CYP505 (control), fadM (export; not kcat-ranked).
@@ -86,7 +86,7 @@ Tier C: ALD3, ALD6, CYP505 (control), fadM (export; not kcat-ranked).
 1. **TES1 is the low-burden first choice.** 0.38–0.45 mg/gDW; it is not limiting at realistic enzyme levels.
 2. **CYP52M1 is the bottleneck but hard to assay.** Membrane P450 requiring CPR/NADPH; route B needs about half the enzyme of route A.
 3. **Consumption risk is quantitative.** FOX2/SFA1/POT1/POX1 all have higher predicted kcat than the production side; deleting POX1 alone may be bypassed by FOX2.
-4. **HFD1 is the literature-over-model case.** The model gives 5.0 s⁻¹ (lowest), but MetaTwin ranks it first on long-chain aldehyde evidence; the 0.67-log (≈4.7-fold) gap is still smaller than the sd.
+4. **HFD1 is the literature-over-model case.** The model gives 4.6 s⁻¹ (lowest), but MetaTwin ranks it first on long-chain aldehyde evidence; the 0.68-log (≈4.8-fold) gap is still smaller than the sd. (Values re-run after the 2026-11-28 C10 SMILES correction.)
 
 ---
 
