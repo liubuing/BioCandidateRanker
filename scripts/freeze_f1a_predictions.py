@@ -1,34 +1,12 @@
-"""Freeze the F1a prospective prediction before the assay is run.
-
-The royal jelly acid programme's design matrix defines F1a as a direct
-enzymology comparison of HFD1, ALD2, ALD3 and ALD6 on 10-oxodecanoate. That
-makes it the only planned experiment that satisfies all three requirements for
-a prospective test of this project's central question: one substrate, one assay
-condition, several enzyme candidates, and predictions that already exist with
-recorded input hashes.
-
-This script does not predict anything new. It reads the stored task-2
-predictions, records their identity, and writes a manifest that fixes the
-predicted ordering now, so a later comparison cannot be adjusted after the fact.
-
-Output: configs/f1a_prospective_freeze.json
-
-Reads the stored task-2 prediction JSON, its input spec, and candidate sequence
-files under ``artifacts/10h2da-yeast-prediction``; writes the freeze manifest
-with SHA-256 identity for every input, the pre-registered decision rule, and a
-discriminating-power check. Governance role: pre-registration only -- nothing
-is predicted here and the manifest exists so the comparison cannot be adjusted
-after measurements are seen.
-
-中文：在测定运行前冻结 F1a 前瞻预测（HFD1/ALD2/ALD3/ALD6 对 10-氧癸酸的直接
-酶学比较），使预测顺序事后不可调整。
-"""
+"""Verify the historical F1a manifest or archive the corrected offline predictions."""
 
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import math
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -39,6 +17,10 @@ PREDICTIONS = ROOT / "artifacts/10h2da-yeast-prediction/task2_10hda_terminal_oxi
 INPUT_SPEC = ROOT / "artifacts/10h2da-yeast-prediction/task2_10hda_terminal_oxidation.json"
 SEQUENCE_DIR = ROOT / "artifacts/10h2da-yeast-prediction/sequences"
 OUTPUT = ROOT / "configs/f1a_prospective_freeze.json"
+MODEL_FIELDS = (
+    "candidate_id", "sequence", "substrate_smiles", "substrate_name",
+    "organism", "ec", "enzyme_type", "reaction",
+)
 
 # The four enzymes F1a names, by UniProt accession and the candidate id used in
 # the stored prediction, so the manifest resolves to exact prediction entries.
@@ -63,14 +45,6 @@ ASSAY = {
     ),
 }
 
-CLAIM_BOUNDARY = (
-    "Prospective prediction freeze only. The predictions were produced before this "
-    "manifest and are uncalibrated; the assay has not been performed. Agreement or "
-    "disagreement will be reported as recorded, without selecting the comparison "
-    "rule after seeing the measurements."
-)
-
-
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -80,34 +54,44 @@ def sha256(path: Path) -> str:
 
 
 def build_freeze() -> dict[str, Any]:
-    """Assemble the freeze manifest with predictions, ranks, and decision rule.
-中文：组装带预测、排名与决策规则的冻结清单。
-"""
+    """Assemble a versioned record of current C10 inputs and stored predictions."""
     if not PREDICTIONS.is_file():
         raise SystemExit(f"missing stored predictions: {PREDICTIONS}")
 
     payload = json.loads(PREDICTIONS.read_text(encoding="utf-8"))
+    inputs = json.loads(INPUT_SPEC.read_text(encoding="utf-8"))["candidates"]
+    model_inputs = [{field: row[field] for field in MODEL_FIELDS} for row in inputs]
+    model_input_sha = hashlib.sha256(json.dumps(model_inputs, sort_keys=True).encode()).hexdigest()
+    if payload.get("input_identity") != {"row_count": len(inputs), "sha256": model_input_sha}:
+        raise ValueError("stored predictions do not match the logical model inputs")
     by_candidate = {
         entry["candidate_id"]: entry for entry in payload.get("predictions", [])
     }
+    by_input = {row["candidate_id"]: row for row in inputs}
+    if len(by_input) != len(inputs) or len(by_candidate) != len(payload["predictions"]):
+        raise ValueError("duplicate candidate identity")
+    if by_input.keys() != by_candidate.keys():
+        raise ValueError("stored inputs and predictions cover different candidates")
+    sequence_files = {}
+    for row in inputs:
+        fasta = SEQUENCE_DIR / f"{row['uniprot']}.fasta"
+        lines = fasta.read_text(encoding="ascii").splitlines()
+        if not lines or not lines[0].startswith(">") or "".join(lines[1:]) != row["sequence"]:
+            raise ValueError(f"input sequence differs from {fasta.name}")
+        sequence_files[fasta.name] = sha256(fasta)
 
     frozen: list[dict[str, Any]] = []
     for enzyme in F1A_ENZYMES:
-        matches = [
-            candidate_id
-            for candidate_id in by_candidate
-            if candidate_id.startswith(f"{enzyme['gene']}_")
-        ]
-        if not matches:
-            raise SystemExit(
-                f"no stored prediction for {enzyme['gene']} ({enzyme['uniprot']}); "
-                f"available: {sorted(by_candidate)[:8]}"
-            )
-        # one candidate per gene in this task's candidate set
-        candidate_id = sorted(matches)[0]
+        candidate_id = f"{enzyme['gene']}_{enzyme['uniprot']}_10oxo"
+        inputs_row = by_input.get(candidate_id)
+        if (not inputs_row or inputs_row["uniprot"] != enzyme["uniprot"]
+                or inputs_row["substrate_smiles"] != "O=CCCCCCCCCC(=O)O"):
+            raise ValueError(f"incorrect C10 input for {candidate_id}")
         task = by_candidate[candidate_id]["tasks"]["log10_kcat"]
-        if task.get("status") != "trained":
-            raise SystemExit(f"{candidate_id} carries no trained kcat task")
+        if (task.get("status") != "trained" or not math.isfinite(task["mean"])
+                or not math.isfinite(task["standard_deviation"])
+                or task["standard_deviation"] <= 0):
+            raise ValueError(f"{candidate_id} carries no finite trained kcat estimate")
         frozen.append(
             {
                 "uniprot": enzyme["uniprot"],
@@ -132,37 +116,28 @@ def build_freeze() -> dict[str, Any]:
     deviations = [entry["predicted_standard_deviation_log10"] for entry in frozen]
 
     return {
-        "schema_version": 1,
-        "purpose": "F1a prospective prediction freeze for the royal jelly acid programme",
-        "frozen_on": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "status": "frozen_before_assay",
+        "schema_version": 2,
+        "purpose": "F1a corrected offline prediction record for the royal jelly acid programme",
+        "archived_on": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "status": "archived_corrected_input_baseline",
         "substrate": SUBSTRATE,
         "assay_plan": ASSAY,
         "predictions": sorted(frozen, key=lambda item: item["predicted_rank"]),
         "prediction_identity": {
             "predictions_path": PREDICTIONS.relative_to(ROOT).as_posix(),
             "predictions_sha256": sha256(PREDICTIONS),
-            "input_spec_path": INPUT_SPEC.relative_to(ROOT).as_posix()
-            if INPUT_SPEC.is_file()
-            else None,
-            "input_spec_sha256": sha256(INPUT_SPEC) if INPUT_SPEC.is_file() else None,
-            "sequence_files": sorted(
-                {
-                    path.name: sha256(path)
-                    for path in SEQUENCE_DIR.glob("*")
-                    if path.is_file()
-                }.items()
-            )
-            if SEQUENCE_DIR.is_dir()
-            else [],
+            "input_spec_path": INPUT_SPEC.relative_to(ROOT).as_posix(),
+            "input_spec_sha256": sha256(INPUT_SPEC),
+            "logical_model_inputs_sha256": model_input_sha,
+            "sequence_files": sorted(sequence_files.items()),
         },
         "decision_rule": {
             "primary": "Spearman rank correlation between predicted and measured kcat across the four enzymes",
             "secondary": "whether the measured best enzyme matches the predicted rank-1 enzyme",
-            "pre_registered": True,
+            "pre_registered": False,
             "note": (
-                "Fixed now, before any measurement. If the primary statistic is "
-                "computed differently later, that must be reported as a deviation."
+                "Historical decision rule carried forward as a reference. "
+                "This archive alone does not establish prospective timing."
             ),
         },
         "discriminating_power_check": {
@@ -170,42 +145,100 @@ def build_freeze() -> dict[str, Any]:
             "max_standard_deviation_log10": max(deviations),
             "spread_exceeds_uncertainty": spread > max(deviations),
             "note": (
-                "Recorded before the assay because it bounds what the test can show. "
-                "If the predicted spread is smaller than the model's own standard "
-                "deviation, the ordering is not statistically distinguishable and a "
-                "measured disagreement would not refute the model."
+                "Descriptive comparison only. Single-row standard deviations do not "
+                "determine uncertainty of differences or statistical power."
             ),
         },
-        "claim_boundary": CLAIM_BOUNDARY,
+        "claim_boundary": "Corrected C10 predictions archived offline; no measured outcomes.",
     }
 
 
-def main() -> int:
-    """Write the freeze manifest and print the recorded ordering summary.
-中文：写冻结清单并打印记录的排序摘要。
-"""
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
-    args = parser.parse_args()
+def verify_manifest(path: Path) -> dict[str, Any]:
+    """Check recorded byte identities, including inputs in a separate archive."""
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    identity = manifest["prediction_identity"]
+    sequence_directory = ROOT / identity.get("sequence_directory", SEQUENCE_DIR)
+    files = [(ROOT / identity[f"{key}_path"], identity[f"{key}_sha256"])
+             for key in ("predictions", "input_spec")]
+    files += [(sequence_directory / name, digest) for name, digest in identity["sequence_files"]]
+    if historical := manifest.get("historical_manifest"):
+        files.append((ROOT / historical["path"], historical["sha256"]))
+    if recovered := manifest.get("recovered_historical_input"):
+        files.append((ROOT / recovered["path"], recovered["sha256"]))
+    checks = []
+    for file, expected in files:
+        observed = sha256(file) if file.is_file() else None
+        checks.append({"path": file.relative_to(ROOT).as_posix(), "expected": expected,
+                       "observed": observed, "matches": observed == expected and expected is not None})
+    return {"all_match": all(check["matches"] for check in checks), "files": checks}
 
+
+def recover_historical_input() -> bytes | None:
+    """Recover known pre-correction bytes only if the original hash agrees."""
+    historical = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    expected = historical["prediction_identity"]["input_spec_sha256"]
+    raw = INPUT_SPEC.read_bytes()
+    if hashlib.sha256(raw).hexdigest() == expected:
+        return raw
+    raw = raw.replace(b"O=CCCCCCCCCC(=O)O", b"O=CCCCCCCCC(=O)O")
+    raw = raw.replace(b"OCCCCCCCCCC(=O)O", b"OCCCCCCCCC(=O)O")
+    raw = raw.replace(b"\r\n", b"\n").rstrip(b"\r\n")
+    for newline in (b"\n", b"\r\n"):
+        for ending in (b"", newline):
+            candidate = raw.replace(b"\n", newline) + ending
+            if hashlib.sha256(candidate).hexdigest() == expected:
+                return candidate
+    return None
+
+
+def archive_corrected(target: Path) -> dict[str, Any]:
+    """Create a new directory so mutable prediction paths cannot break a new record."""
+    target = target.resolve()
+    target.relative_to(ROOT)
     freeze = build_freeze()
-    target = args.output if args.output.is_absolute() else ROOT / args.output
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(freeze, indent=2) + "\n", encoding="utf-8")
+    target.mkdir(parents=True, exist_ok=False)
+    identity = freeze["prediction_identity"]
+    for key, original in (("predictions", PREDICTIONS), ("input_spec", INPUT_SPEC)):
+        archived = target / original.name
+        shutil.copyfile(original, archived)
+        if sha256(archived) != identity[f"{key}_sha256"]:
+            raise ValueError(f"{original.name} changed while archiving")
+        identity[f"{key}_path"] = archived.relative_to(ROOT).as_posix()
+    seq_dir = target / "sequences"
+    seq_dir.mkdir()
+    for name, digest in identity["sequence_files"]:
+        shutil.copyfile(SEQUENCE_DIR / name, seq_dir / name)
+        if sha256(seq_dir / name) != digest:
+            raise ValueError(f"{name} changed while archiving")
+    identity["sequence_directory"] = seq_dir.relative_to(ROOT).as_posix()
+    freeze["historical_manifest"] = {"path": OUTPUT.relative_to(ROOT).as_posix(),
+                                     "sha256": sha256(OUTPUT)}
+    if original_input := recover_historical_input():
+        recovered = target / "historical-input-bytes.json"
+        recovered.write_bytes(original_input)
+        freeze["recovered_historical_input"] = {
+            "path": recovered.relative_to(ROOT).as_posix(), "sha256": sha256(recovered),
+            "role": "Exact match to the historical input hash. This contains the pre-correction C9 inputs.",
+        }
+    (target / "manifest.json").write_text(json.dumps(freeze, indent=2) + "\n", encoding="utf-8")
+    return freeze
 
-    check = freeze["discriminating_power_check"]
-    print(json.dumps({
-        "written": target.relative_to(ROOT).as_posix(),
-        "frozen_enzymes": [entry["gene"] for entry in freeze["predictions"]],
-        "predicted_order": [
-            f"{entry['gene']} ({entry['predicted_kcat_s-1']:.2f})"
-            for entry in freeze["predictions"]
-        ],
-        "spread_log10": round(check["predicted_spread_log10"], 3),
-        "max_sd_log10": round(check["max_standard_deviation_log10"], 3),
-        "spread_exceeds_uncertainty": check["spread_exceeds_uncertainty"],
-    }, indent=2))
-    return 0
+
+def main() -> int:
+    """Audit the original manifest by default or archive the current inputs."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--verify", type=Path, default=OUTPUT)
+    action.add_argument("--archive", type=Path, help="new directory under repository root")
+    args = parser.parse_args()
+    if args.archive is not None:
+        target = ROOT / args.archive
+        archive_corrected(target)
+        report = verify_manifest(target / "manifest.json")
+    else:
+        report = verify_manifest(ROOT / args.verify)
+    print(json.dumps(report, indent=2))
+    return 0 if report["all_match"] else 1
 
 
 if __name__ == "__main__":

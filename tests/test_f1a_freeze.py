@@ -69,12 +69,12 @@ def test_records_the_identity_of_every_input(freeze):
         assert name and len(digest) == 64
 
 
-def test_decision_rule_is_declared_before_the_assay(freeze):
+def test_corrected_archive_carries_rule_without_claiming_prospective_timing(freeze):
     rule = freeze["decision_rule"]
-    assert rule["pre_registered"] is True
+    assert rule["pre_registered"] is False
     assert "spearman" in rule["primary"].lower()
     assert rule["note"]
-    assert freeze["status"] == "frozen_before_assay"
+    assert freeze["status"] == "archived_corrected_input_baseline"
 
 
 def test_discriminating_power_is_recorded_and_reported_honestly(freeze):
@@ -91,4 +91,25 @@ def test_discriminating_power_is_recorded_and_reported_honestly(freeze):
     assert check["spread_exceeds_uncertainty"] is (
         check["predicted_spread_log10"] > check["max_standard_deviation_log10"]
     )
-    assert "not statistically distinguishable" in check["note"]
+    assert "do not determine uncertainty of differences" in check["note"]
+
+
+def test_verify_rejects_file_replaced_after_archiving(tmp_path, monkeypatch):
+    module = _load()
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "SEQUENCE_DIR", tmp_path)
+    predictions = tmp_path / "predictions.json"
+    inputs = tmp_path / "inputs.json"
+    predictions.write_text("{}", encoding="utf-8")
+    inputs.write_text("{}", encoding="utf-8")
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"prediction_identity": {
+        "predictions_path": predictions.name, "predictions_sha256": module.sha256(predictions),
+        "input_spec_path": inputs.name, "input_spec_sha256": module.sha256(inputs),
+        "sequence_files": [],
+    }}), encoding="utf-8")
+    assert module.verify_manifest(manifest)["all_match"]
+    predictions.write_text("[]", encoding="utf-8")
+    result = module.verify_manifest(manifest)
+    assert not result["all_match"]
+    assert [check["path"] for check in result["files"] if not check["matches"]] == [predictions.name]
