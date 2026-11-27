@@ -1,18 +1,31 @@
-# 10-HDA 专精小模型数据规格（草案）
+# 脂肪酸衍生品生物制造设计基础设施：数据规格（草案）
 
-版本：0.1
-日期：2026-10-24
+版本：0.2（0.1：2026-10-24）
+日期：2026-11-28
 配套协议：`configs/10hda_small_model_data_protocol.json`
 状态：**草案，未冻结**。门槛与字段冻结前不得开始正式标签采集，也不得生成任何对外声明。
+文件名沿用 0.1 的 `10HDA_SMALL_MODEL_DATA_SPEC_CN.md`（十余处文档与脚本按路径引用），定位以本文标题与第 1 节为准。
 
-## 1. 目的与模型定义
+**0.2 变更记录**：应 2026-11-28 定位决定，本模型从"10-HDA 专精小模型"升格定义为
+"**脂肪酸衍生品生物制造的设计基础设施**"，10-HDA 为首证案例；化学空间从 C10 中心
+扩为 C4–C18 脂肪酸衍生品（显式纳入二酸与 ω-羟基酸形态，服务癸二酸/壬二酸等产品线）；
+锚点家族扩充（CYP153 细菌 ω-羟化酶、Y. lipolytica 同工酶、细菌末端氧化级联）；
+provenance 增加多机构贡献字段（省级协作数据接口）。数据门槛（≥300 行等）不变。
 
-针对王浆酸（10-HDA，(E)-10-hydroxydec-2-enoic acid）相关任务构建一个**专精小模型**：
-在冻结的 BioCandidateRanker 先验（ESM-2 多模态 log10(kcat) 检查点）之上，训练一个小型
-重排序/校准头，使其在 C10 脂肪酸化学空间（酸、醇、醛、CoA 硫酯及氧化态相邻物）内
-给出比通用先验更有区分度、区间更窄的候选酶排序。
+## 1. 定位与模型定义
 
-模型要修复通用先验在此任务上已证实的三个短板
+本基础设施是**面向脂肪酸衍生品生物制造的设计层**：在冻结的 BioCandidateRanker
+先验（ESM-2 多模态 log10(kcat) 检查点）之上，训练一个小型重排序/校准头，使其在
+**C4–C18 脂肪酸衍生品化学空间**（酸、醇、醛、CoA 硫酯、二酸、ω-羟基酸及氧化态相邻物）
+内给出比通用先验更有区分度、区间更窄的候选酶排序，并把校准后的动力学区间经酶约束
+FBA 传导为通量区间（融合试点已建立管线）。
+
+**首证案例与产品线**：首个验证案例是王浆酸（10-HDA，(E)-10-hydroxydec-2-enoic acid）；
+同一化学空间与锚点家族覆盖的产品线包括癸二酸/壬二酸等链长二酸、ω-羟基酸、中链脂肪
+酸及其酯。该覆盖面是**范围声明，不是能力声明**——每个产品线的可用性以各自域内证据为准，
+基础设施定位不扩大第 6 节的声明边界。
+
+模型要修复通用先验在此空间已证实的三个短板
 （`docs/10H2DA_YEASTMETWIN_COMPARISON_20261004_CN.md`）：
 
 1. 底物特异性信号被 EC 上下文哈希稀释（HFD1 排序错误）；
@@ -26,6 +39,8 @@
 | 工件 | 用途 |
 |---|---|
 | `artifacts/10h2da-yeast-prediction/`（15 候选酶 FASTA、10 底物 SMILES、预测 JSON） | 候选池起点与"专精化是否有增益"的直接对照基线 |
+| `artifacts/fusion-yeast-pilot/`（kcat 约束 FBA 试点、设计矩阵增补件） | 校准区间→通量区间的传导管线；F1–F4 实验族即本规格的标签采集入口之一 |
+| `artifacts/external/synbiofoodb/c10_screen/`（C10 筛查：134 个带 UniProt 的候选酶） | 锚点家族候选池扩充（CYP153A、AlkJ 级联、fadM/ydiI/ybgC/tesB 硫酯酶、fadB/fadA）与文献线索 |
 | `configs/10hda_small_model_data_protocol.json` | 本规格的机器可读镜像与验收门槛 |
 | strict v1 normalized-kinetics 适配器 | 标签摄入格式（`evidence: "direct"` + provenance JSON + 单位换算） |
 | 校准框架（`fit-calibration`） | 小模型校准头的实现路径，仅用 validation 拟合 |
@@ -75,10 +90,19 @@ B1–B3 目标合计 300–500 行；B4 无最低门槛但必须尽力采集并�
 
 ### C. 结构性数据（决定模型"专精"而非"背题"）
 
-- **C1 锚点家族 × 底物阶梯**：选 6–8 个有测定数据的酶家族做锚点
-  （ADH、ALDH、CYP52 ω-羟化酶、硫酯酶、酰基-CoA 合成酶、β-氧化各取 1–2）；
-  每个锚点家族配一条链长/不饱和度阶梯（C4→C18，覆盖 ≥3 个链长、≥2 种化学形态）。
-  模型从相邻链长外推 C10 特异性，而不是记住 10-HDA 行。
+- **C1 锚点家族 × 底物阶梯**：选 6–8 个有测定数据的酶家族做锚点。0.2 起锚点池按
+  底盘与来源扩充：
+  - ADH/ALDH 锚点涵盖酵母同工酶（SFA1/ADH1/ADH2、HFD1/ALD2–6）与细菌末端氧化级联
+    （AlkJ 类，SynBioFooDB 筛查所得），来源物种按 A1 的"来源物种/表达宿主"分开记录；
+  - CYP ω-羟化锚点设两个：真核 CYP52（CYP52M1）与细菌 CYP153（CYP153A，C7A8S0）；
+  - 底盘范围显式含 *Yarrowia lipolytica* 同工酶（脂肪酸衍生品发酵的主力底盘之一）；
+  - 硫酯酶、酰基-CoA 合成酶、β-氧化锚点同 0.1（TES1/FAA2/POX1-FOX2-POT1 类）。
+  每个锚点家族配一条链长/不饱和度阶梯（C4→C18，覆盖 ≥3 个链长、≥2 种化学形态）；
+  **0.2 起化学形态显式纳入二酸（dicarboxylic acid）与 ω-羟基酸**，二酸线重点覆盖
+  C9–C18（壬二酸/癸二酸/十二二酸）。模型从相邻链长外推 C10 特异性，而不是记住
+  10-HDA 行。
+  锚点扩充后、冻结前，必须用 MMseqs2 冻结参数（30%/80%/mode 0）对扩充后的全部
+  锚点序列**重跑家族划分**并归档结果；不得沿用 0.1 的簇归属。
 - **C2 campaign 结构**：同一文献同一表、同 pH/温度/底物/读出的候选组；
   每组 ≥5 个构建体（跨文献同条件拼接可以，但拼接证据逐项记录）。
 - **C3 家族归属与防泄漏**：每条序列的 MMseqs2 簇归属（30% identity / 80% coverage /
@@ -92,7 +116,11 @@ B1–B3 目标合计 300–500 行；B4 无最低门槛但必须尽力采集并�
 - **D1 逐源许可记录**：CC0 / CC-BY-4.0 优先；BRENDA 衍生行仅限本地训练，
   不得进入公开档案（沿用 `configs/data_license_inventory.json` 分类与口径）。
 - **D2 采集 manifest**：每源 SHA256、字节数、DOI、采集时间、采集人，
-  沿用 acquisition manifest 格式。
+  沿用 acquisition manifest 格式。0.2 起增加**多机构贡献字段**：
+  `source_institution`（数据来源机构）、`measurement_lab`（实际测定实验室）、
+  `sequence_provider`（序列提供方，可与测量方不同）。
+  这是省级/多实验室协作的数据接口：任何贡献方的行进入同一 provenance 与
+  验收链，不因来源机构不同而放宽或收紧门槛。
 - **D3 排除/持有记录**：每条被拒行给 `reason_code`
   （license、saturation_missing、homology_hit、construct_unresolved、substrate_undefined、
   condition_missing）；零静默删除。
@@ -123,7 +151,7 @@ paxDb/文献蛋白丰度、菌株滴度弱标签、FBA 通量上下文。
 | `hda_substrate_ladder.csv` | 底物 | `substrate_id`、化学名、PubChem CID、异构 SMILES、链长、不饱和度、化学形态（acid/alcohol/aldehyde/thioester/other） |
 | `hda_records.csv` | 构建体 × 底物 × 条件 | 正式测量行：原始值+单位、三个 log10 端点、pH、温度、读出、`evidence`、`provenance_id` |
 | `hda_negatives.csv` | 每次尝试 | 阴性/删失/未检出：检测限、`reason_code`、证据 |
-| `hda_campaigns.csv` | campaign | `campaign_id`、来源、恒定条件清单、成员记录 ID |
+| `hda_campaigns.csv` | campaign | `campaign_id`、来源、恒定条件清单、成员记录 ID、`source_institution`、`measurement_lab` |
 | `hda_sequences.fasta` | 最终链 | 精确氨基酸序列 |
 | `hda_provenance.json` | 数据集 | 逐源许可、SHA256、DOI、采集时间；每交付文件哈希 |
 | `hda_split.json` | 记录 | 冻结的家族感知划分 |
@@ -151,9 +179,11 @@ paxDb/文献蛋白丰度、菌株滴度弱标签、FBA 通量上下文。
 - 数据许可：CC0/CC-BY-4.0 优先；BRENDA 衍生行仅本地使用；
   任何公开交付沿用 `data_license_inventory.json` 的 release_paths 治理。
 - **声明边界**：本模型可声明的只有"**域内特化增益**"——在同一冻结先验上，
-  特化头相对通用先验在 10-HDA 相关 campaign 内的排序/校准改善。
+  特化头相对通用先验在脂肪酸衍生品相关 campaign 内的排序/校准改善（首证案例为
+  10-HDA，后续产品线各自单独取证）。
   它**不是**同源冷泛化声明（评估家族对 UniKP 开发集可有同源，这是设计前提并如实记录）；
   **不是**绝对活性预测能力声明（活性头未训练）；**不是**产率、发酵或工业放大声明；
-  **不是**湿实验推荐。阴性数据缺口与未校准区间必须随任何结果一并报告。
+  **不是**湿实验推荐。"设计基础设施"与产品线覆盖面是**研发组织定位与范围声明**，
+  不构成任何性能或可用性声明。阴性数据缺口与未校准区间必须随任何结果一并报告。
 - 本规格是草案：字段、门槛、文件清单均未冻结；冻结前采集的行只能作为演练数据，
   不得进入正式训练集。

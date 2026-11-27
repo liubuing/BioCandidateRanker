@@ -1,14 +1,27 @@
 {
  "schema_version": 1,
  "protocol_id": "10hda-small-model-data-20261024",
- "protocol_version": "0.1",
+ "protocol_version": "0.2",
  "status": "draft_unfrozen",
  "spec_document": "docs/10HDA_SMALL_MODEL_DATA_SPEC_CN.md",
- "purpose": "Data requirements and acceptance gates for a 10-HDA (royal jelly acid) specialized small ranking model over the frozen BioCandidateRanker prior",
+ "purpose": "Data requirements and acceptance gates for the fatty-acid-derivative biomanufacturing design infrastructure (first proof case: 10-HDA royal jelly acid) over the frozen BioCandidateRanker prior",
+ "positioning": {
+  "identity": "design infrastructure for fatty-acid-derivative biomanufacturing",
+  "decided": "2026-11-28",
+  "first_proof_case": "10-HDA (royal jelly acid)",
+  "product_lines_in_scope": [
+   "10-HDA / royal jelly acid (first proof case)",
+   "C9-C18 dicarboxylic acids (azelaic, sebacic, dodecanedioic)",
+   "omega-hydroxy fatty acids",
+   "medium-chain fatty acids and esters"
+  ],
+  "scope_not_capability": "product-line coverage is a scope statement, not a performance or availability claim; each line requires its own in-domain evidence",
+  "file_paths_unchanged_from_0_1": "spec and protocol file names stay for reference continuity"
+ },
  "model_definition": {
   "prior": "artifacts/full-homology-baseline/best.pt (identity frozen before any specialist training)",
   "prior_task": "log10_kcat multimodal ESM-2 checkpoint",
-  "specialist_head": "ranking/calibration head over frozen prior representations in the C10 fatty-acid chemistry space (acids, alcohols, aldehydes, CoA thioesters, adjacent oxidation states)",
+  "specialist_head": "ranking/calibration head over frozen prior representations in the C4-C18 fatty-acid-derivative chemistry space (acids, alcohols, aldehydes, CoA thioesters, dicarboxylic acids, omega-hydroxy acids, adjacent oxidation states)",
   "claim_scope": "in-domain specialization gain over the frozen prior; not homology-cold generalization, not an absolute-activity claim, not a titer or scale-up claim"
  },
  "prior_identity": {
@@ -36,20 +49,24 @@
   "anchor_families_minimum": 6,
   "anchor_families_target": 8,
   "anchor_family_classes": [
-   "alcohol dehydrogenase (SFA1/ADH1/ADH2-like)",
+   "alcohol dehydrogenase (SFA1/ADH1/ADH2-like, plus bacterial terminal-oxidation AlkJ-like cascade members)",
    "aldehyde dehydrogenase (HFD1/ALD2-6-like)",
-   "CYP52 omega-hydroxylase",
-   "thioesterase (TES1-like)",
+   "CYP52 omega-hydroxylase (eukaryotic anchor, CYP52M1)",
+   "CYP153 omega-hydroxylase (bacterial anchor, CYP153A / C7A8S0)",
+   "thioesterase (TES1-like, plus fadM/ydiI/ybgC/tesB chain-length panel)",
    "acyl-CoA synthetase (FAA2-like)",
-   "beta-oxidation (POX1/FOX2/POT1-like)"
+   "beta-oxidation (POX1/FOX2/POT1-like, plus fadA/fadB)"
   ],
+  "chassis_scope_note": "anchor roster explicitly includes Yarrowia lipolytica isoenzymes alongside S. cerevisiae; source organism and expression host are recorded separately per construct",
   "substrate_ladder": {
    "substrates_per_family_minimum": 4,
    "chain_lengths_minimum": 3,
    "chain_length_range": "C4-C18",
+   "diacid_line_focus": "C9-C18 (azelaic, sebacic, dodecanedioic)",
    "chemical_forms_minimum": 2,
-   "chemical_forms": ["acid", "alcohol", "aldehyde", "thioester", "other"]
-  }
+   "chemical_forms": ["acid", "alcohol", "aldehyde", "thioester", "dicarboxylic_acid", "omega_hydroxy_acid", "other"]
+  },
+  "reclustering_rule": "after anchor expansion and before freeze, re-run MMseqs2 frozen-parameter family clustering over the full expanded anchor roster; 0.1 cluster assignments must not be reused"
  },
  "data_requirements": {
   "direct_measurement_rows_minimum": 300,
@@ -90,6 +107,8 @@
   "license_priority": ["CC0-1.0", "CC-BY-4.0", "local_only_brenda_derived"],
   "public_release_governed_by": "configs/data_license_inventory.json release_paths",
   "acquisition_manifest_required": true,
+  "contributor_institution_fields": ["source_institution", "measurement_lab", "sequence_provider"],
+  "contributor_policy": "multi-institution rows pass through the same provenance and admission chain; gates are neither relaxed nor tightened by contributor identity",
   "exclusion_reason_codes": [
    "license",
    "saturation_missing",
@@ -133,5 +152,5 @@
   "panel_kcat_20261020": "wet-lab panel remains the preferred source for negatives and missing-condition rows; field conventions shared",
   "prospective_candidate_ranking": "campaign structure, blind deposit, and one-evaluation policy adopted from it"
  },
- "claim_boundary": "Draft data specification only. No families, constructs, substrates, labels, campaigns, predictions, scores, or readiness claims are supplied. Gates are draft values and may change before freezing. Nothing here trains a model or validates one."
+ "claim_boundary": "Draft data specification only. No families, constructs, substrates, labels, campaigns, predictions, scores, or readiness claims are supplied. Gates are draft values and may change before freezing. Nothing here trains a model or validates one. The infrastructure positioning and product-line scope are research-organization statements, not capability claims."
 }
