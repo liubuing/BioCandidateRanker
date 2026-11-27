@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-10-19",
+  "updated_on": "2026-11-24",
   "default_status": "blocked_pending_external_data",
   "discovery_policy": "Do not use broad literature discovery as the primary workstream. Use targeted repository requests, author requests, or experimental collaboration.",
   "failure_policy": "Attempt one bounded correction for an isolated acquisition or schema problem; if unresolved, record it, skip it, and continue. HTTP 404 responses are not retried in the same cycle.",
@@ -8,18 +8,105 @@
     {
       "id": "absolute_kinetics_expansion",
       "status": "blocked_pending_external_data",
-      "current": {"records": 201, "global_families": 28, "unique_substrates": 65},
-      "historical_pool": {"records": 209, "global_families": 28, "unique_substrates": 66},
-      "quality_hold": {
-        "records": 8,
-        "reason": "CtNDT inosine rows held for source consistency; zero deletions"
+      "current": {
+        "records": 147,
+        "global_families": 46,
+        "unique_substrates": 57
       },
-      "required": {"records": 300, "global_families": 30, "unique_substrates": 50},
-      "minimum_external_delta": {"records": 99, "new_global_families": 2, "unique_substrates": 0},
-      "raw_pool_delta": {"records": 91, "new_global_families": 2, "unique_substrates": 0},
+      "historical_pool": {
+        "records": 209,
+        "global_families": 28,
+        "unique_substrates": 66
+      },
+      "quality_hold": {
+        "records": 124,
+        "reason": "Original holds plus evidence-bound inherited quality reviews; historical source labels preserved"
+      },
+      "required": {
+        "records": 300,
+        "global_families": 30,
+        "unique_substrates": 50
+      },
+      "minimum_external_delta": {
+        "records": 153,
+        "new_global_families": 0,
+        "unique_substrates": 0
+      },
+      "raw_pool_delta": {
+        "records": 91,
+        "new_global_families": 2,
+        "unique_substrates": 0
+      },
       "latest_targeted_acquisition_receipt": "artifacts/external/temporal-absolute-kinetics/targeted-acquisition-receipt-2026-07-27.json",
       "unblock_when": "All frozen temporal, license, exact-construct, saturation, provenance, exact-overlap, and MMseqs gates pass and the final record list is frozen.",
-      "priority_requests": ["Purdue Cdc14 deposited workbooks and construct files", "authors of already audited zero-hit families with unresolved exact constructs or saturation evidence", "new experimental collaboration spanning at least five unrelated families"]
+      "priority_requests": [
+        "Purdue Cdc14 deposited workbooks and construct files",
+        "authors of already audited zero-hit families with unresolved exact constructs or saturation evidence",
+        "new experimental collaboration spanning at least five unrelated families"
+      ],
+      "admission_journal": "configs/public_kinetics_admissions.json",
+      "latest_quality_aware_global_audit": "artifacts/external/temporal-global-family-audit-20261123-batch56-ddr1/readiness-audit.json",
+      "raw_pool_delta_scope": "Historical 209-row baseline only; use minimum_external_delta for current quality-aware gaps",
+      "public_primary_review_queue": "artifacts/external/public-database-pilot-20261118/catlog-actionable-review-queue-20261120-batch4.json",
+      "public_source_review_ledger": "artifacts/external/public-database-pilot-20261118/public-primary-source-review-ledger.json",
+      "latest_public_primary_review": "artifacts/external/public-database-pilot-20261118/batch59-primary-review.json",
+      "discovery_fragment_audit": "artifacts/external/public-database-pilot-20261118/catlog-reference-fragment-audit-20261120.json",
+      "latest_public_acquisition_status": "219 scientific primary works:201rawXML,5PDF,13web. Batch58/59added7scientificreviews and2separate operational scope/license screens;newadmissions0.10previously blocked article/campaign branches reconciled separately. Queue146active/285paused of431groups;2844annotationkeys conserved. Current147/46/57/gap153;held124;publicjournal62=60fresh+2CS;pilot51fresh. EGFR original workbook resolves kcat normalization via E*=E times documented experiment massratio;actualATPseries/consumedpeptide/assayedchain remain unclosed. RsalADC directrate/range supported but actual retainedNHis construct unresolved. No guessedchains, changedlabels, predictions or authorcontacts.",
+      "latest_public_primary_review_sha256": "2713b467bd5574590374289feaf1305e630a774d3d0a583f0f698e8f074a55d0",
+      "quality_review_journals": [
+        "configs/public_kinetics_quality_reviews.json",
+        "configs/public_kinetics_quality_reviews_20261121_ranges.json",
+        "configs/public_kinetics_quality_reviews_20261121_requalification.json",
+        "configs/public_kinetics_quality_reviews_20261121_final_inherited.json"
+      ],
+      "latest_public_metadata_prescreen": "artifacts/external/public-database-pilot-20261118/batch38-metadata-coverage.json",
+      "latest_public_metadata_prescreen_sha256": "f1e86184c4168e7e10221e6673f62a3f6dbbfcbac5d81c224a4cf49ebce04eb6",
+      "public_metadata_source_index": "artifacts/external/public-database-pilot-20261118/batch38-metadata-source-index.json",
+      "public_metadata_source_index_sha256": "47fdf9ed443e633c0bdb45d3092cabeee2bf5db27121a0133907b3721e1d559c",
+      "metadata_prescreen_scope": "Metadata only for the306-source immutable cohort;181 article-license/time candidatepass,72 articlelicense nonconforming,53 unknown. Independent deposit licenses unverified. No measurements admitted; no scientific-primary review count increment.",
+      "public_metadata_scope_dispositions": "artifacts/external/public-database-pilot-20261118/batch46-metadata-scope-dispositions.json",
+      "public_metadata_scope_dispositions_sha256": "5f68fde46887d9998df9e0597f205fc37db9178bf55a2eda0be7f79dcdc8d6a3",
+      "latest_metadata_scope_queue_merge": "artifacts/external/public-database-pilot-20261118/batch46-metadata-scope-queue-receipt.json",
+      "latest_metadata_scope_queue_merge_sha256": "e90ae8b31593f51fc3095eec4670b6581235af7526bca50f362653beee3a89c7",
+      "metadata_article_license_pause_review": "artifacts/external/public-database-pilot-20261118/batch51-article-license-pause-dispositions.json",
+      "metadata_article_license_pause_review_sha256": "c9842103ba2f64276b216e4d425366e43c756c4c4c3fc5acfd4979d5b2e24bb9",
+      "metadata_article_license_pause_receipt": "artifacts/external/public-database-pilot-20261118/batch51-article-license-pause-receipt.json",
+      "metadata_article_license_pause_receipt_sha256": "2869a8eca5ca8f5c34e2d196e3c1f6638dc9dd86b38123d7e950eb3c0045c8b1",
+      "latest_additional_metadata_scope_pause": "artifacts/external/public-database-pilot-20261118/batch50-OcHeR-OmrDE-metadata-scope-stop.json",
+      "latest_additional_metadata_scope_pause_sha256": "56eccf276196c54b67635b25ef09b6733779320fea6a0375c1372ddd19b1de85",
+      "latest_additional_metadata_scope_queue_merge": "artifacts/external/public-database-pilot-20261118/batch53-additional-metadata-scope-pause-receipt.json",
+      "latest_additional_metadata_scope_queue_merge_sha256": "296c25414e2dd940c4cd5d571b1cd0031822471fb25222532ce4c0d757f808da",
+      "targeted_evidence_requests": "artifacts/external/public-database-pilot-20261118/batch52-targeted-evidence-requests.json",
+      "targeted_evidence_requests_sha256": "df8baad5ef9811277b05ed6cfbd90dc23ff87406f732eb1bd700423f158a14b4",
+      "latest_public_primary_merge_receipt": "artifacts/external/public-database-pilot-20261118/batch59-primary-merge-receipt.json",
+      "prior_batch50_primary_merge_receipt": "artifacts/external/public-database-pilot-20261118/batch56-prior-primary-merge-receipt.json",
+      "targeted_evidence_request_updates": [
+        {
+          "path": "artifacts/external/public-database-pilot-20261118/batch57-targeted-evidence-requests.json",
+          "sha256": "5e9f835994864a874fc711cc505c494d57ae0fde5f146c282a5df404b06ec7a8",
+          "external_messages_sent": 0
+        },
+        {
+          "path": "artifacts/external/public-database-pilot-20261118/batch58-targeted-evidence-requests.json",
+          "sha256": "9f1272f42987be5f006ce18e30433cf0b74abd874907b4e96933ebf3b5c09d17",
+          "external_messages_sent": 0
+        }
+      ],
+      "inherited_incomplete_scope_note": {
+        "path": "artifacts/external/public-database-pilot-20261118/batch56-inherited-incomplete-scope-note.json",
+        "sha256": "4f51a99f2636877b4b3e409520779a6676fe66cf81e0a73b4936483c48bf029c",
+        "scope_only_not_twelve_completed_requalifications": true
+      },
+      "completion_workplan": {
+        "path": "artifacts/data-pool-management/completion-workplan-20261124.json",
+        "sha256": "60e02c1b0f549b356350c4c94c58faaa5501d68c178cff2dc280f8e808725e69"
+      },
+      "operational_queue_reconciliation": {
+        "path": "artifacts/external/public-database-pilot-20261118/batch58-queue-reconciliation-receipt.json",
+        "sha256": "ab8041d5a6b449ea02d5241d4d21b6986109c0144a5c0b4cb68f1e34f0f5e5ff",
+        "scientific_reviews_added": 0,
+        "admissions_added": 0
+      }
     },
     {
       "id": "governed_km_training",
@@ -27,14 +114,22 @@
       "local_blocker_evidence": "artifacts/unikp-km-training-blocker-audit.json",
       "latest_targeted_acquisition_blocker": "artifacts/external/governed-km-sabio-rk/blocker.json",
       "unblock_when": "A permission-compatible direct experimental Km corpus supplies original linear values and units, row-level measurement provenance, exact sequences and structures, aggregation membership, and a frozen family-aware split.",
-      "priority_requests": ["Kroll/BRENDA source-row export and original frozen split", "SABIO-RK independent rows with stable accessions and licensing evidence"]
+      "priority_requests": [
+        "Kroll/BRENDA source-row export and original frozen split",
+        "SABIO-RK independent rows with stable accessions and licensing evidence"
+      ]
     },
     {
       "id": "governed_absolute_activity_training",
       "status": "blocked_pending_external_data",
       "local_blocker_evidence": "artifacts/absolute-activity-training-blocker-audit.json",
       "unblock_when": "Enough direct measurements share an explicit canonical physical unit and denominator, exact constructs, defined substrates, compatible assay semantics, row-level provenance, and multiple family-aware partitions.",
-      "prohibited_shortcuts": ["EnzEngDB fitness as an absolute label", "Lunzer values before absolute-unit resolution", "kcat relabeled as mass-specific activity", "instrument-relative RFU/min pooled across assays"]
+      "prohibited_shortcuts": [
+        "EnzEngDB fitness as an absolute label",
+        "Lunzer values before absolute-unit resolution",
+        "kcat relabeled as mass-specific activity",
+        "instrument-relative RFU/min pooled across assays"
+      ]
     },
     {
       "id": "experimental_flux_training",

@@ -18,7 +18,7 @@ from pathlib import Path
 
 from docx import Document
 from docx.oxml import OxmlElement
-from docx.shared import Pt
+from docx.shared import Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
 MANUSCRIPT = ROOT / "manuscript"
@@ -88,6 +88,11 @@ def convert(md_path: Path, docx_path: Path) -> None:
 中文：把一份手稿 markdown 转换为 DOCX（基础块级渲染）。
 """
     doc = Document()
+    for name in ("Title", "Subtitle", "Heading 1", "Heading 2", "Heading 3", "Heading 4"):
+        heading_style = doc.styles[name]
+        heading_style.font.color.rgb = RGBColor(0, 0, 0)
+        for border in heading_style.element.xpath(".//w:pBdr"):
+            border.getparent().remove(border)
     style = doc.styles["Normal"]
     style.font.name = "Times New Roman"
     style.font.size = Pt(11)
@@ -145,10 +150,13 @@ def convert(md_path: Path, docx_path: Path) -> None:
         if line.strip():
             para = doc.add_paragraph()
             add_runs(para, line.strip())
-            if re.match(r"^\*\*(Table|表)\b", line.strip()):
+            if re.match(r"^\*\*(?:Supplementary Table|Table|补充表|表)", line.strip()):
                 para.paragraph_format.keep_with_next = True
         i += 1
 
+    for paragraph in doc.paragraphs:
+        for border in paragraph._p.xpath(".//w:pBdr"):
+            border.getparent().remove(border)
     doc.save(docx_path)
     print(f"wrote {docx_path.relative_to(ROOT)}")
 

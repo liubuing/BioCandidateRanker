@@ -35,7 +35,7 @@
 
 细节：
 
-- family-cold 上 conditional 的 condition-zero 消融为 **1.5663**，比条件化本身（1.5589）略好；T/pH 在无泄漏划分上没有增益。
+- family-cold 上 conditional 的 condition-zero 消融为 **1.5663**，比条件化本身（1.5589）略差，RMSE 差为 0.0074。单种子结果不足以证明 T/pH 有稳定的泛化收益。
 - family-cold 集成相对最佳成员只改善 **0.0153**，远小于 official split 上集成相对最佳成员的 0.0678。
 - 三个成员都是 seed 42 单种子；M2 目前没有三种子方差。不要把单种子差异解读为成员排序。
 - 集成的 1σ coverage 只有 0.471，说明未校准的不确定性在 family-cold 上明显过窄；这不是校准声明。
@@ -54,7 +54,7 @@ M1（official split 三成员集成 1.1399）继续只作 **leaky-split 历史�
 可以说：
 
 - “在 CatPred-DB 20% family-cold 划分上，三个成员 test RMSE 为 1.51–1.56；official-split 的 1.14–1.24 不能复现。”
-- “条件化在 family-cold 上没有增益；official split 上的边际增益与序列泄漏共变。”
+- “条件化相对条件置零在 family-cold 单次运行中改善 0.0074 RMSE；尚无多种子或配对区间支持稳定收益。”
 - “M2 集成为 1.5129，仅比最佳成员好 0.015。”
 
 不能说：
@@ -62,7 +62,7 @@ M1（official split 三成员集成 1.1399）继续只作 **leaky-split 历史�
 - “M2 是跨语料独立验证”（72% CatPred 序列与 UniKP 共享家族）。
 - “M2 证明某个成员更好”（单种子、差异小、无 family bootstrap）。
 - “M2 的 coverage 已校准”（1σ 0.471）。
-- “conditional 的 T/pH 有泛化收益”（family-cold 消融反而更好）。
+- “conditional 的 T/pH 有稳定泛化收益”（family-cold 仅有单种子的小幅差异）。
 
 ## 证据
 

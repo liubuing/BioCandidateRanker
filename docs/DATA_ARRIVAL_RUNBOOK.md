@@ -27,11 +27,60 @@ python -m biocandidate.temporal_registry `
 
 python -m biocandidate.global_temporal_audit `
   --mmseqs "mmseqs" `
-  --output-dir artifacts\external\temporal-global-family-audit
+  --quality-manifest <source-bound-quality-manifest.json> `
+  --output-dir <new-unfrozen-audit-directory>
 ```
+
+Use the manifest referenced by `artifacts/data-pool-management/worklist.json`.
+The CLI requires this argument so inherited quality holds cannot silently re-enter
+clustering or family caps. Keep historical release audit directories unchanged.
+
+Latest finalized quality state: `docs/PUBLIC_KINETICS_PROGRESS_20261121_CN.md`.
+The curation pool retains 147 records / 46 global families / 57 substrates (count gap 153),
+with 124 held historical representations. Two retained entries are requalified versions
+of existing CS measurements; their four old representations remain held. Surviving
+inherited original-gate records still require final current-gate
+verification; this count alone is not certification or permission to evaluate.
+Use the current counts in the operational discovery queue `catlog-actionable-review-queue-20261120-batch4.json`.
+Its 101 flagged
+sequence fragments require construct reconciliation; the flag is neither admission
+nor automatic exclusion of legitimate domains. In particular, do not query a removed
+transit peptide as the measured enzyme. Acquisition recovered in batch 6;
+the historical approval timeouts and actual recovery are both retained in
+`batch5-acquisition-blocker.json` in the public pilot directory. The original batch-5
+manifest now has 14/15 raw XML acquisitions; the remaining source is web-only.
+The batch56 DDR1 admission receipt binds the current global audit and admission-journal hashes.
+Large public repository archives are indexed with bounded byte ranges; model files,
+directory entries, protein-reporter fluorescence and replicate wells are not new labels.
 
 When every gate passes, freeze the final manifest and checkpoint identities before running
 any model against the pool.
+
+Before writing a new source, search the entire canonical registry by DOI and measured-row
+identity, including inherited sources absent from the pilot ledger. New curators must call
+`guard_source_destination`; matching a paper already in the pool is a re-review, not an addition.
+
+Record direct author-reported initial velocities as such. Do not claim independent
+linearity or depletion verification without raw progress evidence; the temporal public
+kinetics protocol does not require a recomputable time series for every direct kcat.
+Endpoint assays with unresolved contradictions still require specific follow-up. A later
+prospective panel has its own raw-data requirements; do not silently replace the public
+temporal protocol with those requirements.
+
+Preserve historical files when adding quality holds. Prepare a proposed, evidence-bound
+review and audit it before finalizing:
+
+```powershell
+python scripts\prepare_pool_worklist.py --preview-quality-review <new-review.json>
+# Run the global audit with the returned proposed quality manifest into a new directory.
+python scripts\finalize_public_quality_reviews.py --review <new-review.json> `
+  --audit-dir <new-audit-directory> --receipt <new-receipt.json>
+python scripts\prepare_pool_worklist.py
+```
+
+The finalizer requires the global mapping to drop exactly the reviewed inherited IDs and
+retain every public admission. Reviews can add pending holds, never change original values
+or silently reinstate records. A preview does not replace the operational worklist.
 
 ## 3. Km Training
 

@@ -19,14 +19,162 @@ python -m pytest -q
 python -m ruff check .
 ```
 
-Current scientific state: `blocked_pending_external_data`. The CatPred-DB conditional and
-M1 ensemble numbers are retracted pending a clean family-cold rerun; do not cite them.
+Current scientific state: `blocked_pending_external_data`. The conditional loader/context
+corrections and M2 family-cold reruns completed on 2026-11-12. Old checkpoint identities
+remain retracted; M1 remains an official-split leakage reference, not a validated tool.
+M2 ensemble RMSE is 1.5129 on the within-corpus family-cold split; this is a single-seed
+result without independent external validation. See `docs/CATPRED_M2_FAMILYCOLD_RESULTS_CN.md`.
 
-Current external benchmark pool: 209 accepted records / 28 global families / 66
-substrates (201 / 28 / 65 after the eight documented quality holds). Do not
-generate predictions for this pool until all frozen readiness gates pass; the
-raw pool is 91 records and two families short, and the carry-forward pool is 99
-records and two families short.
+Current quality-aware curation pool: 147 retained records / 46 global families /
+57 substrates, with 124 held historical representations and a count gap of 153. This combines inherited
+original-gate dispositions with finalized public admissions and explicit newer quality
+holds; it is not a blanket certification of every inherited row under all current gates.
+Public admissions contain 62 entries: 60 public measurements, including AlinE4(1),
+R75estA(1),desB(2),HvACT(2),5THNAT(1),ThdF(1),SftG(1),DDR2-Y740C(1),DDR1-WT-FP(1), plus two requalified versions of existing CS measurements.
+Four immutable reviews add 116 inherited holds; the original eight CtNDT holds remain.
+The two CS versions restore exact tagged chains without changing original kcat values;
+all four old CS representations stay held and reciprocal substrate blocks are not duplicated.
+Historical source labels and the original quality register have not been rewritten.
+Ta0887 was already inherited:zero new records; only003 is retained under the range
+gate. An erroneous unadmitted overwrite was recovered byte-for-byte and never finalized.
+No predictions are permitted. Current counts are bound by
+`configs/public_kinetics_admissions.json` and
+`artifacts/external/temporal-global-family-audit-20261123-batch56-ddr1/readiness-audit.json`.
+Use the immutable quality-review files listed by `quality_review_journals` in
+`configs/external_data_blockers.json`. See `docs/PUBLIC_KINETICS_PROGRESS_20261121_CN.md`.
+All inherited source scopes have been screened; twelve held rows remain current-review-incomplete
+and other surviving rows still need final whole-protocol certification.
+Latest merged primary ledger:219 works(201 XML,5 PDF,13 web); queue146 active/285 paused.
+Batch56 added one new2025 DDR1 measurement; batch57 four and batch58/59 seven scientific reviews added zero.
+The13 PAD BAEE fits remain candidates: actual series and N-junction unresolved.
+Use batch59-primary-merge-receipt.json and the source-specific evidence-request updates;
+unchanged held sources are not re-reviewed or counted again.
+The next work order is artifacts/data-pool-management/completion-workplan-20261124.json:
+147 retained identities are85 inherited plus62 journal entries; this administrative split
+does not certify either group automatically. Complete evidence-bound inherited confirmation,
+target the specific missing original materials, then continue eligible public-source batches.
+The v12 release artifacts retain their historical 209 / 28 / 66 identities.
+
+Public-source discovery, updated 2026-11-19, is separate from accepted pool evidence:
+`artifacts/external/public-database-pilot-20261118/SOURCE_REVIEW_CN.md` and
+`source-review.json`. Of 408 reference-no-hit annotation candidates, 19 fail the
+first-publication cutoff, 36 have conflicting/unresolved citations, 91 were reviewed
+in twelve primary papers (13 excluded annotation items, 78 on evidence
+hold), and 262 in 50 papers await primary-source review. The exclusions are 11
+polymer-substrate items, one nonsaturating activity mislabeled as kcat, and one
+forward product mislabeled as substrate. Separately, 18 PAT1
+primary-table candidates are staged in `pat1-primary-staging.json` after removing
+two explicitly reused WT table rows; they overlap the database annotations and
+must not be added to them. The PAT1 supplement does not resolve complete measured
+chains; fixed PRPP saturation also remains unverified. Four additional NADH
+pyrophosphatase table rows are staged in `nudc-primary-staging.json`, with the
+paper/database accession conflict and initial-rate/coupling evidence unresolved.
+Those BRENDA counts are discovery dispositions. Separately, all 134 STRENDA index
+rows were fetched: 99 pre-cutoff, 15 recent by PMID metadata, and 20 date-unresolved.
+Human NAT16 WT provides one independent limiting-kcat estimate, not multiple
+records from repeated XML nodes or both substrate parameter blocks. Its complete
+deposited construct, PubChem substrate and pinned homology/global clustering have
+passed; see `docs/PUBLIC_KINETICS_INTEGRATION_20261119_CN.md`. No predictions ran.
+Second-batch public admission: `docs/PUBLIC_KINETICS_BATCH2_20261119_CN.md`.
+The 14 new STRENDA records yielded eight admissions, two substrate-range
+exclusions and four non-kcat endpoints. DOI metadata is now 104 pre-cutoff,
+29 recent, one unresolved (the unresolved old DOI was rate-limited).
+CatLog 2026-11-19 discovery was downloaded and hashed: 205,808 annotations,
+7,597 recent-looking positive-kcat/reference candidates, 2,477 reference queries,
+3,110 no-hit annotation leads. These are not admissions or date-qualified rows.
+Public acquisition recovered after approval. All 1,130 PMID dates resolved on 2026-11-20;
+the discovery snapshot contains 2,844 candidate annotations in 431 source groups, not admissions.
+Third batch admitted three measurements: docs/PUBLIC_KINETICS_BATCH3_20261120_CN.md.
+Fourth-batch ongoing review: docs/PUBLIC_KINETICS_BATCH4_20261120_CN.md.
+Use public-primary-source-review-ledger.json and catlog-actionable-review-queue-20261120-batch4.json
+in the public pilot directory. The old blocked-source worklist is historical.
+Reopen held sources only with new evidence. No predictions ran.
+
+2026-11-20 continuation: batch 4 added 13 measurements (7 Riff-Diff, 4 NagS,
+1 LguE, 1 D2HDH). The cumulative ledger now covers 40 primaries, including two
+official web-reader reviews; the discovery queue has 394 unreviewed groups.
+The original next 15-file acquisition process never started: automatic approval review
+timed out on both the initial attempt and the allowed retry. Existing user
+authorization remains valid; no unsafe verdict was returned. See
+`artifacts/external/public-database-pilot-20261118/batch5-acquisition-blocker.json`.
+That original event is historical; see the recovery update below. Do not count
+unacquired files as successful downloads.
+The pool remains below 300; do not mark the user's task complete or run predictions.
+
+Batch 5 continuation: `docs/PUBLIC_KINETICS_BATCH5_20261120_CN.md`.
+Small downloads recovered briefly: nine primary XML files and five supplementary
+archives were acquired and hashed. Nine new primary reviews added zero admissions:
+three license exclusions, five evidence holds, and one discovery construct error
+with full-reference homology. The ledger now covers 49 primaries (47 raw XML,
+two web-reader reviews); the source queue is 385 unreviewed / 46 paused or processed.
+The hSSADH discovery annotations incorrectly use the removed 47-aa transit peptide;
+the full reference already has development hits. The fragment audit flags 101
+annotations for construct reconciliation, not automatic exclusion or admission.
+See `scripts/audit_catlog_reference_fragments.py` and its SHA-bound report.
+Later automatic approvals timed out again, including the single permitted retry
+of the small acquisition manifest; those retry processes did not start. All events
+are retained in `batch5-acquisition-blocker.json`. The six still-unacquired primary
+files are explicitly listed in `batch5-unacquired-primary-manifest.json` in the pilot
+directory. Resume acquisition when the approval service recovers. The actual pool
+was then 226 / 43 / 75, gap 74; no predictions or new exact-chain MMseqs pass occurred in batch 5.
+
+Batch 6 continuation, compiled 2026-11-21: `docs/PUBLIC_KINETICS_BATCH6_20261121_CN.md`.
+GcL added fifteen new AHL measurements after retained TEV S/processed-chain numbering,
+source-primer/PDB checks, per-plot maxima, PubChem L stereochemistry, pinned development
+no-hit and global family-cap checks. All fifteen retained. Current counts are 241 / 44 /
+79, gap 59; the eight CtNDT holds remain excluded. Journal SHA and global audit are bound
+in `batch6-gcl-admission-receipt.json`. The cumulative ledger now covers 59 primaries
+(57 raw XML, two web reviews); the discovery queue is 375 unreviewed / 56 paused or processed.
+Acquisition recovered; earlier approval timeouts are historical. Nine further targeted
+queue primaries and two external repository leads are being investigated in batch 7;
+do not count metadata, archive entries or raw fluorescence files as accepted measurements.
+No predictions ran. Related regression tests: 36 passed; v12 verifier valid.
+
+Batch 7 continuation: `docs/PUBLIC_KINETICS_BATCH7_20261121_CN.md`.
+Five PSP fits retained after new independent construct evidence reopened the 2025 hold;
+the repeated WT comparator was excluded. Current counts are 246 / 45 / 80, gap 54.
+The ledger covers 66 primaries (65 acquired XML, one web-only); queue 368 unreviewed /
+63 paused or processed. The original batch-5 manifest is now 14/15 acquired XML.
+NgaP2 Source Data exposed high-conversion endpoint concerns, so its apparent fit remains
+held despite newly corroborated GPG/native chain. The 2.3-GB Zenodo metalloprotease
+archive was inspected with bounded HTTP ranges; 47,667 entries and one raw fluorescence
+workbook are not admitted labels. Earlier HTTP404/429 failures were not bypassed.
+Regression tests: 39 passed. Six new explicit queue primaries are being acquired in
+batch 8; cached previously reviewed Kemp/serine-hydrolase files are not new reviews.
+
+Batch 8: `docs/PUBLIC_KINETICS_BATCH8_20261121_CN.md`. HHHT contributes three distinct
+donor/acceptor reactions after exact deposited CDS/native stop, both-substrate ranges,
+original slopes and trans chemical structures were checked. Repeated parameter blocks
+are not additional labels. Global count 249 / 46 / 81, gap 51; all earlier rows retained.
+The ledger now covers 70 primaries (69 XML, one web-only); queue 364 unreviewed / 67
+paused or processed. Two HTTP500 sources still failed after one retry and their official
+web pages presented CAPTCHA; these were not bypassed or counted as primary reviews.
+Nineteen relevant admission/global/worklist tests passed after the HHHT mapping update.
+Six more explicit queue primaries acquired in batch 9; original supplements are under
+review. The KABLE official web primary is readable but XML failed twice; measurement
+license is unresolved and model/crystallography deposits are not replacement labels.
+
+Batch 9: `docs/PUBLIC_KINETICS_BATCH9_20261121_CN.md`. The independent NLM-archived
+KABLE preprint PMC11838529 explicitly licenses original measurements CC-BY4. Its Table10
+DNA continues across PDF pages47-48; all423nt translate140aa plus explicit TAA.
+TEV removes the tag and retains the leading S of the127-aa processed chain. One direct
+pH6.5 measurement36+/-3s^-1 retained after conservative range/no-hit/global checks.
+Current250 /47 /82, gap50. Ledger77 primaries (76 XML, one web-only), queue358 unreviewed /
+73 paused or processed. Preprint pH-max fits/journal revisions are not imported as labels.
+Mini-cAMPase PMC11230910 original XML/SI/GenBank acquired for batch10; its59-aa untagged
+and79-aa tagged constructs are both source-resolvable, but their association with the
+reported kinetic rows must be established before admission. No predictions ran.
+
+Batch 10 closed with zero admissions:21 mini-cAMPase candidates remain held pending
+per-row assignment to59-aa versus79-aa preparations. A source question is drafted only.
+Batch 11: `docs/PUBLIC_KINETICS_BATCH11_20261121_CN.md`. One AlinE4 direct initial-rate
+fit retained after full original cloned CDS and pinned exact-chain/global checks.
+Current251 /48 /82, gap49. The original Methods explicitly specifies final1000uM
+maximum; Table3 Km194uM passes the frozen mean-Km gate. Its cited FigureS14 is absent
+from supplied Word SI; no curve verification claimed. Room temperature is retained
+verbatim. Ledger83 primaries (82 XML, one web-only); queue353 unreviewed /78 paused.
+Eight new queue primaries and two designed-enzyme metadata leads are being acquired
+in batch12; downloads and metadata are not admissions. No predictions ran.
 
 External requests are drafts only; zero messages were sent. Sender name `chy` was supplied,
 but organization and email were not. No real prospective campaign collaborator or

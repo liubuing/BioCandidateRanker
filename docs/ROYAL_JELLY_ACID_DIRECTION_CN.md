@@ -60,7 +60,11 @@ FAD 周转 9.24e-06（仅来自 `r_0440`，为生长速率的 1e-5 倍），FADH
 
 设计矩阵里的 **F1a**（HFD1 / ALD2 / ALD3 / ALD6 对 10-oxodecanoate 直接测 kcat 与 Km）是唯一同时满足三件事的计划实验：同一底物、同一测定条件、多个酶候选，且**预测已存在并带输入哈希**。
 
-`scripts/freeze_f1a_predictions.py` 生成 `configs/f1a_prospective_freeze.json`：
+历史冻结清单为 `configs/f1a_prospective_freeze.json`。2026-11-28 检查发现其两份输入输出
+文件的记录哈希与现行文件不同。原清单保存历史身份与预测。修正为 C10 后的输入、预测和七条实际
+使用的序列另存于 `artifacts/10hda-small-model/f1a-c10-offline-20261128/manifest.json`，作为
+离线基线。归档内也保存了与原哈希逐字节匹配的历史 C9 输入。完整旧预测文件仍未找回。
+`python scripts/freeze_f1a_predictions.py --verify <清单路径>` 可复核。下面是原冻结记录：
 
 | 项 | 内容 |
 |---|---|

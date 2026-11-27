@@ -34,8 +34,8 @@ CataPro shares 68.5% of test pairs, and the CatPred-DB official split places
 retraining, CataPro, CatPred, our model, and UniKP fall within 0.022 RMSE, and
 every family-level paired bootstrap interval includes zero; DLKcat collapses.
 (3) On a zero-cluster-overlap split, the ensemble degrades from 1.1399 to
-1.5129 (+0.373 RMSE, 33%), and the member that is strongest on the leaky split
-becomes the weakest on the cold split. (4) Zero-shot ranking on both external
+1.5129 (+0.373 RMSE, 33%), while the conditional variant's small single-seed cold-split
+ablation benefit does not establish stable generalization. (4) Zero-shot ranking on both external
 endpoints is no better than random. (5) One positive result survives:
 pretrained protein representations improve prediction (1.5025 → 1.4454 →
 1.3916), whereas a from-scratch multimodal model does not beat a substrate-only
