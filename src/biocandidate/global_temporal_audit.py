@@ -38,6 +38,29 @@ DEFAULT_MMSEQS = "mmseqs"
 # Explicit schema decisions. Adding a source requires declaring which exact FASTA IDs
 # constitute its assayed construct; no fallback to names, accessions, or similarity exists.
 SOURCE_COMPONENT_COLUMNS = {
+    "strenda-HYQ0CA": ("sequence_id",),
+    "strenda-ZenA-2024": ("sequence_id",),
+    "strenda-V4LL20": ("sequence_id",),
+    "europepmc-PMC12243196": ("sequence_id",),
+    "europepmc-PMC12727532": ("sequence_id",),
+    "europepmc-PMC12727513": ("sequence_id",),
+    "europepmc-PMC11423328": ("sequence_id",),
+    "europepmc-PMC11139964": ("sequence_id",),
+    "europepmc-PMC12443467": ("sequence_id",),
+    "europepmc-PMC11847488": ("sequence_id",),
+    "europepmc-PMC11838529": ("sequence_id",),
+    "europepmc-PMC12720421": ("sequence_id",),
+    "europepmc-PMC13396203": ("sequence_id",),
+    "europepmc-PMC13131597": ("sequence_id",),
+    "europepmc-PMC13170813": ("sequence_id",),
+    "europepmc-PMC12631010": ("sequence_id",),
+    "europepmc-PMC11795597": ("sequence_id",),
+    "europepmc-PMC11968277": ("sequence_id",),
+    "europepmc-PMC12629418": ("sequence_id",),
+    "europepmc-PMC12629418-DDR1-remeasurement-20261123": ("sequence_id",),
+    "europepmc-PMC12680351": ("sequence_id",),
+    "europepmc-PMC12632266": ("sequence_id",),
+    "europepmc-PMC12328707": ("sequence_id",),
     "biostudies-S-EPMC11955521": ("sequence_id",),
     "biostudies-S-EPMC10795190": ("component_sequence_ids",),
     "biostudies-S-EPMC11760959": ("chain_a_sequence_id", "chain_b_sequence_id"),
@@ -48,7 +71,9 @@ SOURCE_COMPONENT_COLUMNS = {
     "biostudies-S-EPMC12751057": ("sequence_id",),
     "biostudies-S-EPMC13033379": ("sequence_id",),
     "edmond-S0HJ48": ("sequence_id",),
+    "edmond-S0HJ48-construct-requalified-20261121": ("sequence_id",),
     "europepmc-PMC10520331": ("sequence_id",),
+    "europepmc-PMC10520331-processing-requalified-20261124": ("sequence_id",),
     "europepmc-PMC11656708": ("sequence_id",),
     "europepmc-PMC11659886": ("sequence_id",),
     "europepmc-PMC12284513": ("sequence_id",),
@@ -216,6 +241,45 @@ def _record_families(records: list[dict[str, Any]], clusters: dict[str, str]) ->
     return {index: names[find(index)] for index in range(len(records))}
 
 
+def _quality_selection(root: Path, path: Path) -> tuple[set[tuple[str, str]], set[tuple[str, str]], dict[str, Any]]:
+    """Bind inherited holds to unchanged source tables before any clustering or caps."""
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    groups = []
+    for name in ("carry_forward", "held"):
+        ids = [(row["source_id"], row["candidate_id"]) for row in manifest[name]]
+        if len(ids) != len(set(ids)) or any(not source or not candidate for source, candidate in ids):
+            raise ValueError("quality manifest has duplicate or empty record identities")
+        groups.append(set(ids))
+    retained, held = groups
+    if retained & held:
+        raise ValueError("quality retained and held identities overlap")
+    if manifest["counts"] != {"carry_forward_pass": len(retained), "pending": len(held)}:
+        raise ValueError("quality manifest counts disagree with identities")
+    observed = set()
+    source_ids = set()
+    for table in manifest["source_tables"]:
+        source_id = Path(table["path"]).parent.name
+        if source_id in source_ids:
+            raise ValueError("quality manifest repeats a source table")
+        source_ids.add(source_id)
+        current = root / source_id / "candidate_records.csv"
+        if _sha256(current) != table["sha256"]:
+            raise ValueError(f"quality source table changed: {source_id}")
+        with current.open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        for row in rows:
+            if row.get("status_at_normalization") == "accepted_homology_cold_pool":
+                key = (source_id, row["candidate_id"])
+                if key in observed:
+                    raise ValueError("quality source table repeats a record identity")
+                observed.add(key)
+    if observed != retained | held:
+        raise ValueError("quality identities do not cover the historical accepted rows exactly")
+    return retained, held, {"manifest": str(path), "sha256": _sha256(path),
+                            "inherited_retained_records": len(retained), "excluded_held_records": len(held),
+                            "applied_before_global_clustering_and_caps": True}
+
+
 def build_global_audit(
     root: Path,
     protocol_path: Path,
@@ -224,6 +288,7 @@ def build_global_audit(
     mmseqs: str | None = DEFAULT_MMSEQS,
     cluster_tsv: Path | None = None,
     threads: int = 4,
+    quality_manifest: Path | None = None,
 ) -> dict[str, Any]:
     """Map finalized rows, globally cluster components, cap families, and write artifacts.
 中文：映射终审行、全局聚类组件、家族封顶并写出工件。
@@ -245,6 +310,10 @@ def build_global_audit(
     records: list[dict[str, Any]] = []
     sequences: list[dict[str, str]] = []
     source_summaries: list[dict[str, Any]] = []
+    quality_retained, quality_held, quality_info = set(), set(), None
+    if quality_manifest is not None:
+        quality_retained, quality_held, quality_info = _quality_selection(root, quality_manifest)
+    quality_seen = set()
 
     for source in finalized_accepted_sources(root, protocol_path):
         source_id = source["source_id"]
@@ -277,6 +346,11 @@ def build_global_audit(
         if not source_blockers:
             for row_index, row in enumerate(source["rows"], 1):
                 candidate_id = (row.get("candidate_id") or row.get("source_record_id") or "").strip()
+                key = (source_id, candidate_id)
+                if key in quality_retained or key in quality_held:
+                    quality_seen.add(key)
+                if key in quality_held:
+                    continue
                 try:
                     if not candidate_id:
                         raise ValueError("missing candidate_id")
@@ -326,6 +400,8 @@ def build_global_audit(
             }
         )
 
+    if quality_manifest is not None and quality_seen != quality_retained | quality_held:
+        raise ValueError("quality records missing from finalized source evidence")
     with fasta_path.open("w", encoding="ascii", newline="\n") as handle:
         for sequence in sequences:
             handle.write(f">{sequence['global_sequence_id']}\n{sequence['sequence']}\n")
@@ -450,6 +526,8 @@ def build_global_audit(
         "blockers": blockers,
         "sources": source_summaries,
     }
+    if quality_info is not None:
+        report["quality_selection"] = quality_info
     (output_dir / "readiness-audit.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="ascii"
     )
@@ -467,10 +545,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--mmseqs", default=DEFAULT_MMSEQS)
     parser.add_argument("--cluster-tsv", type=Path)
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--quality-manifest", type=Path, required=True,
+                        help="Hashed source-bound quality dispositions; held rows must be excluded before clustering")
     args = parser.parse_args(argv)
     report = build_global_audit(
         args.root, args.protocol, args.output_dir, mmseqs=args.mmseqs,
-        cluster_tsv=args.cluster_tsv, threads=args.threads,
+        cluster_tsv=args.cluster_tsv, threads=args.threads, quality_manifest=args.quality_manifest,
     )
     return 0 if report["readiness_gate_passes"] else 1
 

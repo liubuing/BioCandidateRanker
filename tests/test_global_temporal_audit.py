@@ -156,6 +156,47 @@ class GlobalTemporalAuditTest(unittest.TestCase):
         )
         self.assertFalse(report["parameters"]["cap_uses_labels"])
 
+    def quality_manifest(self, source):
+        def identity(index):
+            return {"source_id": source.name, "candidate_id": f"candidate-{index}"}
+        path = self.base / "quality.json"
+        path.write_text(json.dumps({"carry_forward": [identity(1)], "held": [identity(0)],
+                                    "counts": {"carry_forward_pass": 1, "pending": 1},
+                                    "source_tables": [{"path": f"pool/{source.name}/candidate_records.csv",
+                                                       "sha256": sha256(source / "candidate_records.csv")}]}))
+        return path
+
+    def test_quality_holds_are_removed_before_clustering_and_new_source_is_mapped(self):
+        source = write_source(self.root, "europepmc-PMC12284513", ["seq-a", "seq-b"])
+        write_source(self.root, "strenda-HYQ0CA", ["seq-a"])
+        quality = self.quality_manifest(source)
+        clusters = self.base / "clusters.tsv"
+        write_clusters(clusters, ["gseq-000001", "gseq-000002"])
+        report = build_global_audit(self.root, self.protocol, self.base / "output", mmseqs=None,
+                                    cluster_tsv=clusters, quality_manifest=quality)
+        self.assertEqual(report["counts"]["mapped_records_before_cap"], 2)
+        self.assertEqual(report["quality_selection"]["excluded_held_records"], 1)
+        mapping = list(csv.DictReader((self.base / "output/global-accepted-mapping.csv").open()))
+        self.assertEqual([(r["source_id"], r["candidate_id"]) for r in mapping], [
+            (source.name, "candidate-1"), ("strenda-HYQ0CA", "candidate-0")])
+
+    def test_quality_manifest_cannot_hide_changed_source_values(self):
+        source = write_source(self.root, "europepmc-PMC12284513", ["seq-a", "seq-b"])
+        quality = self.quality_manifest(source)
+        candidate = source / "candidate_records.csv"
+        candidate.write_text(candidate.read_text().replace("100", "999"))
+        with self.assertRaisesRegex(ValueError, "table changed"):
+            build_global_audit(self.root, self.protocol, self.base / "output", mmseqs=None, quality_manifest=quality)
+
+    def test_overlapping_quality_dispositions_fail_before_any_clustering(self):
+        source = write_source(self.root, "europepmc-PMC12284513", ["seq-a", "seq-b"])
+        quality = self.quality_manifest(source)
+        data = json.loads(quality.read_text())
+        data["held"] = data["carry_forward"]
+        quality.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            build_global_audit(self.root, self.protocol, self.base / "output", mmseqs=None, quality_manifest=quality)
+
     def test_ambiguous_duplicate_fasta_id_excludes_entire_source(self):
         write_source(
             self.root, "europepmc-PMC12284513", ["seq-a"], duplicate_fasta=True
