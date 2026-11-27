@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-21",
+  "scope": "Versioned holds on inherited records under the current saturation quality rule. Original register, source labels, original-protocol disposition and v12 historical outputs are preserved. Not a blanket re-review of inherited records.",
+  "records": [
+    {
+      "source_id": "europepmc-PMC13498779",
+      "candidate_id": "ta0887-001",
+      "original_kcat_s_1": "16.6",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm quality rule not met: measured 10mM / Km16.1mM = 0.62111801; preserve original measurement and historical source acceptance."
+      ],
+      "substrate_name": "4-nitrophenyl acetate",
+      "measured_maximum_mM": 10,
+      "reported_mean_Km_mM": 16.1,
+      "candidate_csv_sha256": "7c48252ce632bdfce11d1f6eca985bf663c0a6f64e5f433c5d3e1443b612141b",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/PMC13498779-primary.xml": "264997d2d0ff7738efbe9433e84c8e0ad1cdafabb9cd92ca803963fdf6d4fc02",
+        "artifacts/external/public-database-pilot-20261118/PMC13498779-FEB4-9999-0-s001.pdf": "af271fa42e9ca676f22ed6696779c081f53293ea44c29ca8b6078090dbcd9ac3",
+        "artifacts/external/public-database-pilot-20261118/recovered-ta0887-source/ta0887-historical-range-reassessment.json": "bd4bb874d2a4565e0e18b5b2350aa29397fe50171e5b7db6e2fb62c77ec86239",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC13498779/provenance.json": "124ad6a4d25e1a5783fb2c42f6cb64ba4e39c615f976945cd59cc0ce5e9bd580"
+      }
+    },
+    {
+      "source_id": "europepmc-PMC13498779",
+      "candidate_id": "ta0887-002",
+      "original_kcat_s_1": "13.4",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm quality rule not met: measured 5mM / Km2.5mM = 2; preserve original measurement and historical source acceptance."
+      ],
+      "substrate_name": "4-nitrophenyl butyrate",
+      "measured_maximum_mM": 5,
+      "reported_mean_Km_mM": 2.5,
+      "candidate_csv_sha256": "7c48252ce632bdfce11d1f6eca985bf663c0a6f64e5f433c5d3e1443b612141b",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/PMC13498779-primary.xml": "264997d2d0ff7738efbe9433e84c8e0ad1cdafabb9cd92ca803963fdf6d4fc02",
+        "artifacts/external/public-database-pilot-20261118/PMC13498779-FEB4-9999-0-s001.pdf": "af271fa42e9ca676f22ed6696779c081f53293ea44c29ca8b6078090dbcd9ac3",
+        "artifacts/external/public-database-pilot-20261118/recovered-ta0887-source/ta0887-historical-range-reassessment.json": "bd4bb874d2a4565e0e18b5b2350aa29397fe50171e5b7db6e2fb62c77ec86239",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC13498779/provenance.json": "124ad6a4d25e1a5783fb2c42f6cb64ba4e39c615f976945cd59cc0ce5e9bd580"
+      }
+    },
+    {
+      "source_id": "europepmc-PMC13498779",
+      "candidate_id": "ta0887-004",
+      "original_kcat_s_1": "5.0",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm quality rule not met: measured 5mM / Km1.7mM = 2.9411765; preserve original measurement and historical source acceptance."
+      ],
+      "substrate_name": "4-nitrophenyl octanoate",
+      "measured_maximum_mM": 5,
+      "reported_mean_Km_mM": 1.7,
+      "candidate_csv_sha256": "7c48252ce632bdfce11d1f6eca985bf663c0a6f64e5f433c5d3e1443b612141b",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/PMC13498779-primary.xml": "264997d2d0ff7738efbe9433e84c8e0ad1cdafabb9cd92ca803963fdf6d4fc02",
+        "artifacts/external/public-database-pilot-20261118/PMC13498779-FEB4-9999-0-s001.pdf": "af271fa42e9ca676f22ed6696779c081f53293ea44c29ca8b6078090dbcd9ac3",
+        "artifacts/external/public-database-pilot-20261118/recovered-ta0887-source/ta0887-historical-range-reassessment.json": "bd4bb874d2a4565e0e18b5b2350aa29397fe50171e5b7db6e2fb62c77ec86239",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC13498779/provenance.json": "124ad6a4d25e1a5783fb2c42f6cb64ba4e39c615f976945cd59cc0ce5e9bd580"
+      }
+    }
+  ],
+  "retained_existing_records": [
+    {
+      "source_id": "europepmc-PMC13498779",
+      "candidate_id": "ta0887-003",
+      "maximum_mM": 5,
+      "mean_Km_mM": 1,
+      "maximum_multiple": 5,
+      "newly_admitted_records": 0
+    }
+  ],
+  "newly_admitted_records": 0,
+  "predictions_permitted": false
+}

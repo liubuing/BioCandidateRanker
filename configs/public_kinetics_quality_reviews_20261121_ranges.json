@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-21",
+  "scope": "Eleven additional evidence-bound inherited range holds; not a blanket pass/fail claim for other original-gate records",
+  "records": [
+    {
+      "source_id": "europepmc-PMC12774947",
+      "candidate_id": "aacse1-001",
+      "original_kcat_s_1": "0.0066",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm rule not met: original source maximum 100uM / meanKm 36.4uM = 2.7472527472527473; OriginalSI TableS6 caffeoyl-5-O-shikimic acid2.5-100uM; primaryTable1 Km36.4uM. Original label and historical disposition preserved."
+      ],
+      "candidate_csv_sha256": "1ad934b44f4a93c4516898810b8d05239ed2707884425a773e1fbde71a08a3fb",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen.json": "35496fdb6f4f57868efd04490f73ed720174a8de92bffcd7b216937fb3416486",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12774947/candidate_records.csv": "1ad934b44f4a93c4516898810b8d05239ed2707884425a773e1fbde71a08a3fb",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12774947/provenance.json": "8cbf88e51abfab31f5b0ce6d1461990cefb7f83add3c1b0f8a0482d4f0b7a0c5",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12774947/homology-audit.json": "5c10d17446ef2bc172ed911ae227010032dca6dbdedb31f186156c704f396d6f",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12774947/raw/PMC12774947.xml": "c0b6a2dfcefe120f56a7818236ed3416c8b048bf0ac8b2e7f9ae1580925ec27f",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12774947/raw/AaCSE-supplement.pdf": "507baabd9780504dc6491e0e4f5c024e0aac527cf642d89f39cac2357bea5c30",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12774947/raw/AaCSE-supplement.txt": "d3f187aefbc1352824a1865e82d66053be2a037208d52fc3a2ba5d7348464126"
+      },
+      "range_reassessment": {
+        "source_id": "europepmc-PMC12774947",
+        "candidate_id": "aacse1-001",
+        "inherited_absolute_status": "carry_forward_pass",
+        "substrate": "5-O-caffeoylshikimic acid",
+        "mean_km_uM": 36.4,
+        "maximum_assayed_substrate_uM": 100,
+        "smax_over_mean_km": 2.7472527472527473,
+        "threshold_multiple": 5,
+        "source_basis": "primary_SI_explicit",
+        "source_location": "OriginalSI TableS6 caffeoyl-5-O-shikimic acid2.5-100uM; primaryTable1 Km36.4uM",
+        "varied_substrate_range_status": "below_5x_mean_Km",
+        "suggested_quality_action": "hold_under_current_range_gate",
+        "cosubstrate_scope": {
+          "applicable": false
+        },
+        "full_requalification_claimed": false,
+        "original_values_modified": false
+      }
+    },
+    {
+      "source_id": "europepmc-PMC12994016",
+      "candidate_id": "plltn3d-001",
+      "original_kcat_s_1": "3.3",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm rule not met: original source maximum 10000uM / meanKm 6500.0uM = 1.5384615384615385; Original tbl1 bodyrow1 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table1 meanKm.. Original label and historical disposition preserved."
+      ],
+      "candidate_csv_sha256": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen.json": "35496fdb6f4f57868efd04490f73ed720174a8de92bffcd7b216937fb3416486",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/candidate_records.csv": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/provenance.json": "4c0e398fe8a0d87e4e8dcdbd449e5dcf1edf2c220efc121dd5a60a8aab729d66",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/homology-audit.json": "4394028db99d3ff5bcf43aa942d8036b6b3c42dce7ab53d659d57aa7319c3ff7",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/raw/PMC12994016.xml": "b2fb1f07172f84d9353e12e5d909373532f75b8c90d7b01fa7080ccfccaf0333"
+      },
+      "range_reassessment": {
+        "source_id": "europepmc-PMC12994016",
+        "candidate_id": "plltn3d-001",
+        "inherited_absolute_status": "carry_forward_pass",
+        "substrate": "L-threonate",
+        "mean_km_uM": 6500.0,
+        "maximum_assayed_substrate_uM": 10000,
+        "smax_over_mean_km": 1.5384615384615385,
+        "threshold_multiple": 5,
+        "source_basis": "primary_table_footnote_explicit",
+        "source_location": "Original tbl1 bodyrow1 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table1 meanKm.",
+        "varied_substrate_range_status": "below_5x_mean_Km",
+        "suggested_quality_action": "hold_under_current_range_gate",
+        "cosubstrate_scope": {
+          "applicable": true,
+          "identity": "NADP+",
+          "review_scope": "Varied sugar-acid saturation only; no new fixed-NADP+ saturation decision in this screen."
+        },
+        "full_requalification_claimed": false,
+        "original_values_modified": false
+      }
+    },
+    {
+      "source_id": "europepmc-PMC12994016",
+      "candidate_id": "plltn3d-002",
+      "original_kcat_s_1": "8.15",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm rule not met: original source maximum 10000uM / meanKm 6090.0uM = 1.6420361247947455; Original tbl1 bodyrow3 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table1 meanKm.. Original label and historical disposition preserved."
+      ],
+      "candidate_csv_sha256": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen.json": "35496fdb6f4f57868efd04490f73ed720174a8de92bffcd7b216937fb3416486",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/candidate_records.csv": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/provenance.json": "4c0e398fe8a0d87e4e8dcdbd449e5dcf1edf2c220efc121dd5a60a8aab729d66",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/homology-audit.json": "4394028db99d3ff5bcf43aa942d8036b6b3c42dce7ab53d659d57aa7319c3ff7",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/raw/PMC12994016.xml": "b2fb1f07172f84d9353e12e5d909373532f75b8c90d7b01fa7080ccfccaf0333"
+      },
+      "range_reassessment": {
+        "source_id": "europepmc-PMC12994016",
+        "candidate_id": "plltn3d-002",
+        "inherited_absolute_status": "carry_forward_pass",
+        "substrate": "D-fuconate",
+        "mean_km_uM": 6090.0,
+        "maximum_assayed_substrate_uM": 10000,
+        "smax_over_mean_km": 1.6420361247947455,
+        "threshold_multiple": 5,
+        "source_basis": "primary_table_footnote_explicit",
+        "source_location": "Original tbl1 bodyrow3 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table1 meanKm.",
+        "varied_substrate_range_status": "below_5x_mean_Km",
+        "suggested_quality_action": "hold_under_current_range_gate",
+        "cosubstrate_scope": {
+          "applicable": true,
+          "identity": "NADP+",
+          "review_scope": "Varied sugar-acid saturation only; no new fixed-NADP+ saturation decision in this screen."
+        },
+        "full_requalification_claimed": false,
+        "original_values_modified": false
+      }
+    },
+    {
+      "source_id": "europepmc-PMC12994016",
+      "candidate_id": "plltn3d-003",
+      "original_kcat_s_1": "10.233333333333333",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm rule not met: original source maximum 10000uM / meanKm 9980.0uM = 1.002004008016032; Original tbl1 bodyrow4 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table1 meanKm.. Original label and historical disposition preserved."
+      ],
+      "candidate_csv_sha256": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen.json": "35496fdb6f4f57868efd04490f73ed720174a8de92bffcd7b216937fb3416486",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/candidate_records.csv": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/provenance.json": "4c0e398fe8a0d87e4e8dcdbd449e5dcf1edf2c220efc121dd5a60a8aab729d66",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/homology-audit.json": "4394028db99d3ff5bcf43aa942d8036b6b3c42dce7ab53d659d57aa7319c3ff7",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/raw/PMC12994016.xml": "b2fb1f07172f84d9353e12e5d909373532f75b8c90d7b01fa7080ccfccaf0333"
+      },
+      "range_reassessment": {
+        "source_id": "europepmc-PMC12994016",
+        "candidate_id": "plltn3d-003",
+        "inherited_absolute_status": "carry_forward_pass",
+        "substrate": "L-arabinonate",
+        "mean_km_uM": 9980.0,
+        "maximum_assayed_substrate_uM": 10000,
+        "smax_over_mean_km": 1.002004008016032,
+        "threshold_multiple": 5,
+        "source_basis": "primary_table_footnote_explicit",
+        "source_location": "Original tbl1 bodyrow4 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table1 meanKm.",
+        "varied_substrate_range_status": "below_5x_mean_Km",
+        "suggested_quality_action": "hold_under_current_range_gate",
+        "cosubstrate_scope": {
+          "applicable": true,
+          "identity": "NADP+",
+          "review_scope": "Varied sugar-acid saturation only; no new fixed-NADP+ saturation decision in this screen."
+        },
+        "full_requalification_claimed": false,
+        "original_values_modified": false
+      }
+    },
+    {
+      "source_id": "europepmc-PMC12994016",
+      "candidate_id": "plltn3d-005",
+      "original_kcat_s_1": "14.716666666666667",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm rule not met: original source maximum 10000uM / meanKm 50800.0uM = 0.1968503937007874; Original tbl1 bodyrow7 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table1 meanKm.. Original label and historical disposition preserved."
+      ],
+      "candidate_csv_sha256": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen.json": "35496fdb6f4f57868efd04490f73ed720174a8de92bffcd7b216937fb3416486",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/candidate_records.csv": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/provenance.json": "4c0e398fe8a0d87e4e8dcdbd449e5dcf1edf2c220efc121dd5a60a8aab729d66",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/homology-audit.json": "4394028db99d3ff5bcf43aa942d8036b6b3c42dce7ab53d659d57aa7319c3ff7",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/raw/PMC12994016.xml": "b2fb1f07172f84d9353e12e5d909373532f75b8c90d7b01fa7080ccfccaf0333"
+      },
+      "range_reassessment": {
+        "source_id": "europepmc-PMC12994016",
+        "candidate_id": "plltn3d-005",
+        "inherited_absolute_status": "carry_forward_pass",
+        "substrate": "D-galactonate",
+        "mean_km_uM": 50800.0,
+        "maximum_assayed_substrate_uM": 10000,
+        "smax_over_mean_km": 0.1968503937007874,
+        "threshold_multiple": 5,
+        "source_basis": "primary_table_footnote_explicit",
+        "source_location": "Original tbl1 bodyrow7 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table1 meanKm.",
+        "varied_substrate_range_status": "below_5x_mean_Km",
+        "suggested_quality_action": "hold_under_current_range_gate",
+        "cosubstrate_scope": {
+          "applicable": true,
+          "identity": "NADP+",
+          "review_scope": "Varied sugar-acid saturation only; no new fixed-NADP+ saturation decision in this screen."
+        },
+        "full_requalification_claimed": false,
+        "original_values_modified": false
+      }
+    },
+    {
+      "source_id": "europepmc-PMC12994016",
+      "candidate_id": "plltn3d-006",
+      "original_kcat_s_1": "0.12533333333333332",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm rule not met: original source maximum 10000uM / meanKm 6010.0uM = 1.663893510815308; Original tbl1 bodyrow8 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table1 meanKm.. Original label and historical disposition preserved."
+      ],
+      "candidate_csv_sha256": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen.json": "35496fdb6f4f57868efd04490f73ed720174a8de92bffcd7b216937fb3416486",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/candidate_records.csv": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/provenance.json": "4c0e398fe8a0d87e4e8dcdbd449e5dcf1edf2c220efc121dd5a60a8aab729d66",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/homology-audit.json": "4394028db99d3ff5bcf43aa942d8036b6b3c42dce7ab53d659d57aa7319c3ff7",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/raw/PMC12994016.xml": "b2fb1f07172f84d9353e12e5d909373532f75b8c90d7b01fa7080ccfccaf0333"
+      },
+      "range_reassessment": {
+        "source_id": "europepmc-PMC12994016",
+        "candidate_id": "plltn3d-006",
+        "inherited_absolute_status": "carry_forward_pass",
+        "substrate": "D-glycerate",
+        "mean_km_uM": 6010.0,
+        "maximum_assayed_substrate_uM": 10000,
+        "smax_over_mean_km": 1.663893510815308,
+        "threshold_multiple": 5,
+        "source_basis": "primary_table_footnote_explicit",
+        "source_location": "Original tbl1 bodyrow8 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table1 meanKm.",
+        "varied_substrate_range_status": "below_5x_mean_Km",
+        "suggested_quality_action": "hold_under_current_range_gate",
+        "cosubstrate_scope": {
+          "applicable": true,
+          "identity": "NADP+",
+          "review_scope": "Varied sugar-acid saturation only; no new fixed-NADP+ saturation decision in this screen."
+        },
+        "full_requalification_claimed": false,
+        "original_values_modified": false
+      }
+    },
+    {
+      "source_id": "europepmc-PMC12994016",
+      "candidate_id": "plltn3d-007",
+      "original_kcat_s_1": "0.0025",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm rule not met: original source maximum 10000uM / meanKm 6160.0uM = 1.6233766233766234; Original tbl4 bodyrow2 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table4 meanKm.. Original label and historical disposition preserved."
+      ],
+      "candidate_csv_sha256": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen.json": "35496fdb6f4f57868efd04490f73ed720174a8de92bffcd7b216937fb3416486",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/candidate_records.csv": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/provenance.json": "4c0e398fe8a0d87e4e8dcdbd449e5dcf1edf2c220efc121dd5a60a8aab729d66",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/homology-audit.json": "4394028db99d3ff5bcf43aa942d8036b6b3c42dce7ab53d659d57aa7319c3ff7",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/raw/PMC12994016.xml": "b2fb1f07172f84d9353e12e5d909373532f75b8c90d7b01fa7080ccfccaf0333"
+      },
+      "range_reassessment": {
+        "source_id": "europepmc-PMC12994016",
+        "candidate_id": "plltn3d-007",
+        "inherited_absolute_status": "carry_forward_pass",
+        "substrate": "L-threonate",
+        "mean_km_uM": 6160.0,
+        "maximum_assayed_substrate_uM": 10000,
+        "smax_over_mean_km": 1.6233766233766234,
+        "threshold_multiple": 5,
+        "source_basis": "primary_table_footnote_explicit",
+        "source_location": "Original tbl4 bodyrow2 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table4 meanKm.",
+        "varied_substrate_range_status": "below_5x_mean_Km",
+        "suggested_quality_action": "hold_under_current_range_gate",
+        "cosubstrate_scope": {
+          "applicable": true,
+          "identity": "NADP+",
+          "review_scope": "Varied sugar-acid saturation only; no new fixed-NADP+ saturation decision in this screen."
+        },
+        "full_requalification_claimed": false,
+        "original_values_modified": false
+      }
+    },
+    {
+      "source_id": "europepmc-PMC12994016",
+      "candidate_id": "plltn3d-008",
+      "original_kcat_s_1": "3.3333333333333335",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm rule not met: original source maximum 10000uM / meanKm 6360.0uM = 1.5723270440251573; Original tbl4 bodyrow3 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table4 meanKm.. Original label and historical disposition preserved."
+      ],
+      "candidate_csv_sha256": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen.json": "35496fdb6f4f57868efd04490f73ed720174a8de92bffcd7b216937fb3416486",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/candidate_records.csv": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/provenance.json": "4c0e398fe8a0d87e4e8dcdbd449e5dcf1edf2c220efc121dd5a60a8aab729d66",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/homology-audit.json": "4394028db99d3ff5bcf43aa942d8036b6b3c42dce7ab53d659d57aa7319c3ff7",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/raw/PMC12994016.xml": "b2fb1f07172f84d9353e12e5d909373532f75b8c90d7b01fa7080ccfccaf0333"
+      },
+      "range_reassessment": {
+        "source_id": "europepmc-PMC12994016",
+        "candidate_id": "plltn3d-008",
+        "inherited_absolute_status": "carry_forward_pass",
+        "substrate": "L-threonate",
+        "mean_km_uM": 6360.0,
+        "maximum_assayed_substrate_uM": 10000,
+        "smax_over_mean_km": 1.5723270440251573,
+        "threshold_multiple": 5,
+        "source_basis": "primary_table_footnote_explicit",
+        "source_location": "Original tbl4 bodyrow3 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table4 meanKm.",
+        "varied_substrate_range_status": "below_5x_mean_Km",
+        "suggested_quality_action": "hold_under_current_range_gate",
+        "cosubstrate_scope": {
+          "applicable": true,
+          "identity": "NADP+",
+          "review_scope": "Varied sugar-acid saturation only; no new fixed-NADP+ saturation decision in this screen."
+        },
+        "full_requalification_claimed": false,
+        "original_values_modified": false
+      }
+    },
+    {
+      "source_id": "europepmc-PMC12994016",
+      "candidate_id": "plltn3d-009",
+      "original_kcat_s_1": "4.483333333333333",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm rule not met: original source maximum 10000uM / meanKm 12300.0uM = 0.8130081300813008; Original tbl4 bodyrow7 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table4 meanKm.. Original label and historical disposition preserved."
+      ],
+      "candidate_csv_sha256": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen.json": "35496fdb6f4f57868efd04490f73ed720174a8de92bffcd7b216937fb3416486",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/candidate_records.csv": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/provenance.json": "4c0e398fe8a0d87e4e8dcdbd449e5dcf1edf2c220efc121dd5a60a8aab729d66",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/homology-audit.json": "4394028db99d3ff5bcf43aa942d8036b6b3c42dce7ab53d659d57aa7319c3ff7",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/raw/PMC12994016.xml": "b2fb1f07172f84d9353e12e5d909373532f75b8c90d7b01fa7080ccfccaf0333"
+      },
+      "range_reassessment": {
+        "source_id": "europepmc-PMC12994016",
+        "candidate_id": "plltn3d-009",
+        "inherited_absolute_status": "carry_forward_pass",
+        "substrate": "L-threonate",
+        "mean_km_uM": 12300.0,
+        "maximum_assayed_substrate_uM": 10000,
+        "smax_over_mean_km": 0.8130081300813008,
+        "threshold_multiple": 5,
+        "source_basis": "primary_table_footnote_explicit",
+        "source_location": "Original tbl4 bodyrow7 footnotea: eight concentrations1-10mM(a) or10-100mM(c). Table4 meanKm.",
+        "varied_substrate_range_status": "below_5x_mean_Km",
+        "suggested_quality_action": "hold_under_current_range_gate",
+        "cosubstrate_scope": {
+          "applicable": true,
+          "identity": "NADP+",
+          "review_scope": "Varied sugar-acid saturation only; no new fixed-NADP+ saturation decision in this screen."
+        },
+        "full_requalification_claimed": false,
+        "original_values_modified": false
+      }
+    },
+    {
+      "source_id": "europepmc-PMC12994016",
+      "candidate_id": "plltn3d-010",
+      "original_kcat_s_1": "8.55",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm rule not met: original source maximum 100000uM / meanKm 125000.0uM = 0.8; Original tbl4 bodyrow9 footnotec: eight concentrations1-10mM(a) or10-100mM(c). Table4 meanKm.. Original label and historical disposition preserved."
+      ],
+      "candidate_csv_sha256": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen.json": "35496fdb6f4f57868efd04490f73ed720174a8de92bffcd7b216937fb3416486",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/candidate_records.csv": "4b98e7f812ddcb943e3970c7a18972f4f71e3e5cf12e077d4147be5c267d431c",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/provenance.json": "4c0e398fe8a0d87e4e8dcdbd449e5dcf1edf2c220efc121dd5a60a8aab729d66",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/homology-audit.json": "4394028db99d3ff5bcf43aa942d8036b6b3c42dce7ab53d659d57aa7319c3ff7",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12994016/raw/PMC12994016.xml": "b2fb1f07172f84d9353e12e5d909373532f75b8c90d7b01fa7080ccfccaf0333"
+      },
+      "range_reassessment": {
+        "source_id": "europepmc-PMC12994016",
+        "candidate_id": "plltn3d-010",
+        "inherited_absolute_status": "carry_forward_pass",
+        "substrate": "L-threonate",
+        "mean_km_uM": 125000.0,
+        "maximum_assayed_substrate_uM": 100000,
+        "smax_over_mean_km": 0.8,
+        "threshold_multiple": 5,
+        "source_basis": "primary_table_footnote_explicit",
+        "source_location": "Original tbl4 bodyrow9 footnotec: eight concentrations1-10mM(a) or10-100mM(c). Table4 meanKm.",
+        "varied_substrate_range_status": "below_5x_mean_Km",
+        "suggested_quality_action": "hold_under_current_range_gate",
+        "cosubstrate_scope": {
+          "applicable": true,
+          "identity": "NADP+",
+          "review_scope": "Varied sugar-acid saturation only; no new fixed-NADP+ saturation decision in this screen."
+        },
+        "full_requalification_claimed": false,
+        "original_values_modified": false
+      }
+    },
+    {
+      "source_id": "zenodo-14055918",
+      "candidate_id": "lrrk2-002",
+      "original_kcat_s_1": "0.0023333333333333335",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current maximum>=5meanKm rule not met: original source maximum 5000uM / meanKm 1036.0uM = 4.826254826254826; Original ExperimentalMethods steady-stateGTPase:explicit0,25,75,150,250,500,1000,2000,3000,5000uM GTP;Table1 meanKm.. Original label and historical disposition preserved."
+      ],
+      "candidate_csv_sha256": "d4cbad7bd78d21b14e2bf9bb3b7e6b2ddf26ff22b9e854a8b3ee41572638a759",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen.json": "35496fdb6f4f57868efd04490f73ed720174a8de92bffcd7b216937fb3416486",
+        "artifacts/external/temporal-absolute-kinetics/zenodo-14055918/candidate_records.csv": "d4cbad7bd78d21b14e2bf9bb3b7e6b2ddf26ff22b9e854a8b3ee41572638a759",
+        "artifacts/external/temporal-absolute-kinetics/zenodo-14055918/provenance.json": "0bfc3dfba587e180ec17a0688c9bd65172172377df7d48a00e4b44f32465a38f",
+        "artifacts/external/temporal-absolute-kinetics/zenodo-14055918/homology-audit.json": "bad663c2f97da0e6e3f714459e3755f11ae1010d7e19cd4fe2bc82b13422e6bc",
+        "artifacts/external/temporal-absolute-kinetics/zenodo-14055918/raw/PMC11658767-fullText.xml": "00705cc400926b1e18ab26e96663e00daa6f07fd426d8470447c98a8255ac592"
+      },
+      "range_reassessment": {
+        "source_id": "zenodo-14055918",
+        "candidate_id": "lrrk2-002",
+        "inherited_absolute_status": "carry_forward_pass",
+        "substrate": "GTP",
+        "mean_km_uM": 1036.0,
+        "maximum_assayed_substrate_uM": 5000,
+        "smax_over_mean_km": 4.826254826254826,
+        "threshold_multiple": 5,
+        "source_basis": "primary_Methods_explicit",
+        "source_location": "Original ExperimentalMethods steady-stateGTPase:explicit0,25,75,150,250,500,1000,2000,3000,5000uM GTP;Table1 meanKm.",
+        "varied_substrate_range_status": "below_5x_mean_Km",
+        "suggested_quality_action": "hold_under_current_range_gate",
+        "cosubstrate_scope": {
+          "applicable": false,
+          "condition_note": "ATP is a preincubation condition here; not reinterpreted as a concurrentGTPase cosubstrate."
+        },
+        "full_requalification_claimed": false,
+        "original_values_modified": false
+      }
+    }
+  ],
+  "predictions_permitted": false
+}

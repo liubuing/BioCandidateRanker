@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "purpose": "Administrative directory roles only; never changes row admission or source exclusions.",
+  "auxiliary_directories": [
+    "campaign-audit-20261005", "campaign-audit-complete-20261005", "campaign-detail-20261005",
+    "ccd-prescreen-20261003", "discovery-20260929", "discovery-20261003",
+    "esterase-prescreen-20261003", "estsit01-curation-20261003", "evidence-sprint-20261003",
+    "fccgt-followup-20261005", "public-batch-20261004", "public-batch2-20261004",
+    "reference-homology", "sabath-verification-20261004", "source-review-20261004",
+    "source-review-20261005", "targeted-curation-20261004", "targeted-followup-20261004"
+  ],
+  "evidence": [
+    "docs/POOL_QUALITY_REGISTER_20261005_CN.md",
+    "docs/TARGETED_CURATION_20261004_CN.md",
+    "docs/TARGETED_FOLLOWUP_20261004_CN.md",
+    "docs/RANKING_CANDIDATES_REVIEW_20261006_CN.md"
+  ]
+}

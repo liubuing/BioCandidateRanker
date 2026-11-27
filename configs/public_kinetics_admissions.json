@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-11-23",
+  "global_readiness_audit": "artifacts/external/temporal-global-family-audit-20261123-batch56-ddr1/readiness-audit.json",
+  "global_readiness_audit_sha256": "a751846daa36439c9c375c963baa00e3422d6a8a0ebed8ea343d4b420b8024f0",
+  "predictions_permitted": false,
+  "records": [
+    {
+      "source_id": "strenda-HYQ0CA",
+      "candidate_id": "nat16-WT-table1-histidine-mean3",
+      "article_doi": "10.1038/s41467-025-61145-x",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "36.5",
+      "candidate_csv_sha256": "58a6e546c66b9c04da4556eb4c0f7aca331c2520fbd05285ff3831412c73d64b",
+      "source_audit_sha256": "a82c88992706320d054adfd6900cc80d2d355d88634c536aa2a01567b5a81dd5"
+    },
+    {
+      "source_id": "strenda-ZenA-2024",
+      "candidate_id": "zena-FZ8UUR",
+      "article_doi": "10.1021/acscatal.4c00271",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "2.924",
+      "candidate_csv_sha256": "4b433f25573b28bdedd74a00900e440db920cc4be12fca1a6e791ab1a40b6471",
+      "source_audit_sha256": "8ec6fc4dc575e7ec799dde8ba53ece1f8715288d10478ea0c9316dda398b888d"
+    },
+    {
+      "source_id": "strenda-ZenA-2024",
+      "candidate_id": "zena-EV7C7Q",
+      "article_doi": "10.1021/acscatal.4c00271",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "1.23",
+      "candidate_csv_sha256": "4b433f25573b28bdedd74a00900e440db920cc4be12fca1a6e791ab1a40b6471",
+      "source_audit_sha256": "8ec6fc4dc575e7ec799dde8ba53ece1f8715288d10478ea0c9316dda398b888d"
+    },
+    {
+      "source_id": "strenda-ZenA-2024",
+      "candidate_id": "zena-MENAFG",
+      "article_doi": "10.1021/acscatal.4c00271",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "2.156",
+      "candidate_csv_sha256": "4b433f25573b28bdedd74a00900e440db920cc4be12fca1a6e791ab1a40b6471",
+      "source_audit_sha256": "8ec6fc4dc575e7ec799dde8ba53ece1f8715288d10478ea0c9316dda398b888d"
+    },
+    {
+      "source_id": "strenda-ZenA-2024",
+      "candidate_id": "zena-06PWMQ",
+      "article_doi": "10.1021/acscatal.4c00271",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "1.972",
+      "candidate_csv_sha256": "4b433f25573b28bdedd74a00900e440db920cc4be12fca1a6e791ab1a40b6471",
+      "source_audit_sha256": "8ec6fc4dc575e7ec799dde8ba53ece1f8715288d10478ea0c9316dda398b888d"
+    },
+    {
+      "source_id": "strenda-ZenA-2024",
+      "candidate_id": "zena-OIAVKX",
+      "article_doi": "10.1021/acscatal.4c00271",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.712",
+      "candidate_csv_sha256": "4b433f25573b28bdedd74a00900e440db920cc4be12fca1a6e791ab1a40b6471",
+      "source_audit_sha256": "8ec6fc4dc575e7ec799dde8ba53ece1f8715288d10478ea0c9316dda398b888d"
+    },
+    {
+      "source_id": "strenda-ZenA-2024",
+      "candidate_id": "zena-RNCAIZ",
+      "article_doi": "10.1021/acscatal.4c00271",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.169",
+      "candidate_csv_sha256": "4b433f25573b28bdedd74a00900e440db920cc4be12fca1a6e791ab1a40b6471",
+      "source_audit_sha256": "8ec6fc4dc575e7ec799dde8ba53ece1f8715288d10478ea0c9316dda398b888d"
+    },
+    {
+      "source_id": "strenda-ZenA-2024",
+      "candidate_id": "zena-SUPESX",
+      "article_doi": "10.1021/acscatal.4c00271",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.003",
+      "candidate_csv_sha256": "4b433f25573b28bdedd74a00900e440db920cc4be12fca1a6e791ab1a40b6471",
+      "source_audit_sha256": "8ec6fc4dc575e7ec799dde8ba53ece1f8715288d10478ea0c9316dda398b888d"
+    },
+    {
+      "source_id": "strenda-V4LL20",
+      "candidate_id": "ehdhodh-V4LL20-DHO",
+      "article_doi": "10.3389/fmicb.2023.1266972",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "23",
+      "candidate_csv_sha256": "53ee170780dd35b96ccfc0b89a62b6b716ccf7c6bb70496fe73f6df0abdb38cc",
+      "source_audit_sha256": "64ec64850c6e45418072478b1543508b2907a775f7fd8fc5d3f9741111cab0f0"
+    },
+    {
+      "source_id": "europepmc-PMC12243196",
+      "candidate_id": "gh2-SdGH2_14-table3",
+      "article_doi": "10.1186/s13068-025-02669-8",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.02",
+      "candidate_csv_sha256": "55069c2b75d40723839aa2270554a2430073192bc70068a65792c11eb4f137c7",
+      "source_audit_sha256": "2ba1867412d7767d4358826b4127f04c73176e96e873b0ff17cead7958985b45"
+    },
+    {
+      "source_id": "europepmc-PMC12727532",
+      "candidate_id": "metallo-7-4mu-pa",
+      "article_doi": "10.1038/s41586-025-09746-w",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.0028",
+      "candidate_csv_sha256": "9429610e924de8387deb9b0944eb28acdee468ba03aa56a76f31d326becbbac9",
+      "source_audit_sha256": "2e4428cf36fbc311b63571177ce2d28cd5190230781e4426cf82ce0ec60af536"
+    },
+    {
+      "source_id": "europepmc-PMC12727532",
+      "candidate_id": "metallo-16-4mu-pa",
+      "article_doi": "10.1038/s41586-025-09746-w",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.17",
+      "candidate_csv_sha256": "9429610e924de8387deb9b0944eb28acdee468ba03aa56a76f31d326becbbac9",
+      "source_audit_sha256": "2e4428cf36fbc311b63571177ce2d28cd5190230781e4426cf82ce0ec60af536"
+    },
+    {
+      "source_id": "europepmc-PMC12727513",
+      "candidate_id": "riff-2-rac-methodol",
+      "article_doi": "10.1038/s41586-025-09747-9",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "1.6e-05",
+      "candidate_csv_sha256": "2a4b54c59caef76064e64fe19f2610d646fcc175ca3d6742a3ea476df12ce02d",
+      "source_audit_sha256": "c1d1e8b7b873433e1b557672cccb9d0c45cbe5db093f686883e294ceef9267a2"
+    },
+    {
+      "source_id": "europepmc-PMC12727513",
+      "candidate_id": "riff-12-rac-methodol",
+      "article_doi": "10.1038/s41586-025-09747-9",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.00012",
+      "candidate_csv_sha256": "2a4b54c59caef76064e64fe19f2610d646fcc175ca3d6742a3ea476df12ce02d",
+      "source_audit_sha256": "c1d1e8b7b873433e1b557672cccb9d0c45cbe5db093f686883e294ceef9267a2"
+    },
+    {
+      "source_id": "europepmc-PMC12727513",
+      "candidate_id": "riff-26-rac-methodol",
+      "article_doi": "10.1038/s41586-025-09747-9",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.0011",
+      "candidate_csv_sha256": "2a4b54c59caef76064e64fe19f2610d646fcc175ca3d6742a3ea476df12ce02d",
+      "source_audit_sha256": "c1d1e8b7b873433e1b557672cccb9d0c45cbe5db093f686883e294ceef9267a2"
+    },
+    {
+      "source_id": "europepmc-PMC12727513",
+      "candidate_id": "riff-29-rac-methodol",
+      "article_doi": "10.1038/s41586-025-09747-9",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.031",
+      "candidate_csv_sha256": "2a4b54c59caef76064e64fe19f2610d646fcc175ca3d6742a3ea476df12ce02d",
+      "source_audit_sha256": "c1d1e8b7b873433e1b557672cccb9d0c45cbe5db093f686883e294ceef9267a2"
+    },
+    {
+      "source_id": "europepmc-PMC12727513",
+      "candidate_id": "riff-34-rac-methodol",
+      "article_doi": "10.1038/s41586-025-09747-9",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.0023",
+      "candidate_csv_sha256": "2a4b54c59caef76064e64fe19f2610d646fcc175ca3d6742a3ea476df12ce02d",
+      "source_audit_sha256": "c1d1e8b7b873433e1b557672cccb9d0c45cbe5db093f686883e294ceef9267a2"
+    },
+    {
+      "source_id": "europepmc-PMC12727513",
+      "candidate_id": "riff-29-N178A-rac-methodol",
+      "article_doi": "10.1038/s41586-025-09747-9",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.00096",
+      "candidate_csv_sha256": "2a4b54c59caef76064e64fe19f2610d646fcc175ca3d6742a3ea476df12ce02d",
+      "source_audit_sha256": "c1d1e8b7b873433e1b557672cccb9d0c45cbe5db093f686883e294ceef9267a2"
+    },
+    {
+      "source_id": "europepmc-PMC12727513",
+      "candidate_id": "riff-32-Y99F-rac-methodol",
+      "article_doi": "10.1038/s41586-025-09747-9",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.00078",
+      "candidate_csv_sha256": "2a4b54c59caef76064e64fe19f2610d646fcc175ca3d6742a3ea476df12ce02d",
+      "source_audit_sha256": "c1d1e8b7b873433e1b557672cccb9d0c45cbe5db093f686883e294ceef9267a2"
+    },
+    {
+      "source_id": "europepmc-PMC12680351",
+      "candidate_id": "nags-table1-01",
+      "article_doi": "10.1371/journal.pbio.3003514",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "24.67",
+      "candidate_csv_sha256": "5b4d47471c9aeabcb71f0b5d330d64e73a8339a104503387fa5f76ffbb8c69ed",
+      "source_audit_sha256": "9abcd70f2b44c5c0aba3aacae6d78e914d483fae8a8db3eb76183a0067f975ba"
+    },
+    {
+      "source_id": "europepmc-PMC12680351",
+      "candidate_id": "nags-table1-02",
+      "article_doi": "10.1371/journal.pbio.3003514",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.9",
+      "candidate_csv_sha256": "5b4d47471c9aeabcb71f0b5d330d64e73a8339a104503387fa5f76ffbb8c69ed",
+      "source_audit_sha256": "9abcd70f2b44c5c0aba3aacae6d78e914d483fae8a8db3eb76183a0067f975ba"
+    },
+    {
+      "source_id": "europepmc-PMC12680351",
+      "candidate_id": "nags-table1-04",
+      "article_doi": "10.1371/journal.pbio.3003514",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "2.7",
+      "candidate_csv_sha256": "5b4d47471c9aeabcb71f0b5d330d64e73a8339a104503387fa5f76ffbb8c69ed",
+      "source_audit_sha256": "9abcd70f2b44c5c0aba3aacae6d78e914d483fae8a8db3eb76183a0067f975ba"
+    },
+    {
+      "source_id": "europepmc-PMC12680351",
+      "candidate_id": "nags-table1-06",
+      "article_doi": "10.1371/journal.pbio.3003514",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.78",
+      "candidate_csv_sha256": "5b4d47471c9aeabcb71f0b5d330d64e73a8339a104503387fa5f76ffbb8c69ed",
+      "source_audit_sha256": "9abcd70f2b44c5c0aba3aacae6d78e914d483fae8a8db3eb76183a0067f975ba"
+    },
+    {
+      "source_id": "europepmc-PMC12632266",
+      "candidate_id": "lgu-LguE-kdpg-table1",
+      "article_doi": "10.1128/jb.00115-24",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "24.3",
+      "candidate_csv_sha256": "315ae29e053921722485d9511a215ae3521fb3afbeb98c19bd4e6bc893a163df",
+      "source_audit_sha256": "5badd59d05ea5410079c0c592daeb5ac6e509de1a63104f43b7f1d0fe287f9fb"
+    },
+    {
+      "source_id": "europepmc-PMC12328707",
+      "candidate_id": "d2hdh-table2-3",
+      "article_doi": "10.1038/s42003-025-08587-7",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "1.3833333333333333",
+      "candidate_csv_sha256": "7c131e32ff6e9127c8415a9c5afe762fc8f799a5bc77f83c47748e8be3b20b22",
+      "source_audit_sha256": "51da8daa7c22795344fbd189c398eb4c06b7a464694bb1f727a485a593c2f85f"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-D122N-C4",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "1.74",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-D122N-C6",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "2.6",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-D122N-C8",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "4.45",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-D122N-C10",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "3.19",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-Y223F-C6",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "5.01",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-A157G-C8",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "7.97",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-A157G-C10",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "3.62",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-A157S-C6",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "2.58",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-A157S-C8",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "4.44",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-A157S-C10",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "3.03",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-I237M-C6",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.95",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-I237M-C8",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "1.64",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-I237M-C10",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "1.1",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-G156P-C8",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "1.44",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11423328",
+      "candidate_id": "gcl-G156P-C10",
+      "article_doi": "10.1021/jacsau.4c00404",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.73",
+      "candidate_csv_sha256": "f53b1ab03f7598631722b8667935f1fef56cf07505c5908288a83faafd5b7f1a",
+      "source_audit_sha256": "4adf687c2e3d2d428cebf99a813aa32ee5d055b1a7a55567d4b6526448464e01"
+    },
+    {
+      "source_id": "europepmc-PMC11139964",
+      "candidate_id": "psp-WT-L-OPS-2024-05-30",
+      "article_doi": "10.1038/s41598-024-63164-y",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "38.0",
+      "candidate_csv_sha256": "0858c09903ea0dbb791254bb73cf54268e71aaaaa6da1a6795d918e00cb027ec",
+      "source_audit_sha256": "f95e4ce0279914f9f7cf982dfccbd70cf2e2e53c8797c532531b6b78371c6ccd"
+    },
+    {
+      "source_id": "europepmc-PMC11139964",
+      "candidate_id": "psp-N133S-L-OPS-2024-05-30",
+      "article_doi": "10.1038/s41598-024-63164-y",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "28.0",
+      "candidate_csv_sha256": "0858c09903ea0dbb791254bb73cf54268e71aaaaa6da1a6795d918e00cb027ec",
+      "source_audit_sha256": "f95e4ce0279914f9f7cf982dfccbd70cf2e2e53c8797c532531b6b78371c6ccd"
+    },
+    {
+      "source_id": "europepmc-PMC12443467",
+      "candidate_id": "psp-R27S-L-OPS-2025-07-18",
+      "article_doi": "10.1111/febs.70169",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "39.0",
+      "candidate_csv_sha256": "e9eed75f8715b964c13d17cb0c0ddeff56525c4dd2e8c16d7799d41a1625bd61",
+      "source_audit_sha256": "cf342d8f5feb2a8509343300a018d2e26bfb1007bae2dfcfc3be92e26c04f9ba"
+    },
+    {
+      "source_id": "europepmc-PMC12443467",
+      "candidate_id": "psp-D32G-L-OPS-2025-07-18",
+      "article_doi": "10.1111/febs.70169",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "2.3",
+      "candidate_csv_sha256": "e9eed75f8715b964c13d17cb0c0ddeff56525c4dd2e8c16d7799d41a1625bd61",
+      "source_audit_sha256": "cf342d8f5feb2a8509343300a018d2e26bfb1007bae2dfcfc3be92e26c04f9ba"
+    },
+    {
+      "source_id": "europepmc-PMC12443467",
+      "candidate_id": "psp-R27S-D32G-L-OPS-2025-07-18",
+      "article_doi": "10.1111/febs.70169",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "2.2",
+      "candidate_csv_sha256": "e9eed75f8715b964c13d17cb0c0ddeff56525c4dd2e8c16d7799d41a1625bd61",
+      "source_audit_sha256": "cf342d8f5feb2a8509343300a018d2e26bfb1007bae2dfcfc3be92e26c04f9ba"
+    },
+    {
+      "source_id": "europepmc-PMC11847488",
+      "candidate_id": "hhht-table4-row2",
+      "article_doi": "10.7717/peerj.19037",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "3.4",
+      "candidate_csv_sha256": "2b9827d73f253366374bb6a2dec0eb46fed3df6745882ac31d424082cc6281ad",
+      "source_audit_sha256": "85b6786035d17fb8d199f87f75c248254fa5521c4f4ce01f0b3720d73e551f26"
+    },
+    {
+      "source_id": "europepmc-PMC11847488",
+      "candidate_id": "hhht-table4-row3",
+      "article_doi": "10.7717/peerj.19037",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "6.0",
+      "candidate_csv_sha256": "2b9827d73f253366374bb6a2dec0eb46fed3df6745882ac31d424082cc6281ad",
+      "source_audit_sha256": "85b6786035d17fb8d199f87f75c248254fa5521c4f4ce01f0b3720d73e551f26"
+    },
+    {
+      "source_id": "europepmc-PMC11847488",
+      "candidate_id": "hhht-table4-row5",
+      "article_doi": "10.7717/peerj.19037",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "1.3",
+      "candidate_csv_sha256": "2b9827d73f253366374bb6a2dec0eb46fed3df6745882ac31d424082cc6281ad",
+      "source_audit_sha256": "85b6786035d17fb8d199f87f75c248254fa5521c4f4ce01f0b3720d73e551f26"
+    },
+    {
+      "source_id": "europepmc-PMC11838529",
+      "candidate_id": "kable2.5-edtable1-pH6.5",
+      "article_doi": "10.1101/2025.01.30.635804",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "36",
+      "candidate_csv_sha256": "c560db59fa23dd5ec69aa3feeb29fb1a4778f84fd98fec80db8db1b5e0475fcd",
+      "source_audit_sha256": "e54000c7c294415305e3d0224e2e5539edf25199a407736a5b543410bf432c47"
+    },
+    {
+      "source_id": "europepmc-PMC12720421",
+      "candidate_id": "aline4-table3-pnp-butyrate",
+      "article_doi": "10.1002/pro.70402",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "15.0",
+      "candidate_csv_sha256": "9e7faba0f72ff12b44f744270f192839f1d201327ca46fc61ed812014e00a654",
+      "source_audit_sha256": "dc4ea4722177ee9f83fa4b17e3afd34dff03d432c2bb0e6567ff51b0b78b91bb"
+    },
+    {
+      "source_id": "europepmc-PMC13396203",
+      "candidate_id": "r75esta-table3-pnp-c8",
+      "article_doi": "10.3389/fmicb.2026.1870101",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "10.57",
+      "candidate_csv_sha256": "00fe4f8e633fe2e18ef5597ff41e34d9821bef8de31f8537de9c48e8cc9fc607",
+      "source_audit_sha256": "b34b6a2cb4353dddb93cdd293fe8912eb3bfd4a8e1829d61443356cb8c57d829"
+    },
+    {
+      "source_id": "europepmc-PMC13131597",
+      "candidate_id": "desB-Figure4H-4MUP",
+      "article_doi": "10.64898/2026.04.23.720277",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.00038",
+      "candidate_csv_sha256": "0a200c6c69ddc32d5cf6af71c5a1f06a64eff8efc3d953fd708a72f60cd19dbd",
+      "source_audit_sha256": "1df378f442e49710cbeb2428edf1314844920c47de078e2ddab9c43eb6605c78"
+    },
+    {
+      "source_id": "europepmc-PMC13131597",
+      "candidate_id": "desB-Figure4I-DiFMUP",
+      "article_doi": "10.64898/2026.04.23.720277",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.0004",
+      "candidate_csv_sha256": "0a200c6c69ddc32d5cf6af71c5a1f06a64eff8efc3d953fd708a72f60cd19dbd",
+      "source_audit_sha256": "1df378f442e49710cbeb2428edf1314844920c47de078e2ddab9c43eb6605c78"
+    },
+    {
+      "source_id": "edmond-S0HJ48-construct-requalified-20261121",
+      "candidate_id": "cs-edmond-017",
+      "article_doi": "10.1038/s41467-024-54408-6",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "41.1",
+      "candidate_csv_sha256": "5cb3c67cb9f2620d78e00075dcf0c063e310107c2a573ba52e2403b090b45800",
+      "source_audit_sha256": "5c7900a1cba6297123059bd91e1eb96bd535d3144aaed0d62f35e282bbc19af5"
+    },
+    {
+      "source_id": "edmond-S0HJ48-construct-requalified-20261121",
+      "candidate_id": "cs-edmond-019",
+      "article_doi": "10.1038/s41467-024-54408-6",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "41.8",
+      "candidate_csv_sha256": "5cb3c67cb9f2620d78e00075dcf0c063e310107c2a573ba52e2403b090b45800",
+      "source_audit_sha256": "5c7900a1cba6297123059bd91e1eb96bd535d3144aaed0d62f35e282bbc19af5"
+    },
+    {
+      "source_id": "europepmc-PMC13170813",
+      "candidate_id": "HvACT-2HS1-Table1-agmatine",
+      "article_doi": "10.5511/plantbiotechnology.25.1209a",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "67",
+      "candidate_csv_sha256": "c7b16ed0978a20218854ee2867dda834efbeecb29efc2f2998500278f5021b26",
+      "source_audit_sha256": "62cff9ba86e06df93eb797b5de08cea109349954ac405ef531452c97a0cc048e"
+    },
+    {
+      "source_id": "europepmc-PMC13170813",
+      "candidate_id": "HvACT-2HS1-Table2-agmatine",
+      "article_doi": "10.5511/plantbiotechnology.25.1209a",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "8.7",
+      "candidate_csv_sha256": "c7b16ed0978a20218854ee2867dda834efbeecb29efc2f2998500278f5021b26",
+      "source_audit_sha256": "62cff9ba86e06df93eb797b5de08cea109349954ac405ef531452c97a0cc048e"
+    },
+    {
+      "source_id": "europepmc-PMC12631010",
+      "candidate_id": "5THNAT-Figure4-compound3-varied",
+      "article_doi": "10.1002/cbic.202400439",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "2.2",
+      "candidate_csv_sha256": "2b20f9e202737229f02b84090c4abc2f202011935a4968324ea15fc466852a23",
+      "source_audit_sha256": "36454df2d187d07f62bad06b73a7ed74ebfa7cf2db9469bc859534ca03d64ab1"
+    },
+    {
+      "source_id": "europepmc-PMC11795597",
+      "candidate_id": "ThdF-Table1-FAD-varied",
+      "article_doi": "10.1016/j.jbc.2024.108128",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.21",
+      "candidate_csv_sha256": "d0802f1b0c7be839ee9e69d83dc5528bdec55eb0bc499538564ca4441add9708",
+      "source_audit_sha256": "96eba1371399639bdd1ee9872cf88bd9b974a8642ca640490d4336b657ea08be"
+    },
+    {
+      "source_id": "europepmc-PMC11968277",
+      "candidate_id": "SftG-Table1-PNPSQ-2025",
+      "article_doi": "10.1016/j.jbc.2025.108320",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "78.8",
+      "candidate_csv_sha256": "b2282ba0d7fbf819fbd2404439528f2f874d68084cc9eea5941c96a3aa240192",
+      "source_audit_sha256": "94f57b9bf6e50979d0518e8b0936def1d395ca5a61448674274f77e65fc9de63"
+    },
+    {
+      "source_id": "europepmc-PMC12629418",
+      "candidate_id": "DDR2-Y740C-Table1-ATP-varied",
+      "article_doi": "10.1371/journal.pone.0336895",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.6583333333333333",
+      "candidate_csv_sha256": "0bd81dc3b918d016b84b79236c2a2c87a0471055dca74eb064df019544331ecc",
+      "source_audit_sha256": "c3ff53e01774cc1e75aeb45d3a088f1cedcea67bd582a1629df6c31b41650018"
+    },
+    {
+      "source_id": "europepmc-PMC12629418-DDR1-remeasurement-20261123",
+      "candidate_id": "DDR1-WT-FP-Table1-ATP-varied",
+      "article_doi": "10.1371/journal.pone.0336895",
+      "absolute_status": "carry_forward_pass",
+      "absolute_reasons": [],
+      "original_kcat_s_1": "0.35500000000000004",
+      "candidate_csv_sha256": "b875d2893f4f413c8f5009bc8734aaf10860929214ddfa669bf4f1a24590ad4b",
+      "source_audit_sha256": "3e091cbf2441436ff21acaa188c300511a02bad3c7c48979d5d6815bd1942472"
+    }
+  ],
+  "current": {
+    "records": 147,
+    "global_families": 46,
+    "unique_substrates": 57
+  },
+  "previous_journal_snapshot": "artifacts/external/public-database-pilot-20261118/admission-journal-snapshots/81b7e04b938f1997b319ffbf88997e843c0449b89f2459dd4e4d566a4f7397e6.json",
+  "quality_review_journals": [
+    "configs/public_kinetics_quality_reviews.json",
+    "configs/public_kinetics_quality_reviews_20261121_ranges.json",
+    "configs/public_kinetics_quality_reviews_20261121_requalification.json",
+    "configs/public_kinetics_quality_reviews_20261121_final_inherited.json"
+  ],
+  "quality_review_journal_sha256": {
+    "configs/public_kinetics_quality_reviews.json": "281ee5c53072feead0ca3ccb14f119d9a6ab522fc183d201a0a08b22707d2958",
+    "configs/public_kinetics_quality_reviews_20261121_ranges.json": "6f136a2c4ebc920f58d2d031df277c34d8a0b4d1bb06ea031d0b24106941d689",
+    "configs/public_kinetics_quality_reviews_20261121_requalification.json": "f55ba85ed1f4db625a5281a7d20f3c4002c07443334510c63aaf724270f2952d",
+    "configs/public_kinetics_quality_reviews_20261121_final_inherited.json": "c7c4c64ebfde2cd3e1fa649888910cce6eba2826ebb6c17ecbe070899622c2bb"
+  }
+}

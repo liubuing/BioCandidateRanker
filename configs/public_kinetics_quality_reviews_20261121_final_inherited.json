@@ -1,0 +1,719 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-21",
+  "scope": "Last inherited source scopes:12 numerical range failures, actual-chain/consumed-cosubstrate/unknownrange holds,12 current-review-incomplete metadata-only rows, and1 paired-axis duplicate. Evidence gaps are pending, not asserted biological failures; all original source values and historical dispositions preserved.",
+  "records": [
+    {
+      "source_id": "biostudies-S-EPMC12645435",
+      "candidate_id": "ndt-001",
+      "original_kcat_s_1": "6.91",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current5Km gate fails using original SI actualdonor/UricA series and reportedKm. For005 actual variedUricA vsfixed dAdo also conflicts with original variable-substrate label; neither role nor numbers corrected."
+      ],
+      "candidate_csv_sha256": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4a.json": "cc5253ecae84bece74b4e47f54944c3ecab7f7473aec547c5635d469d7a5ec62",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/cb5c00120_si_001.pdf": "284e4d217577f799f0ef665d5569cb4e36f39a5757e04871b0512ffd16fdf1dd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/candidate_records.csv": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/variant_sequences.fasta": "07a9fb4e0f136f95e59064d1bace3b1685c316a08ec06d854c8b40e4f0313ef3",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/reference_sequences.fasta": "b0bacfc346ca1a8d48c02a5451aa77448cd9bbfa442cd92d6bab6016a0a2e19e",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/homology-audit.json": "20eee23885fdcb6258abceadf35c287e8f357a1e9e5c3f3b22e53af18a312068",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/metadata.json": "48df203dd3c37d26e393a51efeb6161cc3ea0e861803c8b5e4574e1f1b533c60"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12645435",
+      "candidate_id": "ndt-002",
+      "original_kcat_s_1": "0.03",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current5Km gate fails using original SI actualdonor/UricA series and reportedKm. For005 actual variedUricA vsfixed dAdo also conflicts with original variable-substrate label; neither role nor numbers corrected."
+      ],
+      "candidate_csv_sha256": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4a.json": "cc5253ecae84bece74b4e47f54944c3ecab7f7473aec547c5635d469d7a5ec62",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/cb5c00120_si_001.pdf": "284e4d217577f799f0ef665d5569cb4e36f39a5757e04871b0512ffd16fdf1dd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/candidate_records.csv": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/variant_sequences.fasta": "07a9fb4e0f136f95e59064d1bace3b1685c316a08ec06d854c8b40e4f0313ef3",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/reference_sequences.fasta": "b0bacfc346ca1a8d48c02a5451aa77448cd9bbfa442cd92d6bab6016a0a2e19e",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/homology-audit.json": "20eee23885fdcb6258abceadf35c287e8f357a1e9e5c3f3b22e53af18a312068",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/metadata.json": "48df203dd3c37d26e393a51efeb6161cc3ea0e861803c8b5e4574e1f1b533c60"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12645435",
+      "candidate_id": "ndt-003",
+      "original_kcat_s_1": "0.06",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current5Km gate fails using original SI actualdonor/UricA series and reportedKm. For005 actual variedUricA vsfixed dAdo also conflicts with original variable-substrate label; neither role nor numbers corrected."
+      ],
+      "candidate_csv_sha256": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4a.json": "cc5253ecae84bece74b4e47f54944c3ecab7f7473aec547c5635d469d7a5ec62",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/cb5c00120_si_001.pdf": "284e4d217577f799f0ef665d5569cb4e36f39a5757e04871b0512ffd16fdf1dd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/candidate_records.csv": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/variant_sequences.fasta": "07a9fb4e0f136f95e59064d1bace3b1685c316a08ec06d854c8b40e4f0313ef3",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/reference_sequences.fasta": "b0bacfc346ca1a8d48c02a5451aa77448cd9bbfa442cd92d6bab6016a0a2e19e",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/homology-audit.json": "20eee23885fdcb6258abceadf35c287e8f357a1e9e5c3f3b22e53af18a312068",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/metadata.json": "48df203dd3c37d26e393a51efeb6161cc3ea0e861803c8b5e4574e1f1b533c60"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12645435",
+      "candidate_id": "ndt-005",
+      "original_kcat_s_1": "0.32",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current5Km gate fails using original SI actualdonor/UricA series and reportedKm. For005 actual variedUricA vsfixed dAdo also conflicts with original variable-substrate label; neither role nor numbers corrected."
+      ],
+      "candidate_csv_sha256": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4a.json": "cc5253ecae84bece74b4e47f54944c3ecab7f7473aec547c5635d469d7a5ec62",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/cb5c00120_si_001.pdf": "284e4d217577f799f0ef665d5569cb4e36f39a5757e04871b0512ffd16fdf1dd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/candidate_records.csv": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/variant_sequences.fasta": "07a9fb4e0f136f95e59064d1bace3b1685c316a08ec06d854c8b40e4f0313ef3",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/reference_sequences.fasta": "b0bacfc346ca1a8d48c02a5451aa77448cd9bbfa442cd92d6bab6016a0a2e19e",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/homology-audit.json": "20eee23885fdcb6258abceadf35c287e8f357a1e9e5c3f3b22e53af18a312068",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/metadata.json": "48df203dd3c37d26e393a51efeb6161cc3ea0e861803c8b5e4574e1f1b533c60"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12645435",
+      "candidate_id": "ndt-006",
+      "original_kcat_s_1": "0.21",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current5Km gate fails using original SI actualdonor/UricA series and reportedKm. For005 actual variedUricA vsfixed dAdo also conflicts with original variable-substrate label; neither role nor numbers corrected."
+      ],
+      "candidate_csv_sha256": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4a.json": "cc5253ecae84bece74b4e47f54944c3ecab7f7473aec547c5635d469d7a5ec62",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/cb5c00120_si_001.pdf": "284e4d217577f799f0ef665d5569cb4e36f39a5757e04871b0512ffd16fdf1dd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/candidate_records.csv": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/variant_sequences.fasta": "07a9fb4e0f136f95e59064d1bace3b1685c316a08ec06d854c8b40e4f0313ef3",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/reference_sequences.fasta": "b0bacfc346ca1a8d48c02a5451aa77448cd9bbfa442cd92d6bab6016a0a2e19e",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/homology-audit.json": "20eee23885fdcb6258abceadf35c287e8f357a1e9e5c3f3b22e53af18a312068",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/metadata.json": "48df203dd3c37d26e393a51efeb6161cc3ea0e861803c8b5e4574e1f1b533c60"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12645435",
+      "candidate_id": "ndt-007",
+      "original_kcat_s_1": "0.04",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual measured-chain gap: native155aa Y7F FASTA mass17788.2Da differs from source theoretical17845.46/observed17844.5Da. Published TEV processing and oneG mass difference require proper full-chain evidence; no silentG insertion."
+      ],
+      "candidate_csv_sha256": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4a.json": "cc5253ecae84bece74b4e47f54944c3ecab7f7473aec547c5635d469d7a5ec62",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/cb5c00120_si_001.pdf": "284e4d217577f799f0ef665d5569cb4e36f39a5757e04871b0512ffd16fdf1dd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/candidate_records.csv": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/variant_sequences.fasta": "07a9fb4e0f136f95e59064d1bace3b1685c316a08ec06d854c8b40e4f0313ef3",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/reference_sequences.fasta": "b0bacfc346ca1a8d48c02a5451aa77448cd9bbfa442cd92d6bab6016a0a2e19e",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/homology-audit.json": "20eee23885fdcb6258abceadf35c287e8f357a1e9e5c3f3b22e53af18a312068",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/metadata.json": "48df203dd3c37d26e393a51efeb6161cc3ea0e861803c8b5e4574e1f1b533c60"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12645435",
+      "candidate_id": "ndt-008",
+      "original_kcat_s_1": "0.02",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual measured-chain gap: native155aa Y7F FASTA mass17788.2Da differs from source theoretical17845.46/observed17844.5Da. Published TEV processing and oneG mass difference require proper full-chain evidence; no silentG insertion."
+      ],
+      "candidate_csv_sha256": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4a.json": "cc5253ecae84bece74b4e47f54944c3ecab7f7473aec547c5635d469d7a5ec62",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/cb5c00120_si_001.pdf": "284e4d217577f799f0ef665d5569cb4e36f39a5757e04871b0512ffd16fdf1dd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/candidate_records.csv": "3ec641c3425d6cdc23ee10a0f551a4a093758f8017d281bfff8250622b325ed7",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/variant_sequences.fasta": "07a9fb4e0f136f95e59064d1bace3b1685c316a08ec06d854c8b40e4f0313ef3",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/reference_sequences.fasta": "b0bacfc346ca1a8d48c02a5451aa77448cd9bbfa442cd92d6bab6016a0a2e19e",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/homology-audit.json": "20eee23885fdcb6258abceadf35c287e8f357a1e9e5c3f3b22e53af18a312068",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12645435/raw/metadata.json": "48df203dd3c37d26e393a51efeb6161cc3ea0e861803c8b5e4574e1f1b533c60"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC11760959",
+      "candidate_id": "ndascdo-001",
+      "original_kcat_s_1": "0.05",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual substrate maximum<5publishedmeanKm; sourceSI exactseries and TableS3 reviewed. MolecularO2 is a consumed chemical cosubstrate; matchedO2Km or independent limiting-condition validation was not found in source kinetics. No assumed air-saturation and no invented oxygen concentration."
+      ],
+      "candidate_csv_sha256": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4b.json": "3ae3f999388025ae49026cb276c63ebb17eab70c7099a6200a8fec7b3558c414",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/candidate_records.csv": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/provenance.json": "3c00b0ac21aee93022c259caff05b787df6438660458de80c3e6cccec90bdec4",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology-audit.json": "26d42a3189bc01cc1c857b8f942bebc8f6eca03ba62c9004fa9472fcef16807b",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/construct_sequences.fasta": "802f223ff8765538bb9abb8244052b86f0db327fe3b0e27261a0c3ab27c83dc6",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology/homology_queries.fasta": "e9ee569dfc3cb746cfddb179078002f7eab90db612b5af8ffaa16c3d604fe13a",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/PMC11760959-fullText.xml": "cb19896918a0249aaee098e53dc824732f2edf67d684ed7097a8fd93700e0f79",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM1_ESM.pdf": "167309a4408d8f23ba71c122fdedc291bc1874f355372c792ac77d8d9ea81e3f",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM4_ESM.zip": "930141a6f441b7e0c014bfb12761fd251b2a50ceb241f7f79a3d86a1e46d853f"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC11760959",
+      "candidate_id": "ndascdo-002",
+      "original_kcat_s_1": "0.11",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Varied substrate range passes only. MolecularO2 is a consumed chemical cosubstrate; matchedO2Km or independent limiting-condition validation was not found in source kinetics. No assumed air-saturation and no invented oxygen concentration."
+      ],
+      "candidate_csv_sha256": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4b.json": "3ae3f999388025ae49026cb276c63ebb17eab70c7099a6200a8fec7b3558c414",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/candidate_records.csv": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/provenance.json": "3c00b0ac21aee93022c259caff05b787df6438660458de80c3e6cccec90bdec4",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology-audit.json": "26d42a3189bc01cc1c857b8f942bebc8f6eca03ba62c9004fa9472fcef16807b",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/construct_sequences.fasta": "802f223ff8765538bb9abb8244052b86f0db327fe3b0e27261a0c3ab27c83dc6",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology/homology_queries.fasta": "e9ee569dfc3cb746cfddb179078002f7eab90db612b5af8ffaa16c3d604fe13a",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/PMC11760959-fullText.xml": "cb19896918a0249aaee098e53dc824732f2edf67d684ed7097a8fd93700e0f79",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM1_ESM.pdf": "167309a4408d8f23ba71c122fdedc291bc1874f355372c792ac77d8d9ea81e3f",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM4_ESM.zip": "930141a6f441b7e0c014bfb12761fd251b2a50ceb241f7f79a3d86a1e46d853f"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC11760959",
+      "candidate_id": "ndascdo-003",
+      "original_kcat_s_1": "0.076",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual substrate maximum<5publishedmeanKm; sourceSI exactseries and TableS3 reviewed. MolecularO2 is a consumed chemical cosubstrate; matchedO2Km or independent limiting-condition validation was not found in source kinetics. No assumed air-saturation and no invented oxygen concentration."
+      ],
+      "candidate_csv_sha256": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4b.json": "3ae3f999388025ae49026cb276c63ebb17eab70c7099a6200a8fec7b3558c414",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/candidate_records.csv": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/provenance.json": "3c00b0ac21aee93022c259caff05b787df6438660458de80c3e6cccec90bdec4",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology-audit.json": "26d42a3189bc01cc1c857b8f942bebc8f6eca03ba62c9004fa9472fcef16807b",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/construct_sequences.fasta": "802f223ff8765538bb9abb8244052b86f0db327fe3b0e27261a0c3ab27c83dc6",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology/homology_queries.fasta": "e9ee569dfc3cb746cfddb179078002f7eab90db612b5af8ffaa16c3d604fe13a",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/PMC11760959-fullText.xml": "cb19896918a0249aaee098e53dc824732f2edf67d684ed7097a8fd93700e0f79",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM1_ESM.pdf": "167309a4408d8f23ba71c122fdedc291bc1874f355372c792ac77d8d9ea81e3f",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM4_ESM.zip": "930141a6f441b7e0c014bfb12761fd251b2a50ceb241f7f79a3d86a1e46d853f"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC11760959",
+      "candidate_id": "ndascdo-004",
+      "original_kcat_s_1": "0.87",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual substrate maximum<5publishedmeanKm; sourceSI exactseries and TableS3 reviewed. MolecularO2 is a consumed chemical cosubstrate; matchedO2Km or independent limiting-condition validation was not found in source kinetics. No assumed air-saturation and no invented oxygen concentration."
+      ],
+      "candidate_csv_sha256": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4b.json": "3ae3f999388025ae49026cb276c63ebb17eab70c7099a6200a8fec7b3558c414",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/candidate_records.csv": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/provenance.json": "3c00b0ac21aee93022c259caff05b787df6438660458de80c3e6cccec90bdec4",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology-audit.json": "26d42a3189bc01cc1c857b8f942bebc8f6eca03ba62c9004fa9472fcef16807b",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/construct_sequences.fasta": "802f223ff8765538bb9abb8244052b86f0db327fe3b0e27261a0c3ab27c83dc6",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology/homology_queries.fasta": "e9ee569dfc3cb746cfddb179078002f7eab90db612b5af8ffaa16c3d604fe13a",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/PMC11760959-fullText.xml": "cb19896918a0249aaee098e53dc824732f2edf67d684ed7097a8fd93700e0f79",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM1_ESM.pdf": "167309a4408d8f23ba71c122fdedc291bc1874f355372c792ac77d8d9ea81e3f",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM4_ESM.zip": "930141a6f441b7e0c014bfb12761fd251b2a50ceb241f7f79a3d86a1e46d853f"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC11760959",
+      "candidate_id": "ndascdo-005",
+      "original_kcat_s_1": "0.12",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual substrate maximum<5publishedmeanKm; sourceSI exactseries and TableS3 reviewed. MolecularO2 is a consumed chemical cosubstrate; matchedO2Km or independent limiting-condition validation was not found in source kinetics. No assumed air-saturation and no invented oxygen concentration."
+      ],
+      "candidate_csv_sha256": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4b.json": "3ae3f999388025ae49026cb276c63ebb17eab70c7099a6200a8fec7b3558c414",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/candidate_records.csv": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/provenance.json": "3c00b0ac21aee93022c259caff05b787df6438660458de80c3e6cccec90bdec4",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology-audit.json": "26d42a3189bc01cc1c857b8f942bebc8f6eca03ba62c9004fa9472fcef16807b",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/construct_sequences.fasta": "802f223ff8765538bb9abb8244052b86f0db327fe3b0e27261a0c3ab27c83dc6",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology/homology_queries.fasta": "e9ee569dfc3cb746cfddb179078002f7eab90db612b5af8ffaa16c3d604fe13a",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/PMC11760959-fullText.xml": "cb19896918a0249aaee098e53dc824732f2edf67d684ed7097a8fd93700e0f79",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM1_ESM.pdf": "167309a4408d8f23ba71c122fdedc291bc1874f355372c792ac77d8d9ea81e3f",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM4_ESM.zip": "930141a6f441b7e0c014bfb12761fd251b2a50ceb241f7f79a3d86a1e46d853f"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC11760959",
+      "candidate_id": "ndascdo-006",
+      "original_kcat_s_1": "2.07",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual substrate maximum<5publishedmeanKm; sourceSI exactseries and TableS3 reviewed. MolecularO2 is a consumed chemical cosubstrate; matchedO2Km or independent limiting-condition validation was not found in source kinetics. No assumed air-saturation and no invented oxygen concentration."
+      ],
+      "candidate_csv_sha256": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4b.json": "3ae3f999388025ae49026cb276c63ebb17eab70c7099a6200a8fec7b3558c414",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/candidate_records.csv": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/provenance.json": "3c00b0ac21aee93022c259caff05b787df6438660458de80c3e6cccec90bdec4",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology-audit.json": "26d42a3189bc01cc1c857b8f942bebc8f6eca03ba62c9004fa9472fcef16807b",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/construct_sequences.fasta": "802f223ff8765538bb9abb8244052b86f0db327fe3b0e27261a0c3ab27c83dc6",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology/homology_queries.fasta": "e9ee569dfc3cb746cfddb179078002f7eab90db612b5af8ffaa16c3d604fe13a",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/PMC11760959-fullText.xml": "cb19896918a0249aaee098e53dc824732f2edf67d684ed7097a8fd93700e0f79",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM1_ESM.pdf": "167309a4408d8f23ba71c122fdedc291bc1874f355372c792ac77d8d9ea81e3f",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM4_ESM.zip": "930141a6f441b7e0c014bfb12761fd251b2a50ceb241f7f79a3d86a1e46d853f"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC11760959",
+      "candidate_id": "ndascdo-007",
+      "original_kcat_s_1": "4.6",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Varied substrate range passes only. MolecularO2 is a consumed chemical cosubstrate; matchedO2Km or independent limiting-condition validation was not found in source kinetics. No assumed air-saturation and no invented oxygen concentration."
+      ],
+      "candidate_csv_sha256": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4b.json": "3ae3f999388025ae49026cb276c63ebb17eab70c7099a6200a8fec7b3558c414",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/candidate_records.csv": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/provenance.json": "3c00b0ac21aee93022c259caff05b787df6438660458de80c3e6cccec90bdec4",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology-audit.json": "26d42a3189bc01cc1c857b8f942bebc8f6eca03ba62c9004fa9472fcef16807b",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/construct_sequences.fasta": "802f223ff8765538bb9abb8244052b86f0db327fe3b0e27261a0c3ab27c83dc6",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology/homology_queries.fasta": "e9ee569dfc3cb746cfddb179078002f7eab90db612b5af8ffaa16c3d604fe13a",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/PMC11760959-fullText.xml": "cb19896918a0249aaee098e53dc824732f2edf67d684ed7097a8fd93700e0f79",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM1_ESM.pdf": "167309a4408d8f23ba71c122fdedc291bc1874f355372c792ac77d8d9ea81e3f",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM4_ESM.zip": "930141a6f441b7e0c014bfb12761fd251b2a50ceb241f7f79a3d86a1e46d853f"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC11760959",
+      "candidate_id": "ndascdo-008",
+      "original_kcat_s_1": "17.3",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Varied substrate range passes only. MolecularO2 is a consumed chemical cosubstrate; matchedO2Km or independent limiting-condition validation was not found in source kinetics. No assumed air-saturation and no invented oxygen concentration."
+      ],
+      "candidate_csv_sha256": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4b.json": "3ae3f999388025ae49026cb276c63ebb17eab70c7099a6200a8fec7b3558c414",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/candidate_records.csv": "648c0658a7bfbad05b0d77593be698304d0df94b8970fb43bd9c6f8d6c2f65fd",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/provenance.json": "3c00b0ac21aee93022c259caff05b787df6438660458de80c3e6cccec90bdec4",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology-audit.json": "26d42a3189bc01cc1c857b8f942bebc8f6eca03ba62c9004fa9472fcef16807b",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/construct_sequences.fasta": "802f223ff8765538bb9abb8244052b86f0db327fe3b0e27261a0c3ab27c83dc6",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/homology/homology_queries.fasta": "e9ee569dfc3cb746cfddb179078002f7eab90db612b5af8ffaa16c3d604fe13a",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/PMC11760959-fullText.xml": "cb19896918a0249aaee098e53dc824732f2edf67d684ed7097a8fd93700e0f79",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM1_ESM.pdf": "167309a4408d8f23ba71c122fdedc291bc1874f355372c792ac77d8d9ea81e3f",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11760959/raw/41467_2025_56127_MOESM4_ESM.zip": "930141a6f441b7e0c014bfb12761fd251b2a50ceb241f7f79a3d86a1e46d853f"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12781114",
+      "candidate_id": "nqo-001",
+      "original_kcat_s_1": "11.0",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Observed substrate/cosubstrate titration maxima do not establish5Km. Global-fit saturated-kcat extrapolation is not a measured saturation series; originalTable1/Methods/SI evidence retained without range or unit correction."
+      ],
+      "candidate_csv_sha256": "b7ad241473bef25d46b03a787f2c1a23fe2d077944fb1c33a93098f4b6df6ab9",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4c.json": "6a2449461f8f3578a340d248d32f7ee5c71ac74ecece6a0c619d8ea453d6f229",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/candidate_records.csv": "b7ad241473bef25d46b03a787f2c1a23fe2d077944fb1c33a93098f4b6df6ab9",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/construct_sequences.fasta": "c3864aa7187847438f2ef6c25bcb66bdb6d00bf6374aa2d940cb08ddd86ffd4e",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/homology-audit.json": "8908fa1fba3d781af4a125517dad0803d76188a8ac302afedab8efd126ba2c02",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/provenance.json": "00d2453edadb3f05d4a0820feb9a6abac4a211a3ea900e720a6f4146d126ecd3",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/raw/PMC12781114-fullText.xml": "9bfcb2086f3cef8f588dba077003d0892789ad9a9512eb2cdf94ddc560a8c228",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/raw/bi5c00559_si_001.pdf": "f2d845e29f32913eda3fcae5d0612653a8ec89734b4f9e4f40dd82ef9149f320",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/raw/6E2A-polymer-entity.json": "e899af3e425cd93f6a995f7ecee613d5bff27142d3589836597ee9aae7fdfc23",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/raw/Q9I4V0.fasta": "5f1318e40fa1492999d69cb3e5057e36edb84f8f6f642f79b00b96e13aac7e2d"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12781114",
+      "candidate_id": "nqo-002",
+      "original_kcat_s_1": "5.4",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Observed substrate/cosubstrate titration maxima do not establish5Km. Global-fit saturated-kcat extrapolation is not a measured saturation series; originalTable1/Methods/SI evidence retained without range or unit correction."
+      ],
+      "candidate_csv_sha256": "b7ad241473bef25d46b03a787f2c1a23fe2d077944fb1c33a93098f4b6df6ab9",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4c.json": "6a2449461f8f3578a340d248d32f7ee5c71ac74ecece6a0c619d8ea453d6f229",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/candidate_records.csv": "b7ad241473bef25d46b03a787f2c1a23fe2d077944fb1c33a93098f4b6df6ab9",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/construct_sequences.fasta": "c3864aa7187847438f2ef6c25bcb66bdb6d00bf6374aa2d940cb08ddd86ffd4e",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/homology-audit.json": "8908fa1fba3d781af4a125517dad0803d76188a8ac302afedab8efd126ba2c02",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/provenance.json": "00d2453edadb3f05d4a0820feb9a6abac4a211a3ea900e720a6f4146d126ecd3",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/raw/PMC12781114-fullText.xml": "9bfcb2086f3cef8f588dba077003d0892789ad9a9512eb2cdf94ddc560a8c228",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/raw/bi5c00559_si_001.pdf": "f2d845e29f32913eda3fcae5d0612653a8ec89734b4f9e4f40dd82ef9149f320",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/raw/6E2A-polymer-entity.json": "e899af3e425cd93f6a995f7ecee613d5bff27142d3589836597ee9aae7fdfc23",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12781114/raw/Q9I4V0.fasta": "5f1318e40fa1492999d69cb3e5057e36edb84f8f6f642f79b00b96e13aac7e2d"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12751057",
+      "candidate_id": "human-dnph1-004",
+      "original_kcat_s_1": "0.0015",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current saturation evidence unresolved: E55Q actual20-60uM series has neither finiteKm nor any published efficiency/Km bound. Keep0.0015s^-1 original, do not substituteKDapp or borrowWTKm."
+      ],
+      "candidate_csv_sha256": "7612d87c20ddc5adfcfafc16f1c5cb87f2763c9fe4e75b185d736f6e42bc07e7",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4a.json": "cc5253ecae84bece74b4e47f54944c3ecab7f7473aec547c5635d469d7a5ec62",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12751057/raw/PMC12751057-fullText.xml": "d002e897b1b89f09346132bb0875baae9278165801c49c77832217103b80105e",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12751057/raw/PMC10483697-fullText.xml": "536eaaea3ec782cbe190b864ec9813d4c8348433b2e0434aefdd664360d499a7",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12751057/raw/PMC12751057-supplementaryFiles.zip": "de776043e269cafd7d3d0018985924eb933a62ef3c0c3db3b6074bf3ceffc90a",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12751057/candidate_records.csv": "7612d87c20ddc5adfcfafc16f1c5cb87f2763c9fe4e75b185d736f6e42bc07e7",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12751057/construct_sequences.fasta": "cc64176ec9c24a4c0b4bb5f929f701232d7f3ccd1ecdbce5248c0a81971b9b2a",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12751057/provenance.json": "723a60efcc0c90356b65d2b0977ad1eb6e13983275656687a60a929c8bd6dae3",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12751057/homology-audit.json": "6d483bc2b756d9a0001525f272601ab7ceeb5a1aff7504b06f1d362ab7d48338",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12751057/sequence_mapping.csv": "b284ea9bae4f0b0119a48f67ed2b032c9ddca026c97ed21c19927157a95656a0",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12751057/raw/O43598.fasta": "30b12acbc4f2eb5376b26e6766ef036433ad2b371d2af103667e98f84e7e777e"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC10795190",
+      "candidate_id": "atpprt-001",
+      "original_kcat_s_1": "0.384",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current-protocol requalification not completed in this scoped review (metadata only). Not a claim of numerical or biological failure. Original-gate carryforward cannot substitute for positive current-gate evidence; keep original records pending requalification."
+      ],
+      "candidate_csv_sha256": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4c.json": "6a2449461f8f3578a340d248d32f7ee5c71ac74ecece6a0c619d8ea453d6f229",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/candidate_records.csv": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/construct_sequences.fasta": "5ad89c6e4a896fef19663bd211f6e8e13d783e0c38af42a452b11a484dbb3906",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/homology-audit.json": "a5aef4f41fc8831c950881bbfa99a10a1f463184d482e47032e7b2fb68404a50",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/provenance.json": "5697a8d99f8a1a79670bed9b7c4e1fb480489aa33d251047659278b1104c9a06",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/PMC10795190-fullText.xml": "4df7d877b9f582a10d04f760072e05af06b52e95a35e45cd2a272b7964d32e3d",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/bi3c00551_si_001.pdf": "7dbaa384eaf3b30992a57c3f5251c104c8705eb8283549ae67ef9d0dae5e4631"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC10795190",
+      "candidate_id": "atpprt-003",
+      "original_kcat_s_1": "0.94",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current-protocol requalification not completed in this scoped review (metadata only). Not a claim of numerical or biological failure. Original-gate carryforward cannot substitute for positive current-gate evidence; keep original records pending requalification."
+      ],
+      "candidate_csv_sha256": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4c.json": "6a2449461f8f3578a340d248d32f7ee5c71ac74ecece6a0c619d8ea453d6f229",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/candidate_records.csv": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/construct_sequences.fasta": "5ad89c6e4a896fef19663bd211f6e8e13d783e0c38af42a452b11a484dbb3906",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/homology-audit.json": "a5aef4f41fc8831c950881bbfa99a10a1f463184d482e47032e7b2fb68404a50",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/provenance.json": "5697a8d99f8a1a79670bed9b7c4e1fb480489aa33d251047659278b1104c9a06",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/PMC10795190-fullText.xml": "4df7d877b9f582a10d04f760072e05af06b52e95a35e45cd2a272b7964d32e3d",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/bi3c00551_si_001.pdf": "7dbaa384eaf3b30992a57c3f5251c104c8705eb8283549ae67ef9d0dae5e4631"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC10795190",
+      "candidate_id": "atpprt-004",
+      "original_kcat_s_1": "3.3",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current-protocol requalification not completed in this scoped review (metadata only). Not a claim of numerical or biological failure. Original-gate carryforward cannot substitute for positive current-gate evidence; keep original records pending requalification."
+      ],
+      "candidate_csv_sha256": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4c.json": "6a2449461f8f3578a340d248d32f7ee5c71ac74ecece6a0c619d8ea453d6f229",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/candidate_records.csv": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/construct_sequences.fasta": "5ad89c6e4a896fef19663bd211f6e8e13d783e0c38af42a452b11a484dbb3906",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/homology-audit.json": "a5aef4f41fc8831c950881bbfa99a10a1f463184d482e47032e7b2fb68404a50",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/provenance.json": "5697a8d99f8a1a79670bed9b7c4e1fb480489aa33d251047659278b1104c9a06",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/PMC10795190-fullText.xml": "4df7d877b9f582a10d04f760072e05af06b52e95a35e45cd2a272b7964d32e3d",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/bi3c00551_si_001.pdf": "7dbaa384eaf3b30992a57c3f5251c104c8705eb8283549ae67ef9d0dae5e4631"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC10795190",
+      "candidate_id": "atpprt-005",
+      "original_kcat_s_1": "10.8",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current-protocol requalification not completed in this scoped review (metadata only). Not a claim of numerical or biological failure. Original-gate carryforward cannot substitute for positive current-gate evidence; keep original records pending requalification."
+      ],
+      "candidate_csv_sha256": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4c.json": "6a2449461f8f3578a340d248d32f7ee5c71ac74ecece6a0c619d8ea453d6f229",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/candidate_records.csv": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/construct_sequences.fasta": "5ad89c6e4a896fef19663bd211f6e8e13d783e0c38af42a452b11a484dbb3906",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/homology-audit.json": "a5aef4f41fc8831c950881bbfa99a10a1f463184d482e47032e7b2fb68404a50",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/provenance.json": "5697a8d99f8a1a79670bed9b7c4e1fb480489aa33d251047659278b1104c9a06",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/PMC10795190-fullText.xml": "4df7d877b9f582a10d04f760072e05af06b52e95a35e45cd2a272b7964d32e3d",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/bi3c00551_si_001.pdf": "7dbaa384eaf3b30992a57c3f5251c104c8705eb8283549ae67ef9d0dae5e4631"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC10795190",
+      "candidate_id": "atpprt-006",
+      "original_kcat_s_1": "16.6",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current-protocol requalification not completed in this scoped review (metadata only). Not a claim of numerical or biological failure. Original-gate carryforward cannot substitute for positive current-gate evidence; keep original records pending requalification."
+      ],
+      "candidate_csv_sha256": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4c.json": "6a2449461f8f3578a340d248d32f7ee5c71ac74ecece6a0c619d8ea453d6f229",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/candidate_records.csv": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/construct_sequences.fasta": "5ad89c6e4a896fef19663bd211f6e8e13d783e0c38af42a452b11a484dbb3906",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/homology-audit.json": "a5aef4f41fc8831c950881bbfa99a10a1f463184d482e47032e7b2fb68404a50",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/provenance.json": "5697a8d99f8a1a79670bed9b7c4e1fb480489aa33d251047659278b1104c9a06",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/PMC10795190-fullText.xml": "4df7d877b9f582a10d04f760072e05af06b52e95a35e45cd2a272b7964d32e3d",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/bi3c00551_si_001.pdf": "7dbaa384eaf3b30992a57c3f5251c104c8705eb8283549ae67ef9d0dae5e4631"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC10795190",
+      "candidate_id": "atpprt-007",
+      "original_kcat_s_1": "0.0413",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current-protocol requalification not completed in this scoped review (metadata only). Not a claim of numerical or biological failure. Original-gate carryforward cannot substitute for positive current-gate evidence; keep original records pending requalification."
+      ],
+      "candidate_csv_sha256": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4c.json": "6a2449461f8f3578a340d248d32f7ee5c71ac74ecece6a0c619d8ea453d6f229",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/candidate_records.csv": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/construct_sequences.fasta": "5ad89c6e4a896fef19663bd211f6e8e13d783e0c38af42a452b11a484dbb3906",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/homology-audit.json": "a5aef4f41fc8831c950881bbfa99a10a1f463184d482e47032e7b2fb68404a50",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/provenance.json": "5697a8d99f8a1a79670bed9b7c4e1fb480489aa33d251047659278b1104c9a06",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/PMC10795190-fullText.xml": "4df7d877b9f582a10d04f760072e05af06b52e95a35e45cd2a272b7964d32e3d",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/bi3c00551_si_001.pdf": "7dbaa384eaf3b30992a57c3f5251c104c8705eb8283549ae67ef9d0dae5e4631"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC10795190",
+      "candidate_id": "atpprt-008",
+      "original_kcat_s_1": "0.18",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current-protocol requalification not completed in this scoped review (metadata only). Not a claim of numerical or biological failure. Original-gate carryforward cannot substitute for positive current-gate evidence; keep original records pending requalification."
+      ],
+      "candidate_csv_sha256": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4c.json": "6a2449461f8f3578a340d248d32f7ee5c71ac74ecece6a0c619d8ea453d6f229",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/candidate_records.csv": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/construct_sequences.fasta": "5ad89c6e4a896fef19663bd211f6e8e13d783e0c38af42a452b11a484dbb3906",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/homology-audit.json": "a5aef4f41fc8831c950881bbfa99a10a1f463184d482e47032e7b2fb68404a50",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/provenance.json": "5697a8d99f8a1a79670bed9b7c4e1fb480489aa33d251047659278b1104c9a06",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/PMC10795190-fullText.xml": "4df7d877b9f582a10d04f760072e05af06b52e95a35e45cd2a272b7964d32e3d",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/bi3c00551_si_001.pdf": "7dbaa384eaf3b30992a57c3f5251c104c8705eb8283549ae67ef9d0dae5e4631"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC10795190",
+      "candidate_id": "atpprt-009",
+      "original_kcat_s_1": "2.95",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current-protocol requalification not completed in this scoped review (metadata only). Not a claim of numerical or biological failure. Original-gate carryforward cannot substitute for positive current-gate evidence; keep original records pending requalification."
+      ],
+      "candidate_csv_sha256": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4c.json": "6a2449461f8f3578a340d248d32f7ee5c71ac74ecece6a0c619d8ea453d6f229",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/candidate_records.csv": "0857fcc42bfc01d9f358980bf6d00a7837022ad05f906a9af90457f6c7282cf2",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/construct_sequences.fasta": "5ad89c6e4a896fef19663bd211f6e8e13d783e0c38af42a452b11a484dbb3906",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/homology-audit.json": "a5aef4f41fc8831c950881bbfa99a10a1f463184d482e47032e7b2fb68404a50",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/provenance.json": "5697a8d99f8a1a79670bed9b7c4e1fb480489aa33d251047659278b1104c9a06",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/PMC10795190-fullText.xml": "4df7d877b9f582a10d04f760072e05af06b52e95a35e45cd2a272b7964d32e3d",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC10795190/raw/bi3c00551_si_001.pdf": "7dbaa384eaf3b30992a57c3f5251c104c8705eb8283549ae67ef9d0dae5e4631"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12412097",
+      "candidate_id": "scda-001",
+      "original_kcat_s_1": "0.5383333333333333",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current-protocol requalification not completed in this scoped review (metadata only). Not a claim of numerical or biological failure. Original-gate carryforward cannot substitute for positive current-gate evidence; keep original records pending requalification."
+      ],
+      "candidate_csv_sha256": "9fece5da4ecf33d4e3a9303fc537b13d79f0e757f2c58eca47279f7d485f5526",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4b.json": "3ae3f999388025ae49026cb276c63ebb17eab70c7099a6200a8fec7b3558c414",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12412097/provenance.json": "9622cbfc636620f3d2f1239be83777faea89e2f7cf9a1719ec1459b97c268b62",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12412097/raw/PMC12412097-fullText.xml": "8b829270d9fc9523c893aec653e81d2ddf82efed82822b4689e98a71593fb9a4"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12412097",
+      "candidate_id": "scda-002",
+      "original_kcat_s_1": "1.03",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current-protocol requalification not completed in this scoped review (metadata only). Not a claim of numerical or biological failure. Original-gate carryforward cannot substitute for positive current-gate evidence; keep original records pending requalification."
+      ],
+      "candidate_csv_sha256": "9fece5da4ecf33d4e3a9303fc537b13d79f0e757f2c58eca47279f7d485f5526",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4b.json": "3ae3f999388025ae49026cb276c63ebb17eab70c7099a6200a8fec7b3558c414",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12412097/provenance.json": "9622cbfc636620f3d2f1239be83777faea89e2f7cf9a1719ec1459b97c268b62",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12412097/raw/PMC12412097-fullText.xml": "8b829270d9fc9523c893aec653e81d2ddf82efed82822b4689e98a71593fb9a4"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12412097",
+      "candidate_id": "scda-003",
+      "original_kcat_s_1": "1.5716666666666665",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current-protocol requalification not completed in this scoped review (metadata only). Not a claim of numerical or biological failure. Original-gate carryforward cannot substitute for positive current-gate evidence; keep original records pending requalification."
+      ],
+      "candidate_csv_sha256": "9fece5da4ecf33d4e3a9303fc537b13d79f0e757f2c58eca47279f7d485f5526",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4b.json": "3ae3f999388025ae49026cb276c63ebb17eab70c7099a6200a8fec7b3558c414",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12412097/provenance.json": "9622cbfc636620f3d2f1239be83777faea89e2f7cf9a1719ec1459b97c268b62",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12412097/raw/PMC12412097-fullText.xml": "8b829270d9fc9523c893aec653e81d2ddf82efed82822b4689e98a71593fb9a4"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC12412097",
+      "candidate_id": "scda-004",
+      "original_kcat_s_1": "1.965",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Current-protocol requalification not completed in this scoped review (metadata only). Not a claim of numerical or biological failure. Original-gate carryforward cannot substitute for positive current-gate evidence; keep original records pending requalification."
+      ],
+      "candidate_csv_sha256": "9fece5da4ecf33d4e3a9303fc537b13d79f0e757f2c58eca47279f7d485f5526",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-4b.json": "3ae3f999388025ae49026cb276c63ebb17eab70c7099a6200a8fec7b3558c414",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12412097/provenance.json": "9622cbfc636620f3d2f1239be83777faea89e2f7cf9a1719ec1459b97c268b62",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC12412097/raw/PMC12412097-fullText.xml": "8b829270d9fc9523c893aec653e81d2ddf82efed82822b4689e98a71593fb9a4"
+      }
+    },
+    {
+      "source_id": "europepmc-PMC12838360",
+      "candidate_id": "racx-016",
+      "original_kcat_s_1": "291.2",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual kinetic concentration evidence unresolved: D-Lys applicability of the MethodsL-AA series is not explicit, or N80A standard5mM versus generickinetic100mM source descriptions conflict. Do not claim a measuredSmax or5Km pass from stocks/genericseries."
+      ],
+      "candidate_csv_sha256": "445635652c4e89014855596c5861b88192d13d7e350a18eacd631227327d7166",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-2.json": "6a7306789275c89274e04ee82a8a988548dbd70097c1415578e7062c01321ffb",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/candidate_records.csv": "445635652c4e89014855596c5861b88192d13d7e350a18eacd631227327d7166",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/provenance.json": "60bb68fe594a31e4749e7e295b2c27cabefc629e32fc8b5268f08f511e652df7",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/homology-audit.json": "3435e3a5a8f884b23f2dc68dbeb9219727f4d6b7d0dd7e40c76fe250419f660a",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/raw/PMC12838360-fullText.xml": "6f8e08cfcbaccef730536db64b35204d84712d9478ee8b1147190a71da3e19dc",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/raw/aem.02015-25-s0001.pdf": "779f46a075414b6e7ec15d3d4fbf765b7d8bd4fe567ed7ba3788935d0588b4ce"
+      }
+    },
+    {
+      "source_id": "europepmc-PMC12838360",
+      "candidate_id": "racx-018",
+      "original_kcat_s_1": "662.7",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual kinetic concentration evidence unresolved: D-Lys applicability of the MethodsL-AA series is not explicit, or N80A standard5mM versus generickinetic100mM source descriptions conflict. Do not claim a measuredSmax or5Km pass from stocks/genericseries."
+      ],
+      "candidate_csv_sha256": "445635652c4e89014855596c5861b88192d13d7e350a18eacd631227327d7166",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-2.json": "6a7306789275c89274e04ee82a8a988548dbd70097c1415578e7062c01321ffb",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/candidate_records.csv": "445635652c4e89014855596c5861b88192d13d7e350a18eacd631227327d7166",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/provenance.json": "60bb68fe594a31e4749e7e295b2c27cabefc629e32fc8b5268f08f511e652df7",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/homology-audit.json": "3435e3a5a8f884b23f2dc68dbeb9219727f4d6b7d0dd7e40c76fe250419f660a",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/raw/PMC12838360-fullText.xml": "6f8e08cfcbaccef730536db64b35204d84712d9478ee8b1147190a71da3e19dc",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/raw/aem.02015-25-s0001.pdf": "779f46a075414b6e7ec15d3d4fbf765b7d8bd4fe567ed7ba3788935d0588b4ce"
+      }
+    },
+    {
+      "source_id": "europepmc-PMC12838360",
+      "candidate_id": "racx-020",
+      "original_kcat_s_1": "128.5",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual kinetic concentration evidence unresolved: D-Lys applicability of the MethodsL-AA series is not explicit, or N80A standard5mM versus generickinetic100mM source descriptions conflict. Do not claim a measuredSmax or5Km pass from stocks/genericseries."
+      ],
+      "candidate_csv_sha256": "445635652c4e89014855596c5861b88192d13d7e350a18eacd631227327d7166",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-2.json": "6a7306789275c89274e04ee82a8a988548dbd70097c1415578e7062c01321ffb",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/candidate_records.csv": "445635652c4e89014855596c5861b88192d13d7e350a18eacd631227327d7166",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/provenance.json": "60bb68fe594a31e4749e7e295b2c27cabefc629e32fc8b5268f08f511e652df7",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/homology-audit.json": "3435e3a5a8f884b23f2dc68dbeb9219727f4d6b7d0dd7e40c76fe250419f660a",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/raw/PMC12838360-fullText.xml": "6f8e08cfcbaccef730536db64b35204d84712d9478ee8b1147190a71da3e19dc",
+        "artifacts/external/temporal-absolute-kinetics/europepmc-PMC12838360/raw/aem.02015-25-s0001.pdf": "779f46a075414b6e7ec15d3d4fbf765b7d8bd4fe567ed7ba3788935d0588b4ce"
+      }
+    },
+    {
+      "source_id": "edmond-S0HJ48",
+      "candidate_id": "cs-edmond-017",
+      "original_kcat_s_1": "41.1",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual measured construct mismatch: storedgene-only513/486aa sequences omit original Methods explicit C-terminalLEHHHHHH. Correctactual521/494aa chains require a separately versioned requalification; keep these historical rows unchanged. Reciprocal substrate parameter blocks are not additional independent reaction labels."
+      ],
+      "candidate_csv_sha256": "4a7d4db671069f05a488d12290cf10ae0fcb21034c5ae476dc3e6f67bef3eb9d",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/requalification-agent-CS-staging.json": "b338b97484c751341ee093de3a4785f0f89475e6d0a2ef307b7e6c0f52d86e30",
+        "artifacts/external/temporal-absolute-kinetics/edmond-S0HJ48/candidate_records.csv": "4a7d4db671069f05a488d12290cf10ae0fcb21034c5ae476dc3e6f67bef3eb9d",
+        "artifacts/external/temporal-absolute-kinetics/edmond-S0HJ48/construct_sequences.fasta": "bbae67ec0547096320a7d8900e9e735a5a9fa1b5e9c67f30849a1653c5b3224e",
+        "artifacts/external/temporal-absolute-kinetics/edmond-S0HJ48/provenance.json": "d1942865f058a66f33bb990dfcabca9b3692ca31c3e61ca2b1260528251137ef"
+      }
+    },
+    {
+      "source_id": "edmond-S0HJ48",
+      "candidate_id": "cs-edmond-018",
+      "original_kcat_s_1": "49.2",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual measured construct mismatch: storedgene-only513/486aa sequences omit original Methods explicit C-terminalLEHHHHHH. Correctactual521/494aa chains require a separately versioned requalification; keep these historical rows unchanged. Reciprocal substrate parameter blocks are not additional independent reaction labels."
+      ],
+      "candidate_csv_sha256": "4a7d4db671069f05a488d12290cf10ae0fcb21034c5ae476dc3e6f67bef3eb9d",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/requalification-agent-CS-staging.json": "b338b97484c751341ee093de3a4785f0f89475e6d0a2ef307b7e6c0f52d86e30",
+        "artifacts/external/temporal-absolute-kinetics/edmond-S0HJ48/candidate_records.csv": "4a7d4db671069f05a488d12290cf10ae0fcb21034c5ae476dc3e6f67bef3eb9d",
+        "artifacts/external/temporal-absolute-kinetics/edmond-S0HJ48/construct_sequences.fasta": "bbae67ec0547096320a7d8900e9e735a5a9fa1b5e9c67f30849a1653c5b3224e",
+        "artifacts/external/temporal-absolute-kinetics/edmond-S0HJ48/provenance.json": "d1942865f058a66f33bb990dfcabca9b3692ca31c3e61ca2b1260528251137ef"
+      }
+    },
+    {
+      "source_id": "edmond-S0HJ48",
+      "candidate_id": "cs-edmond-019",
+      "original_kcat_s_1": "41.8",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual measured construct mismatch: storedgene-only513/486aa sequences omit original Methods explicit C-terminalLEHHHHHH. Correctactual521/494aa chains require a separately versioned requalification; keep these historical rows unchanged. Reciprocal substrate parameter blocks are not additional independent reaction labels."
+      ],
+      "candidate_csv_sha256": "4a7d4db671069f05a488d12290cf10ae0fcb21034c5ae476dc3e6f67bef3eb9d",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/requalification-agent-CS-staging.json": "b338b97484c751341ee093de3a4785f0f89475e6d0a2ef307b7e6c0f52d86e30",
+        "artifacts/external/temporal-absolute-kinetics/edmond-S0HJ48/candidate_records.csv": "4a7d4db671069f05a488d12290cf10ae0fcb21034c5ae476dc3e6f67bef3eb9d",
+        "artifacts/external/temporal-absolute-kinetics/edmond-S0HJ48/construct_sequences.fasta": "bbae67ec0547096320a7d8900e9e735a5a9fa1b5e9c67f30849a1653c5b3224e",
+        "artifacts/external/temporal-absolute-kinetics/edmond-S0HJ48/provenance.json": "d1942865f058a66f33bb990dfcabca9b3692ca31c3e61ca2b1260528251137ef"
+      }
+    },
+    {
+      "source_id": "edmond-S0HJ48",
+      "candidate_id": "cs-edmond-020",
+      "original_kcat_s_1": "58.9",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Actual measured construct mismatch: storedgene-only513/486aa sequences omit original Methods explicit C-terminalLEHHHHHH. Correctactual521/494aa chains require a separately versioned requalification; keep these historical rows unchanged. Reciprocal substrate parameter blocks are not additional independent reaction labels."
+      ],
+      "candidate_csv_sha256": "4a7d4db671069f05a488d12290cf10ae0fcb21034c5ae476dc3e6f67bef3eb9d",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/requalification-agent-CS-staging.json": "b338b97484c751341ee093de3a4785f0f89475e6d0a2ef307b7e6c0f52d86e30",
+        "artifacts/external/temporal-absolute-kinetics/edmond-S0HJ48/candidate_records.csv": "4a7d4db671069f05a488d12290cf10ae0fcb21034c5ae476dc3e6f67bef3eb9d",
+        "artifacts/external/temporal-absolute-kinetics/edmond-S0HJ48/construct_sequences.fasta": "bbae67ec0547096320a7d8900e9e735a5a9fa1b5e9c67f30849a1653c5b3224e",
+        "artifacts/external/temporal-absolute-kinetics/edmond-S0HJ48/provenance.json": "d1942865f058a66f33bb990dfcabca9b3692ca31c3e61ca2b1260528251137ef"
+      }
+    },
+    {
+      "source_id": "biostudies-S-EPMC11955521",
+      "candidate_id": "gtpccm-010",
+      "original_kcat_s_1": "96.11666666666666",
+      "absolute_status": "pending",
+      "absolute_reasons": [
+        "Paired kinetic-parameter axis duplicate for the samePGK/ATP/3PG reaction and same biological condition as008. SelectATP-titration block008 by fixed reaction/axis rule, not numericlabel. Preserve independentfit values but do not inflate benchmark record count with reciprocalpartnerblock."
+      ],
+      "candidate_csv_sha256": "523ba271bf556b68503561a143f435cb30755fbd85528a1296cbf4e934106089",
+      "evidence_sha256": {
+        "artifacts/external/public-database-pilot-20261118/historical-saturation-gap-screen-2.json": "6a7306789275c89274e04ee82a8a988548dbd70097c1415578e7062c01321ffb",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11955521/candidate_records.csv": "523ba271bf556b68503561a143f435cb30755fbd85528a1296cbf4e934106089",
+        "artifacts/external/temporal-absolute-kinetics/biostudies-S-EPMC11955521/provenance.json": "ecba7079b1e7df52805ca395a42407fcb50ce6f696e79c7100216079bf26ce86"
+      }
+    }
+  ],
+  "newly_admitted_records": 0,
+  "predictions_permitted": false
+}

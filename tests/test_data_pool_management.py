@@ -7,6 +7,7 @@ sources.
 """
 
 import os
+import json
 from pathlib import Path
 
 import pytest
@@ -24,7 +25,7 @@ def pool(tmp_path, monkeypatch):
                      "csv_accepted_records": 1, "disposition": "accepted_pool_source"}],
     })
     for name in ("configs/temporal_absolute_kinetics_protocol.json",
-                 "configs/software_implementation_release_v7.json",
+                 "configs/software_implementation_release_v12.json",
                  "artifacts/external/temporal-global-family-audit-20261004-targeted/readiness-audit.json"):
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -97,6 +98,50 @@ def test_storage_categories():
     assert storage_kind(f"{POOL}/sample/raw.csv") == "evidence"
     assert storage_kind("artifacts/training/best.pt") == "research_output"
     assert Path(OUTPUT).parts[0] == "artifacts"
+
+
+def test_quality_holds_are_separate_from_registry_counts(pool):
+    blockers = pool / "configs/external_data_blockers.json"
+    blockers.write_text(json.dumps({"updated_on": "2026-11-18", "workstreams": [{
+        "id": "absolute_kinetics_expansion", "historical_pool": {"records": 1},
+        "current": {"records": 0}, "quality_hold": {"records": 1},
+    }]}), encoding="utf-8")
+    report = manage(pool, 10000)
+    assert report["registry_counts"]["accepted_records"] == 1
+    assert report["quality_state"]["current"]["records"] == 0
+    assert report["quality_state"]["quality_hold"]["records"] == 1
+    assert any(c["path"] == "configs/external_data_blockers.json" for c in report["controls"])
+
+
+def test_auxiliary_material_is_indexed_but_not_a_source_task(pool):
+    path = pool / "configs/data_pool_directory_roles.json"
+    path.write_text(json.dumps({"auxiliary_directories": ["notes"]}), encoding="utf-8")
+    notes = pool / POOL / "notes"
+    notes.mkdir()
+    (notes / "audit.json").write_text("{}", encoding="utf-8")
+    report = manage(pool, 10000)
+    assert report["supporting_materials"] == ["notes"]
+    assert "notes" not in report["review_queue"]
+    assert any(s["source_id"] == "notes" for s in report["sources"])
+    with pytest.raises(ValueError, match="unresolved"):
+        manage(pool, 10000, reviewed=("notes",))
+
+
+def test_unrelated_scan_error_does_not_certify_complete_inventory(pool, monkeypatch):
+    import scripts.manage_data_pool as module
+
+    original = module.scan
+
+    def scan_with_unrelated_error(*args):
+        files, errors, hashed, reused, spent = original(*args)
+        errors.append({"path": str(pool / "artifacts/unrelated/tmp"), "error": "denied"})
+        return files, errors, hashed, reused, spent
+
+    monkeypatch.setattr(module, "scan", scan_with_unrelated_error)
+    report = manage(pool, 10000)
+    assert report["inventory_complete"] is False
+    assert report["snapshot_scope_errors"] == []
+    assert report["evidence_snapshot"]
 
 
 def test_layers_do_not_admit_unregistered_sources(pool, monkeypatch):

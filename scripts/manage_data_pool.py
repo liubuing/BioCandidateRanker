@@ -170,6 +170,9 @@ def manage(root: Path, budget: int, verify: bool = False, reviewed: tuple = ()) 
                                   root / "configs/temporal_absolute_kinetics_protocol.json")
         dispositions = {s["source_id"]: s for s in registry["sources"]}
         previous_sources = {s["source_id"]: s for s in old_report.get("sources", [])}
+        role_path = root / "configs/data_pool_directory_roles.json"
+        auxiliary = set(json.loads(role_path.read_text(encoding="utf-8"))[
+            "auxiliary_directories"]) if role_path.is_file() else set()
         sources = []
         for name, entries in sorted(by_source.items()):
             contract = dispositions.get(name, {})
@@ -180,6 +183,8 @@ def manage(root: Path, budget: int, verify: bool = False, reviewed: tuple = ()) 
             layer = "accepted_source_evidence" if accepted else (
                 "archive_candidate" if terminal else "pending"
             )
+            if name in auxiliary and not accepted:
+                layer = "supporting_material"
             changed = any(previous.get(f["path"], {}).get("sha256") != f["sha256"]
                           or previous.get(f["path"], {}).get("size") != f["size"]
                           or previous.get(f["path"], {}).get("mtime_ns") != f["mtime_ns"]
@@ -210,6 +215,8 @@ def manage(root: Path, budget: int, verify: bool = False, reviewed: tuple = ()) 
                 or (name in previous_sources and (evidence_changed or evidence_removed))
                 or layer == "pending"
             )
+            if layer == "supporting_material":
+                sources[-1]["review_required"] = False
         removed_paths = sorted(set(previous) - {f["path"] for f in files})
         groups = defaultdict(lambda: {"files": 0, "bytes": 0})
         duplicates = defaultdict(list)
@@ -232,8 +239,19 @@ def manage(root: Path, budget: int, verify: bool = False, reviewed: tuple = ()) 
         controls = []
         for name in ("configs/temporal_absolute_kinetics_protocol.json",
                      "artifacts/external/temporal-global-family-audit-20261004-targeted/readiness-audit.json",
-                     "configs/software_implementation_release_v7.json"):
+                     "configs/software_implementation_release_v12.json"):
             controls.append({"path": name, "sha256": digest(root / name)})
+        quality_path = root / "configs/external_data_blockers.json"
+        if role_path.is_file():
+            controls.append({"path": "configs/data_pool_directory_roles.json",
+                             "sha256": digest(role_path)})
+        quality_state = None
+        if quality_path.is_file():
+            quality = json.loads(quality_path.read_text(encoding="utf-8"))
+            quality_state = next((s for s in quality.get("workstreams", [])
+                                  if s.get("id") == "absolute_kinetics_expansion"), None)
+            controls.append({"path": "configs/external_data_blockers.json",
+                             "sha256": digest(quality_path)})
         controls_changed = bool(old_report) and old_report.get("controls") != controls
         removed_sources = sorted(({f["source_id"] for f in previous.values()
                                    if f["source_id"]}
@@ -242,14 +260,16 @@ def manage(root: Path, budget: int, verify: bool = False, reviewed: tuple = ()) 
         if unknown_reviews:
             raise ValueError(f"cannot acknowledge missing sources: {sorted(unknown_reviews)}")
         for source in sources:
-            if controls_changed:
+            if controls_changed and source["layer"] != "supporting_material":
                 source["review_required"] = True
             if source["source_id"] in reviewed:
-                if source["layer"] == "pending" or not source["hashes_complete"] or errors:
+                if source["layer"] not in ("accepted_source_evidence", "archive_candidate") \
+                        or not source["hashes_complete"] or errors:
                     raise ValueError(f"cannot acknowledge unresolved source: {source['source_id']}")
                 source["review_required"] = False
         snapshot = None
-        if pool_files and all(f["sha256"] for f in pool_files) and not errors:
+        snapshot_errors = [e for e in errors if Path(e["path"]).is_relative_to(root / POOL)]
+        if pool_files and all(f["sha256"] for f in pool_files) and not snapshot_errors:
             payload = {"schema_version": 1, "files": pool_files, "controls": controls,
                        "excluded_generated_files_and_links": exclusions,
                        "scope": "Regular evidence file identity only; generated caches and "
@@ -274,13 +294,18 @@ def manage(root: Path, budget: int, verify: bool = False, reviewed: tuple = ()) 
                   "removed_sources": removed_sources, "controls": controls,
                   "controls_changed": controls_changed,
                   "review_queue": [s["source_id"] for s in sources
-                                   if s["change"] != "unchanged" or s["layer"] == "pending"
-                                   or not s["hashes_complete"] or s["review_required"]]
+                                   if s["layer"] != "supporting_material" and (
+                                       s["change"] != "unchanged" or s["layer"] == "pending"
+                                       or not s["hashes_complete"] or s["review_required"])]
                                   + removed_sources,
+                  "supporting_materials": [s["source_id"] for s in sources
+                                           if s["layer"] == "supporting_material"],
                   "duplicate_groups": duplicate_groups,
                   "links": [f["path"] for f in files if f["kind"] == "link"],
                   "largest_files": sorted(files, key=lambda f: -f["size"])[:20],
                   "evidence_snapshot": snapshot, "registry_counts": registry["counts"],
+                  "quality_state": quality_state,
+                  "inventory_complete": not errors, "snapshot_scope_errors": snapshot_errors,
                   "errors": errors,
                   "claim_boundary": "Index only. No files moved/deleted; no measurements "
                                     "merged; no new scientific admission or predictions."}
@@ -295,10 +320,21 @@ def manage(root: Path, budget: int, verify: bool = False, reviewed: tuple = ()) 
                  "| 存储类别 | 文件数 | GiB |", "|---|---:|---:|"]
         lines += [f"| {kind} | {g['files']:,} | {g['bytes'] / 1024**3:.2f} |"
                   for kind, g in sorted(groups.items())]
+        if quality_state:
+            lines += ["", f"质量状态配置更新日期：{quality.get('updated_on')}。",
+                      f"历史接受池：{quality_state.get('historical_pool')}；"
+                      f"保留资格：{quality_state.get('current')}；"
+                      f"质量暂挂：{quality_state.get('quality_hold')}。",
+                      "上述质量处置来自现有阻塞登记，不是本次重新审查；"
+                      "注册表计数不等于最终可评估记录数。"]
         lines += ["", f"本轮计算 {hashed} 个哈希，复用 {reused} 个；"
                   f"仍待计算 {report['pending_hashes']} 个。", "",
                   f"当前注册表接受记录：{registry['counts']['accepted_records']}。",
                   f"证据快照：{snapshot or '未完成，不能视为冻结版本'}。", "",
+                  f"辅助材料目录：{len(report['supporting_materials'])}；"
+                  "不作为独立数据来源或生物学待审任务。",
+                  f"全盘扫描错误：{len(errors)}；时间池范围错误：{len(snapshot_errors)}。"
+                  "时间池快照不代表全盘扫描完整。", "",
                   "层级标记针对来源目录；接受来源内仍可能包含被排除的行。",
                   "缓存可在相应任务停止后清理；环境、权重及原始证据保留。",
                   "相同哈希仅表示文件内容相同，不代表测量重复，也不自动删除。", "",
