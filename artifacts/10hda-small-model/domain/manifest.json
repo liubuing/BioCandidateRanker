@@ -1,0 +1,67 @@
+{
+  "build": "10hda_domain_feature_matrix",
+  "date": "2026-11-28",
+  "claim_boundary": "Inference roster and input assembly only. No labels, no training, prior untouched; prior outputs are uncalibrated (sd~1.3) and are not rankings. Ladder rows use UniProt representative sequences and template reaction strings, not measured constructs.",
+  "inputs": {
+    "shortlist": {
+      "path": "D:\\biological\\BioCandidateRanker\\configs\\10hda_candidate_shortlist.json",
+      "sha256": "67a481fccf5005203a9635c4ead8bb4773c8b4ccd56992f7a4c3ac706e17e6e5"
+    },
+    "ladder_seed": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\10hda-small-model\\hda_substrate_ladder-seed.csv",
+      "sha256": "02536708edfb3ce5dd3b05b046bb3945fa233996d5bf20eaa71286f4f753cb50"
+    },
+    "pilot_fba": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\fusion-yeast-pilot\\pilot_results.json",
+      "sha256": "0bffa96f67e09d14283613d5428a0f44c5d4eab1571580767d23046ac1858dec"
+    },
+    "task_predictions": {
+      "task1": {
+        "path": "D:\\biological\\BioCandidateRanker\\artifacts\\10h2da-yeast-prediction\\task1_10h2da_pathway-predictions.json",
+        "sha256": "5526a524c2e961ffa7d02c14724c474b425db312867a08d1827d30068f9502e6"
+      },
+      "task2": {
+        "path": "D:\\biological\\BioCandidateRanker\\artifacts\\10h2da-yeast-prediction\\task2_10hda_terminal_oxidation-predictions.json",
+        "sha256": "31efb4301eddc189aa036371c6551e213c43dc480711db7edc2ed5d498b1567a"
+      }
+    },
+    "prior_checkpoint": "artifacts/full-homology-baseline/best.pt"
+  },
+  "substrate_feature_contract": [
+    "heavy_atoms",
+    "mol_weight",
+    "clogp",
+    "rotatable_bonds",
+    "h_bond_donors",
+    "h_bond_acceptors",
+    "n_carbons",
+    "carbon_chain_length",
+    "n_double_bonds",
+    "n_triple_bonds",
+    "aromatic_atom_ratio",
+    "flag_carboxylic_acid",
+    "flag_alcohol",
+    "flag_aldehyde",
+    "flag_ketone",
+    "flag_thioester",
+    "flag_coa",
+    "flag_diacid",
+    "flag_ester",
+    "flag_phosphate",
+    "flag_omega_hydroxy_acid"
+  ],
+  "uniprot_replacements": {
+    "C7A8S0": {
+      "replacement": "Q2MHE2",
+      "reason": "C7A8S0 deleted in UniProt (verified 2026-11-28); Q2MHE2 is a provisional unreviewed CYP153 replacement pending source-paper verification"
+    }
+  },
+  "counts": {
+    "roster": 20,
+    "ladder_sampled": 223,
+    "ladder_pairs": 794,
+    "block_a_curated_pairs": 18,
+    "total_rows": 812
+  },
+  "ladder_stratification": "up to 2 per (form, chain)"
+}

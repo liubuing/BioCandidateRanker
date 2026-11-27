@@ -1,0 +1,58 @@
+{
+  "smoke": "specialist_head_synthetic_end_to_end",
+  "date": "2026-11-28",
+  "SYNTHETIC": true,
+  "claim_boundary": "Synthetic labels from a documented generative process; proves the fit/calibrate/evaluate machinery on real feature rows only. The fitted head carries no biological information and must never be used for ranking, reporting, or selection.",
+  "generative_process": {
+    "label": "prior_mean + 0.04*(chain-10) + 0.30*acid - 0.40*aldehyde + family_bias + N(0, 0.5)",
+    "family_bias": {
+      "alcohol_dehydrogenase": 0.2,
+      "aldehyde_dehydrogenase": 0.8,
+      "cyp_omega_hydroxylase": -0.3,
+      "thioesterase": 0.1,
+      "acyl_coa_synthetase": 0.05,
+      "beta_oxidation": 0.35
+    },
+    "noise_sd": 0.5,
+    "seed": 20261128,
+    "motivation": "mimics within-family substrate dependence and form bias measured in substrate_residual_analysis.json"
+  },
+  "split": {
+    "train": 598,
+    "validation": 150,
+    "family_cold_test": 62,
+    "held_out_families": [
+      "thioesterase",
+      "acyl_coa_synthetase"
+    ]
+  },
+  "fit": {
+    "rows": 598,
+    "residual_sd": 0.471251010437777
+  },
+  "validation_in_domain": {
+    "before_calibration": {
+      "rows": 150.0,
+      "rmse_prior": 0.7468874122195794,
+      "rmse_corrected": 0.52766462580693,
+      "coverage_2sigma": 1.0
+    },
+    "after_calibration": {
+      "rows": 150.0,
+      "rmse_prior": 0.7468874122195794,
+      "rmse_corrected": 0.52766462580693,
+      "coverage_2sigma": 0.9466666666666667
+    }
+  },
+  "calibration": {
+    "calibration_scale": 0.38374442977378515,
+    "pre_calibration_2sigma_coverage": 1.0,
+    "validation_rows": 150
+  },
+  "family_cold_test": {
+    "rows": 62.0,
+    "rmse_prior": 0.6056396330120555,
+    "rmse_corrected": 0.5176745753735777,
+    "coverage_2sigma": 0.9354838709677419
+  }
+}
