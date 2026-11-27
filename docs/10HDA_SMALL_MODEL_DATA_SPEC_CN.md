@@ -187,3 +187,33 @@ paxDb/文献蛋白丰度、菌株滴度弱标签、FBA 通量上下文。
   不构成任何性能或可用性声明。阴性数据缺口与未校准区间必须随任何结果一并报告。
 - 本规格是草案：字段、门槛、文件清单均未冻结；冻结前采集的行只能作为演练数据，
   不得进入正式训练集。
+
+## 7. 离线入库与检查
+
+2026-11-28 增加了正式拟合前的离线检查。公开来源的直接实测可以按本规格审查。
+现有领域矩阵只提供候选、结构描述和先验预测，SynBioFooDB 的制造记录可以用于找原文。
+当前专精数据交付路径还没有通过检查的实测文件，预检会报告缺项。
+
+```powershell
+$env:PYTHONPATH = 'src'
+python -m biocandidate.specialist_intake `
+  --records artifacts/10hda-small-model/hda_records.jsonl `
+  --checkpoint artifacts/full-homology-baseline/best.pt
+```
+
+JSONL 是现有交付表连接后供程序读取的版本。用仓库的 `normalized_kinetics` v1 标签格式，
+同一次测量的直接端点放在同一行。每行附 `measurement_id`、`source_locator`、`family_id`、
+`campaign_id`、`split`、`reaction` 和 `assay_conditions`，后者包含 `ph`、`temperature_c`、
+`readout`、`buffer`。已知批次填 `batch_id`。训练和校准用的 `kcat` 行附 `prior_kcat`，
+含 `mean`、`sd`、`checkpoint_sha256`，三者来自绑定的先验。由 `kcat` 和 `Km` 算出的比值
+单列记录推导依据。未检出和删失保存在 `hda_negatives.csv`。
+
+检查报告分开统计独立测量和各端点，拒绝重复来源行、混合测定条件的候选组，以及跨划分重复的
+家族 ID、候选组、确切序列和已登记批次。家族归属仍需冻结前实际运行 MMseqs2 确定。
+通过检查需审定并冻结协议，记录 `frozen_inputs.records_sha256` 和
+`frozen_inputs.prior_checkpoint_sha256`。`fit_kcat` 用训练集拟合、验证集校准，测试数据仅做
+入库检查。`Km` 和效率端点能入库计数，分别训练与验收。前瞻盲测仍按 E 节执行。
+
+专精头可选用简单的长度和氨基酸组成特征及其与底物的交互，能在同底物同家族内对不同序列给出
+不同修正。用 `evaluate_campaigns` 比较先验和专精头的组内排序；区间验证同时报覆盖率和宽度。
+有相关性的同批测量需要另看独立实验组上的覆盖。当前合成测试仅验证程序行为。

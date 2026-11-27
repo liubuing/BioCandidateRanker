@@ -74,15 +74,30 @@ def test_correction_is_bounded():
 
 
 def test_calibration_moves_coverage_toward_nominal():
-    rows = make_rows(300, seed=3)
+    train = make_rows(300, seed=3)
+    rows = make_rows(150, seed=31)
     head = SpecialistHead(FEATURES, FAMILIES)
-    head.fit(rows, prior_identity=PRIOR_ID)
+    head.fit(train, prior_identity=PRIOR_ID)
     before = head.evaluate(rows)["coverage_2sigma"]
-    head.calibrate(rows, target_coverage=0.95)
+    result = head.calibrate(rows, target_coverage=0.95)
+    assert head.calibrate(rows, target_coverage=0.95) == result
     after = head.evaluate(rows)["coverage_2sigma"]
     # before calibration intervals are intentionally wide; after, near 0.95
     assert after <= before + 1e-9
     assert 0.90 <= after <= 1.0
+
+
+def test_sequence_features_can_change_same_family_same_substrate_ranking():
+    train = [SpecialistRow(0, 1, [2, 0, 0], "f1", observed, sequence)
+             for _ in range(20)
+             for observed, sequence in [(-0.5, "AELG"), (0.5, "FWRG")]]
+    evaluation = [SpecialistRow(0, 1, [2, 0, 0], "f1", observed, sequence, "comparison")
+                  for observed, sequence in [(-0.5, "AELP"), (0.5, "FWKP")]]
+    head = SpecialistHead(FEATURES, FAMILIES, sequence_context=True)
+    head.fit(train, PRIOR_ID)
+    metrics = head.evaluate_campaigns(evaluation)["macro_average"]
+    assert metrics["prior"]["pairwise_accuracy"] == 0.5
+    assert metrics["specialist"]["pairwise_accuracy"] == 1.0
 
 
 def test_unknown_family_is_handled():
