@@ -52,6 +52,24 @@ def test_intake_rejects_rows_that_would_inflate_or_leak_evidence(tmp_path, secon
         audit_intake(PROTOCOL, records)
 
 
+@pytest.mark.parametrize(("side_substrates", "extra_substrate"), [
+    (("CCCCCC(=O)O", "CCCCCCCC(=O)O"), "CCCCO"),
+    (("CCCCCC(=O)O", "CCCCCCCCO"), "CCCCCCCC(=O)O"),
+])
+def test_ladder_only_counts_free_acid_and_carboxylate_once(tmp_path, side_substrates, extra_substrate):
+    def row(i, smiles):
+        return dict(_fixture(f"m{i}", "train"), substrate_smiles=smiles, campaign_id=f"c{i}")
+
+    rows = [row(i, smiles) for i, smiles in enumerate(("CCCC(=O)O", "CCCC(=O)[O-]", *side_substrates))]
+    path = _write(tmp_path / "records.jsonl", *rows)
+    result = audit_intake(PROTOCOL, path)
+    assert result["independent_measurements"] == 4
+    assert result["incomplete_ladders"] == ["family-train"]
+
+    _write(path, *rows, row(len(rows), extra_substrate))
+    assert audit_intake(PROTOCOL, path)["incomplete_ladders"] == []
+
+
 def test_fit_uses_frozen_inputs_and_excludes_test_labels(tmp_path):
     checkpoint = tmp_path / "fixture-checkpoint"
     checkpoint.write_bytes(b"fixture checkpoint")

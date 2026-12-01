@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2976453/",
+  "started_utc": "2026-12-01T02:38:33.032922+00:00",
+  "no_auth_or_challenge_bypass": true,
+  "http_status": 200,
+  "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2976453/",
+  "content_type": "text/html; charset=utf-8",
+  "status": "acquired",
+  "bytes": 196696,
+  "sha256": "dbcb2d97e6d6e8bd9aedb21c6eafc31186f8bc2e1c32aae62bcdc921391f4c61"
+}

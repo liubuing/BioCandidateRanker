@@ -1,0 +1,716 @@
+{
+  "schema_version": 1,
+  "task": "parallel_B_oxidation_campaign_discovery",
+  "reviewed_on_utc": "2026-12-01T02:06:32.972194+00:00",
+  "status": "bounded_first_batch_complete_no_formal_admission",
+  "specialist_protocol_version": "0.2",
+  "protocol_observed": {
+    "path_at_review": "configs/10hda_small_model_data_protocol.json",
+    "sha256_at_review": "5bbe23943fb4ac519f225bd2695c11b2d5b23a1db9c7a74611d7c636ac1e5bfa",
+    "not_changed": true,
+    "interpretation": "C4–C18 fatty-acid derivative specialist; no post2023 criterion and no UniKP-development homology-cold criterion applied."
+  },
+  "counts": {
+    "source_works_listed": 5,
+    "local_original_PDF_primary_works": 1,
+    "full_official_web_primary_works": 1,
+    "original_author_uploaded_fulltext_web_works": 1,
+    "original_table_excerpt_only_works": 1,
+    "metadata_and_discovery_only_works": 1,
+    "locally_or_full_primary_confirmed_numeric_fits_transcribed": 8,
+    "provisional_indexed_original_table_pairs_separate": 6,
+    "same_fit_endpoint_triples_not_independent_outputs": true,
+    "nominal_six_yeast_construct_grid": 36,
+    "actual_Green_nonempty_cells": null,
+    "strict_at_least_five_condition_matched_construct_campaigns_proven": 0,
+    "formal_admissions": 0,
+    "protocol_or_formal_data_writes": 0,
+    "author_contact_or_messages_sent": 0,
+    "bailian_used": false
+  },
+  "campaign_verdict": "No source is promoted to a completed≥5construct constant-condition campaign. Green is the largest direct yeast panel but NAD differs across groups; CYP1532021 has4 rather than5 kinetic constructs. Small ladders remain useful discovery evidence without being relabeled as campaigns.",
+  "independence_policy": [
+    "One enzyme–substrate fitted curve is one measurement object; kcat, Km and their ratio are correlated endpoints, not three new measurements.",
+    "NAD/NADP varied axes are not automatically carbon-substrate Km axes.",
+    "Total hydroxylation and omega/omega-minus-one product endpoints are not counted as separate independent measurements of the same underlying assay.",
+    "Literature-thesis duplicates, models, relative activities, TTN, conversion and titers are not new direct kcat/Km.",
+    "Independent protein-preparation counts remain unknown where only assay replicates were reported."
+  ],
+  "source_reviews": [
+    {
+      "id": "OX-CYP153-2021",
+      "doi": "10.1021/acscatal.0c05193",
+      "title": "Substrate Anchoring and Flexibility Reduction in CYP153A M.aq Leads to Highly Improved Efficiency toward Octanoic Acid",
+      "source_organism": "Marinobacter aquaeolei",
+      "scope": "Environmental fatty-acid hydroxylase; no pathogen/AMR/virulence branch pursued.",
+      "actual_protein": "CYP153A M.aq WT/R/RT/RLT, reconstituted with CamA and CamB for Table 1. Screening fusion constructs are not silently assigned to the kinetic measurements.",
+      "source_urls": [
+        "https://pubs.acs.org/doi/10.1021/acscatal.0c05193",
+        "https://smarques.weebly.com/uploads/1/9/3/0/19305219/2021_acscatal.0c05193.pdf"
+      ],
+      "evidence_grade": "original_author_hosted_PDF_downloaded_and_Table1_visually_read",
+      "primary_pdf": {
+        "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/cyp153-2021-author-primary.pdf",
+        "sha256": "e67ba86f544150d11a2d32a9878961f73258633bc1494c91926fbf4aa591a905",
+        "bytes": 3817367
+      },
+      "primary_receipt": {
+        "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/cyp153-2021-author-primary.pdf.receipt.json",
+        "sha256": "f7fa8d55c2c6d3fd2daad204c8cb2dbc379755f4e526349c0524cee173049859",
+        "bytes": 482
+      },
+      "table1_source_render": {
+        "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/cyp153-2021-table1-source.png",
+        "sha256": "954da2b795894a4cc9beb7226076214e94f4def1bf55a0735649edfa5770cadc",
+        "bytes": 654089
+      },
+      "derived_text_not_original": {
+        "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/cyp153-2021-derived-text.txt",
+        "sha256": "da5b3b76bd5ccd35b5b16bab0f31e762812113582369288d2de84da4a9d51a21",
+        "bytes": 44061
+      },
+      "locator": "Table 1, original PDF page 4 / journal page 3185; preceding kinetic discussion.",
+      "license": {
+        "metadata": {
+          "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1021_acscatal.0c05193.json",
+          "sha256": "f270ebe665aab19ec0410fcf88eb98943369bc0876387fec954122d9eb1f6cfc",
+          "bytes": 9317
+        },
+        "receipt": {
+          "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1021_acscatal.0c05193.json.receipt.json",
+          "sha256": "0723888732e8ba97c7d6c17613148357c332265f2596d19747d99cc7411bf979",
+          "bytes": 1459
+        },
+        "DOI_as_registered": "10.1021/acscatal.0c05193",
+        "license_records_as_registered": [
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2021,
+                  2,
+                  24
+                ]
+              ],
+              "date-time": "2021-02-24T00:00:00Z",
+              "timestamp": 1614124800000
+            },
+            "content-version": "unspecified",
+            "delay-in-days": 0,
+            "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+          }
+        ],
+        "metadata_not_measurement": true
+      },
+      "article_license_status": "CC-BY-NC-ND-4.0 explicitly registered; not promoted to unrestricted CC-BY-4 data reuse.",
+      "independent_measurement_deposit_license": "SI/dataset license not checked; article restriction does not prove every separate deposit is unavailable. No guessed supplementary DOI or file path used.",
+      "rows": [
+        {
+          "construct_id": "WT",
+          "mutation_as_source": "WT",
+          "substrate": "octanoic acid",
+          "carbon_chain_length": 8,
+          "chemical_form": "free_acid",
+          "Km_raw": "7.5",
+          "Km_unit": "mM",
+          "kcat_raw": "0.14",
+          "kcat_unit": "min^-1",
+          "efficiency_raw": "0.018",
+          "efficiency_unit": "min^-1 mM^-1",
+          "independent_fit_key": "CYP153-2021-Table1-WT",
+          "three_endpoints_same_fit_not_three_samples": true
+        },
+        {
+          "construct_id": "R",
+          "mutation_as_source": "Q129R",
+          "substrate": "octanoic acid",
+          "carbon_chain_length": 8,
+          "chemical_form": "free_acid",
+          "Km_raw": "4.1",
+          "Km_unit": "mM",
+          "kcat_raw": "1.25",
+          "kcat_unit": "min^-1",
+          "efficiency_raw": "0.31",
+          "efficiency_unit": "min^-1 mM^-1",
+          "independent_fit_key": "CYP153-2021-Table1-R",
+          "three_endpoints_same_fit_not_three_samples": true
+        },
+        {
+          "construct_id": "RT",
+          "mutation_as_source": "Q129R/M228T",
+          "substrate": "octanoic acid",
+          "carbon_chain_length": 8,
+          "chemical_form": "free_acid",
+          "Km_raw": "0.68",
+          "Km_unit": "mM",
+          "kcat_raw": "1.38",
+          "kcat_unit": "min^-1",
+          "efficiency_raw": "2.02",
+          "efficiency_unit": "min^-1 mM^-1",
+          "independent_fit_key": "CYP153-2021-Table1-RT",
+          "three_endpoints_same_fit_not_three_samples": true
+        },
+        {
+          "construct_id": "RLT",
+          "mutation_as_source": "Q129R/V141L/M228T",
+          "substrate": "octanoic acid",
+          "carbon_chain_length": 8,
+          "chemical_form": "free_acid",
+          "Km_raw": "0.3",
+          "Km_unit": "mM",
+          "kcat_raw": "0.81",
+          "kcat_unit": "min^-1",
+          "efficiency_raw": "2.72",
+          "efficiency_unit": "min^-1 mM^-1",
+          "independent_fit_key": "CYP153-2021-Table1-RLT",
+          "three_endpoints_same_fit_not_three_samples": true
+        }
+      ],
+      "confirmed_independent_curve_fit_count": 4,
+      "unique_construct_count": 4,
+      "minimum_five_construct_campaign": false,
+      "conditions_as_reported": {
+        "ph": 7.4,
+        "buffer": "100 mM potassium phosphate",
+        "P450_uM_range": [
+          0.5,
+          1
+        ],
+        "substrate_mM_range": [
+          0.01,
+          5
+        ],
+        "NADH_mM": 1,
+        "DMSO_percent": 2,
+        "CYP_CamA_CamB_ratio": "1:5:10",
+        "cofactor_regeneration": true,
+        "temperature_c_for_MM_Table1": null,
+        "temperature_note": "Figure 1 product-formation screening says 30°C/1h; not automatically transferred to the separate Table 1 MM fits.",
+        "readout": "Author experimental MM kinetic fits; detailed analytical/rate-window method assigned to SI, not independently verified in this bounded pass."
+      },
+      "unclosed_reasons": [
+        "Only four kinetic constructs; additional screened variants report product formation, not additional MM labels.",
+        "WT Km is explicitly apparent and exceeds octanoate solubility; substrate maximum 5 mM is below reported WT Km 7.5 mM. Preserve uncertainty rather than convert it into a strict generic-pool five-Km gate.",
+        "Exact assayed full sequences/tags, MM temperature and detailed readout/linear-window evidence need original SI.",
+        "No independent open measurement-deposit permission established."
+      ],
+      "formal_admission": false
+    },
+    {
+      "id": "OX-ALKJ-2014",
+      "doi": "10.1128/AEM.04297-13",
+      "title": "Biochemical Analysis of Recombinant AlkJ from Pseudomonas putida Reveals a Membrane-Associated, Flavin Adenine Dinucleotide-Dependent Dehydrogenase Suitable for the Biosynthetic Production of Aliphatic Aldehydes",
+      "source_organism": "Pseudomonas putida GPo1",
+      "actual_protein": "Purified N-His6 AlkJ (UniProt Q00593), detergent-solubilized dimer; this version was chosen for further experiments.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3993173/",
+      "evidence_grade": "official_full_web_primary_read_Table1_and_assay_methods",
+      "locator": "Table 1; Enzyme assays; Results: substrate specificity; cloning/purification.",
+      "license_statement_as_source": "Copyright © 2014, American Society for Microbiology. All Rights Reserved.",
+      "license_status": "Readable primary, no CC0/CC-BY4 grant established; not release-cleared.",
+      "rows": [
+        {
+          "substrate": "1-butanol",
+          "carbon_chain_length_of_fatty_moiety": 4,
+          "chemical_form": "alcohol",
+          "Km_raw": "194",
+          "Km_unit": "µM",
+          "kcat_raw": "0.24",
+          "kcat_unit": "s^-1",
+          "efficiency_raw": "1.2",
+          "efficiency_unit": "mM^-1 s^-1",
+          "Ki_raw": null,
+          "Ki_unit": null,
+          "independent_fit_key": "AlkJ-2014-Table1-1-butanol",
+          "three_endpoints_same_fit_not_three_samples": true
+        },
+        {
+          "substrate": "1-hexanol",
+          "carbon_chain_length_of_fatty_moiety": 6,
+          "chemical_form": "alcohol",
+          "Km_raw": "37.5",
+          "Km_unit": "µM",
+          "kcat_raw": "0.38",
+          "kcat_unit": "s^-1",
+          "efficiency_raw": "10.0",
+          "efficiency_unit": "mM^-1 s^-1",
+          "Ki_raw": "399",
+          "Ki_unit": "µM",
+          "independent_fit_key": "AlkJ-2014-Table1-1-hexanol",
+          "three_endpoints_same_fit_not_three_samples": true
+        },
+        {
+          "substrate": "1-octanol",
+          "carbon_chain_length_of_fatty_moiety": 8,
+          "chemical_form": "alcohol",
+          "Km_raw": "39.0",
+          "Km_unit": "µM",
+          "kcat_raw": "0.39",
+          "kcat_unit": "s^-1",
+          "efficiency_raw": "9.9",
+          "efficiency_unit": "mM^-1 s^-1",
+          "Ki_raw": "95",
+          "Ki_unit": "µM",
+          "independent_fit_key": "AlkJ-2014-Table1-1-octanol",
+          "three_endpoints_same_fit_not_three_samples": true
+        },
+        {
+          "substrate": "ω-hydroxy lauric acid methyl ester (HLAMe)",
+          "carbon_chain_length_of_fatty_moiety": 12,
+          "chemical_form": "omega_hydroxy_ester",
+          "Km_raw": "20.9",
+          "Km_unit": "µM",
+          "kcat_raw": "0.51",
+          "kcat_unit": "s^-1",
+          "efficiency_raw": "24.5",
+          "efficiency_unit": "mM^-1 s^-1",
+          "Ki_raw": "125",
+          "Ki_unit": "µM",
+          "independent_fit_key": "AlkJ-2014-Table1-ω-hydroxy lauric acid methyl ester (HLAMe)",
+          "three_endpoints_same_fit_not_three_samples": true
+        }
+      ],
+      "confirmed_independent_curve_fit_count": 4,
+      "unique_construct_count": 1,
+      "minimum_five_construct_campaign": false,
+      "conditions_as_reported": {
+        "ph": 7.5,
+        "temperature_c": 30,
+        "buffer": "50 mM sodium phosphate",
+        "enzyme_uM": 0.2,
+        "DCPIP_mM": 0.1,
+        "PMS_mM": 0.2,
+        "THF_percent": 0.5,
+        "readout": "Initial DCPIP reduction at 600 nm, calibrated and background slope subtracted. Product GC verification is a separate HLAMe experiment, not the Table 1 kcat readout.",
+        "replicates": "triplicate assays; independent protein preparations not established."
+      },
+      "unclosed_reasons": [
+        "One enzyme with four carbon substrates is a substrate ladder, not four constructs.",
+        "Longer alcohol fits include substrate inhibition; preserve Ki/model.",
+        "Full final N-terminal junction is not closed; source cloning/results assign pASK-IBA5+/35+ tags differently.",
+        "Q1-varied kinetics is a cofactor-axis assay and not another fatty-alcohol substrate label.",
+        "Public redistribution permission and coupling saturation qualification remain unclosed."
+      ],
+      "formal_admission": false
+    },
+    {
+      "id": "OX-CYP153-2012",
+      "doi": "10.1039/C2CC18103G",
+      "title": "Bacterial CYP153A monooxygenases for the synthesis of omega-hydroxylated fatty acids",
+      "source_organism": "Marinobacter aquaeolei",
+      "actual_protein": "CYP153A M.aq WT and G307A; other species in discovery are not pooled into this kinetic table.",
+      "source_urls": [
+        "https://pubs.rsc.org/en/content/articlehtml/2012/cc/c2cc18103g",
+        "https://elib.uni-stuttgart.de/server/api/core/bitstreams/769f614f-f8d2-443a-8ae3-182dbc5741a3/content"
+      ],
+      "evidence_grade": "primary_table_excerpt_indexed_and_original_author_thesis_lead; no full raw paper downloaded",
+      "locator": "Original paper Table 2; author thesis Table 3.10 is overlapping evidence, not new labels.",
+      "license": {
+        "metadata": {
+          "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1039_C2CC18103G.json",
+          "sha256": "7da55155b8fcb9ff111d82f1c91d7865ef0f0322c2cf040e2d69271117035769",
+          "bytes": 8739
+        },
+        "receipt": {
+          "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1039_C2CC18103G.json.receipt.json",
+          "sha256": "a7c948907839d2817ee6ed7375083e3165b71f7f1207a6befeb9e660bfbd06d4",
+          "bytes": 820
+        },
+        "DOI_as_registered": "10.1039/c2cc18103g",
+        "license_records_as_registered": [],
+        "metadata_not_measurement": true
+      },
+      "license_status": "No open license in Crossref; publisher access failed403, no retry/challenge bypass. No release-cleared grant established.",
+      "provisional_original_table_pairs": [
+        {
+          "construct": "WT",
+          "substrate": "octanoic acid",
+          "carbon_chain_length": 8,
+          "Km_raw": "5.15 ± 0.04",
+          "Km_unit": "mM",
+          "kcat_raw": "0.13 ± 0.01",
+          "kcat_unit": "min^-1",
+          "verification": "indexed original-table excerpt; no local raw visual verification"
+        },
+        {
+          "construct": "WT",
+          "substrate": "nonanoic acid",
+          "carbon_chain_length": 9,
+          "Km_raw": "0.217 ± 0.009",
+          "Km_unit": "mM",
+          "kcat_raw": "0.24 ± 0.02",
+          "kcat_unit": "min^-1",
+          "verification": "indexed original-table excerpt; no local raw visual verification"
+        },
+        {
+          "construct": "WT",
+          "substrate": "myristic acid",
+          "carbon_chain_length": 14,
+          "Km_raw": "0.036 ± 0.004",
+          "Km_unit": "mM",
+          "kcat_raw": "4.3 ± 0.2",
+          "kcat_unit": "min^-1",
+          "verification": "indexed original-table excerpt; no local raw visual verification"
+        },
+        {
+          "construct": "G307A",
+          "substrate": "octanoic acid",
+          "carbon_chain_length": 8,
+          "Km_raw": "4.84 ± 0.36",
+          "Km_unit": "mM",
+          "kcat_raw": "2.55 ± 0.26",
+          "kcat_unit": "min^-1",
+          "verification": "indexed original-table excerpt; no local raw visual verification"
+        },
+        {
+          "construct": "G307A",
+          "substrate": "nonanoic acid",
+          "carbon_chain_length": 9,
+          "Km_raw": "0.245 ± 0.008",
+          "Km_unit": "mM",
+          "kcat_raw": "4.0 ± 0.3",
+          "kcat_unit": "min^-1",
+          "verification": "indexed original-table excerpt; no local raw visual verification"
+        },
+        {
+          "construct": "G307A",
+          "substrate": "myristic acid",
+          "carbon_chain_length": 14,
+          "Km_raw": "0.035 ± 0.004",
+          "Km_unit": "mM",
+          "kcat_raw": "7.5 ± 0.5",
+          "kcat_unit": "min^-1",
+          "verification": "indexed original-table excerpt; no local raw visual verification"
+        }
+      ],
+      "source_reported_readout_in_excerpt": "Steady-state conversion measured by GC; unlike a NADH-consumption-only P450 proxy.",
+      "unique_construct_count": 2,
+      "provisional_curve_fit_count": 6,
+      "confirmed_full_raw_visual_curve_fit_count": 0,
+      "minimum_five_construct_campaign": false,
+      "unclosed_reasons": [
+        "Only two constructs per matched fatty-acid condition.",
+        "Do not sum thesis/paper duplicate values, selectivity percentages, conversion endpoints and fitted kcat/Km as separate independent measurements.",
+        "Cross-document C8 joining with 2021 R/RT/RLT could nominally reach five unique constructs only after proving identical assay conditions, sequence identity and permissible reuse; not performed or approved."
+      ],
+      "formal_admission": false
+    },
+    {
+      "id": "OX-SCADH-1993",
+      "doi": "10.1016/S0021-9258(18)53028-3",
+      "pmid": "8463307",
+      "title": "Inversion of the substrate specificity of yeast alcohol dehydrogenase",
+      "source_organism": "Saccharomyces cerevisiae",
+      "actual_proteins": [
+        "ScADH I WT",
+        "T48S",
+        "W57M",
+        "W93A",
+        "T48S:W93A",
+        "T48S:W57M:W93A"
+      ],
+      "source_url": "https://www.researchgate.net/publication/14736618_Inversion_of_substrate_specificity_of_yeast_alcohol_dehydrogenase",
+      "evidence_grade": "original_author_uploaded_article_fulltext_read_on_web; table-caption/OCR inspection, not raw PDF visual transcription",
+      "license": {
+        "metadata": {
+          "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1016_S0021-92581853028-3.json",
+          "sha256": "e5cba811540894f5feb87efc3315490d8e836dd86e1db6605c2b145eeda578c4",
+          "bytes": 11832
+        },
+        "receipt": {
+          "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1016_S0021-92581853028-3.json.receipt.json",
+          "sha256": "eaa3530bbf6e38221031d99aab1bf254f58ea550a7768ec400608aef57935764",
+          "bytes": 2165
+        },
+        "DOI_as_registered": "10.1016/s0021-9258(18)53028-3",
+        "license_records_as_registered": [
+          {
+            "start": {
+              "date-parts": [
+                [
+                  1993,
+                  4,
+                  1
+                ]
+              ],
+              "date-time": "1993-04-01T00:00:00Z",
+              "timestamp": 733622400000
+            },
+            "content-version": "tdm",
+            "delay-in-days": 0,
+            "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+          },
+          {
+            "start": {
+              "date-parts": [
+                [
+                  1993,
+                  4,
+                  1
+                ]
+              ],
+              "date-time": "1993-04-01T00:00:00Z",
+              "timestamp": 733622400000
+            },
+            "content-version": "tdm",
+            "delay-in-days": 0,
+            "URL": "https://www.elsevier.com/legal/tdmrep-license"
+          },
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2020,
+                  10,
+                  14
+                ]
+              ],
+              "date-time": "2020-10-14T00:00:00Z",
+              "timestamp": 1602633600000
+            },
+            "content-version": "vor",
+            "delay-in-days": 10058,
+            "URL": "http://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "metadata_not_measurement": true
+      },
+      "license_status": "Official Crossref VOR CC-BY-4.0 from2020-10-14; TDM-only records are separately preserved, not confused with this grant.",
+      "parent_also_reviewing_same_work": true,
+      "no_duplicate_Green_PDF_or_data_file_generated": true,
+      "Table_IV": {
+        "carbon_substrates_in_scope": [
+          "1-butanol",
+          "1-pentanol",
+          "1-hexanol",
+          "1-heptanol",
+          "1-octanol",
+          "1-nonanol"
+        ],
+        "constructs": 6,
+        "substrates": 6,
+        "maximum_theoretical_grid_cells": 36,
+        "actual_nonempty_fit_count": null,
+        "actual_NA_ND_censored_count": null,
+        "reason_counts_unknown": "OCR column ordering cannot be verified reliably; no numeric grid transcribed or imputed.",
+        "units_as_source": {
+          "turnover": "s^-1",
+          "Km": "mM",
+          "V_over_K": "M^-1 s^-1"
+        },
+        "common_conditions": {
+          "temperature_c": 30,
+          "ph": 7.3,
+          "buffer": "83 mM potassium phosphate,40 mM KCl,0.25 mM EDTA",
+          "readout": "Author steady-state initial velocity/MM kinetics; reporter details need exact source confirmation."
+        },
+        "fixed_NAD_groups_mM": [
+          {
+            "NAD_mM": 2,
+            "constructs": [
+              "WT",
+              "T48S"
+            ]
+          },
+          {
+            "NAD_mM": 5,
+            "constructs": [
+              "W93A",
+              "T48S:W93A"
+            ]
+          },
+          {
+            "NAD_mM": 10,
+            "constructs": [
+              "W57M",
+              "T48S:W57M:W93A"
+            ]
+          }
+        ],
+        "author_calls_NAD_saturating": true,
+        "literal_same_cofactor_group_max_constructs": 2,
+        "minimum_five_constant_condition_campaign_proven": false
+      },
+      "Table_V_separate": {
+        "scope": "Secondary/branched alcohols; separate from the TableIV primary-alcohol grid.",
+        "actual_count": null,
+        "cofactor_conditions": "Different NAD concentrations by constructs, also not a single matched-condition six-construct group.",
+        "no_merge_with_Table_IV": true
+      },
+      "unclosed_reasons": [
+        "Actual TableIV nonempty and censored-cell counts remain unverified; no guessing to fill36cells.",
+        "NAD2/5/10mM differs by construct; whether source-declared saturation permits a functional-condition comparison is a protocol-owner decision, not silently treated as constant concentration.",
+        "Horse/monkey comparison values and prior-reference values are not new yeast constructs.",
+        "Raw mutation numbering must be mapped to the actual full yeast sequence; no automatic position transfer to a UniProt sequence."
+      ],
+      "formal_admission": false
+    },
+    {
+      "id": "OX-ARABIDOPSIS-ALDH3H1-2014",
+      "doi": "10.1016/j.bbapap.2014.01.008",
+      "pmid": "24463048",
+      "title": "Aldehyde dehydrogenase enzyme ALDH3H1 from Arabidopsis thaliana: Identification of amino acid residues critical for cofactor specificity",
+      "source_organism": "Arabidopsis thaliana",
+      "actual_protein": "ALDH3H1 (source identifies Q70DU8), native and cofactor-pocket variants.",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/24463048/",
+        "https://www.sciencedirect.com/science/article/pii/S1570963914000119"
+      ],
+      "evidence_grade": "official abstract plus registration metadata; full-table search excerpts are discovery only, not a verified numerical table",
+      "license": {
+        "metadata": {
+          "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1016_j.bbapap.2014.01.008.json",
+          "sha256": "b65ae6045f60a2a47c065d334322186eab7326e177c2f691f19d40e089d836ea",
+          "bytes": 22828
+        },
+        "receipt": {
+          "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1016_j.bbapap.2014.01.008.json.receipt.json",
+          "sha256": "9d0863d866f7d2598990f34cb3f40ee58eb4463643ffa19ac0c5343ac921dc99",
+          "bytes": 1499
+        },
+        "DOI_as_registered": "10.1016/j.bbapap.2014.01.008",
+        "license_records_as_registered": [
+          {
+            "start": {
+              "date-parts": [
+                [
+                  2014,
+                  3,
+                  1
+                ]
+              ],
+              "date-time": "2014-03-01T00:00:00Z",
+              "timestamp": 1393632000000
+            },
+            "content-version": "tdm",
+            "delay-in-days": 0,
+            "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+          }
+        ],
+        "metadata_not_measurement": true
+      },
+      "license_status": "Only Elsevier TDM license recorded; no CC0/CC-BY4 reuse grant established.",
+      "abstract_supported_variant_roster": [
+        "WT",
+        "E149Q",
+        "E149D",
+        "E149N",
+        "E149T",
+        "E149T/I200V",
+        "E149T/V178R/I200V"
+      ],
+      "nominal_roster_count": 7,
+      "same_table_complete_construct_count_verified": null,
+      "numerical_rows_transcribed": 0,
+      "carbon_context": [
+        "hexanal (C6)",
+        "trans-2-hexenal (C6)",
+        "nonanal (C9)",
+        "trans-2-nonenal (C9)"
+      ],
+      "endpoint_axis_warning": "Indexed tables vary NAD+/NADP+ with aldehyde held saturating. Their cofactor Km and kcat/Km must not be relabeled as hexanal/nonanal Km or carbon-substrate efficiency. A reaction kcat might support a carbon-context row only after full conditions and source mapping are closed.",
+      "units_in_discovery_excerpt_not_independently_verified": {
+        "cofactor_Km": "µM",
+        "kcat": "s^-1",
+        "cofactor_efficiency": "s^-1 mM^-1"
+      },
+      "unclosed_reasons": [
+        "Full original Table1/Table2, exact fit counts/conditions, actual construct chain and assay mapping not verified.",
+        "Cofactor-axis endpoints differ from the desired fatty-substrate axis.",
+        "Potential old WT/I200V reuse from2011 must be checked rather than counted anew.",
+        "No independent open measurement deposit identified."
+      ],
+      "formal_admission": false
+    }
+  ],
+  "scope_stops_not_deeply_reviewed": [
+    {
+      "source_title": "The plant pathogen enzyme AldC is a long-chain aliphatic aldehyde dehydrogenase",
+      "metadata_url": "https://par.nsf.gov/servlets/purl/10250851",
+      "reason": "Explicit plant-pathogen target; not pursued for sequence/performance data."
+    },
+    {
+      "source": "Vibrio harveyi fatty aldehyde dehydrogenase thesis/papers",
+      "reason": "Not selected for the requested nonpathogenic environmental/industrial set; no numerical data transcribed."
+    }
+  ],
+  "access_notes": [
+    "Publisher ACS/JBC/ScienceDirect/RSC requests returning403 were not retried or challenged.",
+    "A PMC jojoba page returned a browser challenge; no challenge interaction or data extracted there.",
+    "Author-hosted CYP153PDF was independently publicly accessible; reuse permission was checked separately via official Crossref.",
+    "An unrelated PubMed8443871 lookup was discarded; correct Green identity is8463307. No values or claims were taken from the unrelated record."
+  ],
+  "next_evidence_priorities": [
+    "For Green, obtain a legitimately accessible original TableIV/TableV visual source later, transcribe only actual values/bounds, and retain NAD strata. Parent already covers this work; do not duplicate its dataset.",
+    "For CYP153, check any independently licensed measurement SI/deposit and exact constructs before considering cross-document matched C8 joins. Article NCND alone does not establish separate-deposit terms.",
+    "For plant ALDH3H1, retrieve authorized primary full tables and resolve whether labels belong to carbon or cofactor axes before counting.",
+    "AlkJ supplies a four-substrate acid/alcohol-adjacent ladder but needs a separate same-substrate multi-construct source and lawful reuse permission."
+  ],
+  "immutable_evidence_inventory": [
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1016_S0021-92581853028-3.json",
+      "sha256": "e5cba811540894f5feb87efc3315490d8e836dd86e1db6605c2b145eeda578c4",
+      "bytes": 11832
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1016_S0021-92581853028-3.json.receipt.json",
+      "sha256": "eaa3530bbf6e38221031d99aab1bf254f58ea550a7768ec400608aef57935764",
+      "bytes": 2165
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1016_j.bbapap.2014.01.008.json",
+      "sha256": "b65ae6045f60a2a47c065d334322186eab7326e177c2f691f19d40e089d836ea",
+      "bytes": 22828
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1016_j.bbapap.2014.01.008.json.receipt.json",
+      "sha256": "9d0863d866f7d2598990f34cb3f40ee58eb4463643ffa19ac0c5343ac921dc99",
+      "bytes": 1499
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1021_acscatal.0c05193.json",
+      "sha256": "f270ebe665aab19ec0410fcf88eb98943369bc0876387fec954122d9eb1f6cfc",
+      "bytes": 9317
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1021_acscatal.0c05193.json.receipt.json",
+      "sha256": "0723888732e8ba97c7d6c17613148357c332265f2596d19747d99cc7411bf979",
+      "bytes": 1459
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1039_C2CC18103G.json",
+      "sha256": "7da55155b8fcb9ff111d82f1c91d7865ef0f0322c2cf040e2d69271117035769",
+      "bytes": 8739
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/crossref-10.1039_C2CC18103G.json.receipt.json",
+      "sha256": "a7c948907839d2817ee6ed7375083e3165b71f7f1207a6befeb9e660bfbd06d4",
+      "bytes": 820
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/cyp153-2021-author-primary.pdf",
+      "sha256": "e67ba86f544150d11a2d32a9878961f73258633bc1494c91926fbf4aa591a905",
+      "bytes": 3817367
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/cyp153-2021-author-primary.pdf.receipt.json",
+      "sha256": "f7fa8d55c2c6d3fd2daad204c8cb2dbc379755f4e526349c0524cee173049859",
+      "bytes": 482
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/cyp153-2021-derived-text.txt",
+      "sha256": "da5b3b76bd5ccd35b5b16bab0f31e762812113582369288d2de84da4a9d51a21",
+      "bytes": 44061
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/oxidation-raw/cyp153-2021-table1-source.png",
+      "sha256": "954da2b795894a4cc9beb7226076214e94f4def1bf55a0735649edfa5770cadc",
+      "bytes": 654089
+    }
+  ],
+  "validation": {
+    "all_local_evidence_hashes_verified": true,
+    "local_evidence_file_count": 12,
+    "confirmed_fit_count": 8,
+    "no_approved_campaign_inflation": true
+  }
+}

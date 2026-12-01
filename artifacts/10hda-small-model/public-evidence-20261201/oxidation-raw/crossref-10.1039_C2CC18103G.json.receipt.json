@@ -1,0 +1,23 @@
+{
+  "url": "https://api.crossref.org/works/10.1039%2FC2CC18103G",
+  "retrieved_at_utc": "2026-12-01T01:59:06.882456+00:00",
+  "kind": "official_registration_metadata_not_measurement",
+  "limit_bytes": 10485760,
+  "status": 200,
+  "final_url": "https://api.crossref.org/works/10.1039%2FC2CC18103G",
+  "content_type": "application/json",
+  "bytes": 8739,
+  "sha256": "7da55155b8fcb9ff111d82f1c91d7865ef0f0322c2cf040e2d69271117035769",
+  "license_metadata": [],
+  "title": [
+    "Bacterial CYP153A monooxygenases for the synthesis of omega-hydroxylated fatty acids"
+  ],
+  "links": [
+    {
+      "URL": "http://pubs.rsc.org/en/content/articlepdf/2012/CC/C2CC18103G",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ]
+}

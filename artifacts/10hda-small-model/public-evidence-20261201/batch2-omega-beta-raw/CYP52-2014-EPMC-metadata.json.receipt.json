@@ -1,0 +1,5 @@
+{
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1128/AEM.02886-13&resultType=core&format=json",
+  "retrieved_at_utc": "2026-12-01T02:32:17.074234+00:00",
+  "error": "TimeoutError: The read operation timed out"
+}

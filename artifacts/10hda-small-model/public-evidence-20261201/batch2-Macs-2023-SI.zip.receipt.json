@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10455477/bin/life-13-01643-s001.zip",
+  "started_utc": "2026-12-01T02:38:30.994536+00:00",
+  "no_auth_or_challenge_bypass": true,
+  "http_status": 200,
+  "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10455477/bin/life-13-01643-s001.zip",
+  "content_type": "text/html; charset=utf-8",
+  "status": "stopped_after_single_HTTPattempt",
+  "error_type": "AssertionError",
+  "detail": "notZIP"
+}

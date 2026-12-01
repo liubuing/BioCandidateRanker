@@ -1,0 +1,137 @@
+{
+  "reviewed_on": "2026-12-01",
+  "program": "10HDA C4-C18 specialist",
+  "batch": 2,
+  "official_audit": {
+    "ready_for_kcat_fit": false,
+    "blockers": [
+      "protocol_is_draft",
+      "missing_direct_measurements",
+      "prior_not_bound_to_frozen_protocol",
+      "insufficient_independent_measurements",
+      "insufficient_families",
+      "insufficient_campaign_coverage",
+      "insufficient_kcat_by_partition"
+    ],
+    "independent_measurements": 0,
+    "minimum_measurements": 300,
+    "counts_by_split": {
+      "train": {
+        "measurements": 0,
+        "log10_kcat": 0,
+        "log10_km": 0,
+        "log10_kcat_per_km": 0
+      },
+      "validation": {
+        "measurements": 0,
+        "log10_kcat": 0,
+        "log10_km": 0,
+        "log10_kcat_per_km": 0
+      },
+      "test": {
+        "measurements": 0,
+        "log10_kcat": 0,
+        "log10_km": 0,
+        "log10_kcat_per_km": 0
+      }
+    },
+    "campaigns": 0,
+    "families": 0,
+    "incomplete_ladders": [],
+    "records_sha256": null,
+    "prior_checkpoint_sha256": "4ffbde62ce889f553a125696678a50d94c68cac40a76d85a872300f38b725f13"
+  },
+  "official_gap": 300,
+  "new_admissions": 0,
+  "new_matched_campaigns": 0,
+  "review_files": {
+    "adh_aldh": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-review.json",
+      "sha256": "74a9538ad405851349121ca0903cd97b20500008b4cb524eb4a4290425b4a497"
+    },
+    "omega_beta": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-omega-beta-review.json",
+      "sha256": "9d1acc84ca42883f471c37f6201d02b8815271ee8223217bb0785da7ed4cfccd"
+    },
+    "acyl_coa": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-acyl-coa-review.json",
+      "sha256": "f9750b73b3e4a3324b5fece40b1d7910526ed39a1ad4e935a01d87a9bf4c2e36"
+    },
+    "strenda_index": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-strenda-index-screen.json",
+      "sha256": "11958adad2d8a52c587dd3e80a0eda7bd5df8adc7ec6843e5ba2708da12d038e"
+    },
+    "ganzhorn_original_table_membership": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-ganzhorn-table-v-check.json",
+      "sha256": "32d8467ef40e230d7c567e56ae025ef50902e190555632c6a95b62e96734fd87"
+    }
+  },
+  "review_counts_by_source_track": {
+    "adh_aldh": {
+      "new_source_works": 5,
+      "official_fullweb_primary_works_read": 1,
+      "indexed_original_table_and_methods_works": 2,
+      "abstract_and_metadata_only_works": 2,
+      "local_original_PDF_payloads": 0,
+      "strict_at_least_five_same_fixed_condition_campaigns_closed": 0,
+      "formal_admissions": 0,
+      "official_fullweb_MM_fit_measurement_contexts": 5,
+      "official_fullweb_distinct_enzyme_substrate_pairs": 4,
+      "indexed_original_MM_pairs_provisional": 8,
+      "indexed_original_Hill_kcat_pairs_provisional": 19,
+      "Hill_K0_5_rows_relabelled_as_Km": 0,
+      "new_formal_training_rows": 0,
+      "source_numeric_fit_measurement_contexts_preserved_with_evidence_grade": 32
+    },
+    "omega_beta": {
+      "new_measurement_primary_works_reviewed": 2,
+      "additional_source_screened_without_kinetic_rows": 1,
+      "new_primary_fatty_acid_derivative_measurement_candidates": 6,
+      "new_kcat_measurement_candidates": 4,
+      "new_Km_measurement_candidates": 6,
+      "additional_aromatic_ACX4_fit_outside_this_fatty_acid_branch": 1,
+      "strict_five_construct_campaigns": 0,
+      "all_row_gates_passed": 0,
+      "formal_admissions": 0,
+      "external_messages_sent": 0
+    },
+    "acyl_coa": {
+      "new_licensed_primary_sources_with_quantified_panel": 1,
+      "source_construct_attempts": 6,
+      "finite_constructs": 5,
+      "censored_construct_attempts_retained": 1,
+      "finite_original_endpoint_cells": 20,
+      "starred_original_endpoint_cells_retained": 4,
+      "finite_fatty_acid_Km_cells": 5,
+      "reported_reaction_kcat_cells": 5,
+      "candidate_same_method_partial_groups": 1,
+      "strict_campaigns_closed": 0,
+      "admitted_rows": 0,
+      "complete_assayed_chains_reconstructed": 0,
+      "distinct_fatty_substrates": 1,
+      "fatty_chain_lengths_from_current_code": [
+        4
+      ],
+      "fatty_chemical_forms_from_current_code": [
+        "acid"
+      ]
+    }
+  },
+  "candidate_count_policy": "Public source candidates and per-endpoint cells are not additive formal records. Groups must be validated under the project protocol.",
+  "existing_general_pool_check": {
+    "normalized_archives_reviewed": 24,
+    "normalized_records_reviewed": 62,
+    "registry_key_matches": 62,
+    "ordinary_host_and_anchor_name_matches": 0,
+    "scope": "Available normalized JSONL archives only, using the specialist anchor name and organism filters. This figure does not describe the whole temporal pool."
+  },
+  "pilot_template": {
+    "path": "outputs/01a104ed-cc72-74a0-9492-faacfa1bf2c1/10HDA_ADH_pilot_record.xlsx",
+    "sha256": "8c94532211b654e800942b5d18be613cad27b48adaf70ee0012dc8072b7e620d",
+    "initial_constructs": 6,
+    "groups": 4,
+    "planned_conditions": 24,
+    "wet_lab_records_received": 0,
+    "validation": "Saved workbook formulas, worksheet order, font and layout checks passed. In a reopened disposable workbook blank evidence and zero endpoint leave count unchanged, and a fifth complete reviewed row updates its group."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "requested_url": "https://d-nb.info/1241246688/34",
+  "retrieved_on": "2026-12-01",
+  "method": "Windows Invoke-WebRequest with normal system certificate validation; succeeded after Python certificate-chain error. TLS verification was not disabled.",
+  "http_status_not_captured": true,
+  "bytes": 11545113,
+  "sha256": "dbd033dc6f1fb9076e7713c0512656a8600809be0f04ace66ba6847d1a747ba8",
+  "payload_magic_verified": true,
+  "notes": "Official public repository copy of author cumulative thesis; thesis and original journal article refer to the same measurements, not independent works."
+}

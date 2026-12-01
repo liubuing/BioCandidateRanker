@@ -1,0 +1,157 @@
+{
+  "reviewed_on": "2026-12-01",
+  "program": "10-HDA C4-C18 specialist",
+  "protocol": {
+    "version": "0.2",
+    "status": "draft_unfrozen",
+    "path": "configs/10hda_small_model_data_protocol.json",
+    "sha256": "5bbe23943fb4ac519f225bd2695c11b2d5b23a1db9c7a74611d7c636ac1e5bfa"
+  },
+  "official_records_path": "artifacts/10hda-small-model/hda_records.jsonl",
+  "official_audit": {
+    "ready_for_kcat_fit": false,
+    "blockers": [
+      "protocol_is_draft",
+      "missing_direct_measurements",
+      "prior_not_bound_to_frozen_protocol",
+      "insufficient_independent_measurements",
+      "insufficient_families",
+      "insufficient_campaign_coverage",
+      "insufficient_kcat_by_partition"
+    ],
+    "independent_measurements": 0,
+    "minimum_measurements": 300,
+    "counts_by_split": {
+      "train": {
+        "measurements": 0,
+        "log10_kcat": 0,
+        "log10_km": 0,
+        "log10_kcat_per_km": 0
+      },
+      "validation": {
+        "measurements": 0,
+        "log10_kcat": 0,
+        "log10_km": 0,
+        "log10_kcat_per_km": 0
+      },
+      "test": {
+        "measurements": 0,
+        "log10_kcat": 0,
+        "log10_km": 0,
+        "log10_kcat_per_km": 0
+      }
+    },
+    "campaigns": 0,
+    "families": 0,
+    "incomplete_ladders": [],
+    "records_sha256": null,
+    "prior_checkpoint_sha256": "4ffbde62ce889f553a125696678a50d94c68cac40a76d85a872300f38b725f13"
+  },
+  "official_record_gap": 300,
+  "official_family_gap": 6,
+  "official_campaign_gap": 5,
+  "public_evidence": {
+    "catalog_screen": {
+      "catalog_records": 205808,
+      "paper_linked_catalog_keys": 226,
+      "keys_with_kcat": 134,
+      "keys_with_km": 217,
+      "keys_with_catalog_excerpts": 213,
+      "chemical_hits_without_primary_identifier": 1,
+      "paper_index_groups": 45,
+      "groups_with_five_index_reference_sequences": 0
+    },
+    "legacy": {
+      "legacy_candidate_rows_reviewed": 13,
+      "newly_recovered_per_row_kcat_values": 3,
+      "legacy_rows_with_full_assayed_construct_evidence_now_closed": 3,
+      "full_assayed_construct_variants_recovered": 2,
+      "newly_recovered_SI_kinetic_fit_blocks_total": 12,
+      "those_fit_blocks_with_C4_C18_substrates": 10,
+      "additional_C4_C18_fit_blocks_beyond_legacy3": 7,
+      "all_row_gates_passed": 0,
+      "formal_admissions": 0,
+      "external_messages_sent": 0
+    },
+    "lipid": {
+      "TrLipE_in_domain_numeric_construct_substrate_pairs": 111,
+      "TrLipE_endpoint_cells": 333,
+      "TrLipE_independent_measurements_not_claimed_as333": true,
+      "TrLipE_blank_slots_retained": 3,
+      "TrLipE_candidate_same_substrate_campaigns": 6,
+      "TrLipE_families": 1,
+      "secondary_TLL_candidate_pairs": 11,
+      "admitted_rows": 0,
+      "admitted_campaigns": 0,
+      "complete_assayed_chains_reconstructed": 0
+    },
+    "oxidation": {
+      "source_works_listed": 5,
+      "local_original_PDF_primary_works": 1,
+      "full_official_web_primary_works": 1,
+      "original_author_uploaded_fulltext_web_works": 1,
+      "original_table_excerpt_only_works": 1,
+      "metadata_and_discovery_only_works": 1,
+      "locally_or_full_primary_confirmed_numeric_fits_transcribed": 8,
+      "provisional_indexed_original_table_pairs_separate": 6,
+      "same_fit_endpoint_triples_not_independent_outputs": true,
+      "nominal_six_yeast_construct_grid": 36,
+      "actual_Green_nonempty_cells": null,
+      "strict_at_least_five_condition_matched_construct_campaigns_proven": 0,
+      "formal_admissions": 0,
+      "protocol_or_formal_data_writes": 0,
+      "author_contact_or_messages_sent": 0,
+      "bailian_used": false
+    }
+  },
+  "public_evidence_files": {
+    "catalog_screen": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/catlog-specialist-screen-v2.json",
+      "sha256": "6285b3feef9e75e735ae1801980049dca5c8c58f3b9b204273ebc0b4e661d1b0"
+    },
+    "legacy": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-review.json",
+      "sha256": "543e6705c9e43067da21713fcdfcf5ff4c700703d84c2d67e8d042bca880ebdf"
+    },
+    "lipid": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/campaign-lipids-review.json",
+      "sha256": "5a57e074db83df8dc41bbd7c7cb7acbf8f49a9e53b283e6f8a92e7e0c688ca5b"
+    },
+    "oxidation": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/campaign-oxidation-review.json",
+      "sha256": "afc994aa6de953e03e0d280616703b6c4c440bf92be4fbef6604cd9f61fc2139"
+    }
+  },
+  "candidate_count_policy": "Source reviews and directory keys can overlap. Their totals do not add up to an independent measurement count.",
+  "additional_primary_checks": [
+    {
+      "doi": "10.1016/j.bbalip.2007.05.009",
+      "locator": "Fig 2B",
+      "decision": "one purified Faa1p against oleate, no qualifying panel"
+    },
+    {
+      "doi": "10.1128/jb.181.17.5140-5148.1999",
+      "locator": "activity profiles and method",
+      "decision": "strain-extract activities; no isolated turnover panel"
+    }
+  ],
+  "new_experiment_capacity": {
+    "admitted": 0,
+    "first_pilot": {
+      "family": "yeast ADH",
+      "constructs_per_campaign": 6,
+      "candidate_campaigns": 4,
+      "planned_conditions": 24
+    },
+    "expanded_panel": {
+      "planned_families": 8,
+      "substrates_per_family": 6,
+      "base_constructs": 8,
+      "reserve_constructs": 2,
+      "planned_campaigns": 48,
+      "base_conditions": 384,
+      "reserve_conditions": 96
+    },
+    "claim_boundary": "Planned conditions are capacity, not measurements or an observed pass rate."
+  }
+}

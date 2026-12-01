@@ -1,0 +1,11 @@
+{
+  "url": "https://api.crossref.org/works/10.1016%2FS0021-9258%2818%2961419-X",
+  "retrieved_at_utc": "2026-12-01T02:37:21.226360+00:00",
+  "max_bytes": 2097152,
+  "timeout_seconds": 20,
+  "status": 200,
+  "final_url": "https://api.crossref.org/works/10.1016%2FS0021-9258%2818%2961419-X",
+  "content_type": "application/json",
+  "bytes": 14217,
+  "sha256": "f6f84540d33332ac108ae055b17dd398036fe3e9cf695dc41035ac59f64a0e13"
+}

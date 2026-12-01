@@ -1,0 +1,46 @@
+{
+  "url": "https://api.crossref.org/works/10.1016%2Fj.bbapap.2014.01.008",
+  "retrieved_at_utc": "2026-12-01T01:59:11.390223+00:00",
+  "kind": "official_registration_metadata_not_measurement",
+  "limit_bytes": 10485760,
+  "status": 200,
+  "final_url": "https://api.crossref.org/works/10.1016%2Fj.bbapap.2014.01.008",
+  "content_type": "application/json",
+  "bytes": 22828,
+  "sha256": "b65ae6045f60a2a47c065d334322186eab7326e177c2f691f19d40e089d836ea",
+  "license_metadata": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2014,
+            3,
+            1
+          ]
+        ],
+        "date-time": "2014-03-01T00:00:00Z",
+        "timestamp": 1393632000000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+    }
+  ],
+  "title": [
+    "Aldehyde dehydrogenase enzyme ALDH3H1 from Arabidopsis thaliana: Identification of amino acid residues critical for cofactor specificity"
+  ],
+  "links": [
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S1570963914000119?httpAccept=text/xml",
+      "content-type": "text/xml",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S1570963914000119?httpAccept=text/plain",
+      "content-type": "text/plain",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    }
+  ]
+}

@@ -1,0 +1,789 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "scope": "Bounded public primary acyl-CoA synthetase/thioesterase evidence review; source facts and stable cell identities only, not formal admissions, labels or training",
+  "protocol": {
+    "path": "configs/10hda_small_model_data_protocol.json",
+    "sha256": "5bbe23943fb4ac519f225bd2695c11b2d5b23a1db9c7a74611d7c636ac1e5bfa",
+    "bytes": 8239
+  },
+  "protocol_version": "0.2_draft_unfrozen",
+  "not_applied": [
+    "generic temporal cutoff",
+    "UniKP homology-cold exclusion",
+    "extra mandatory raw time traces/full DNA/MS",
+    "minimum kcat selection"
+  ],
+  "summary_counts": {
+    "new_licensed_primary_sources_with_quantified_panel": 1,
+    "source_construct_attempts": 6,
+    "finite_constructs": 5,
+    "censored_construct_attempts_retained": 1,
+    "finite_original_endpoint_cells": 20,
+    "starred_original_endpoint_cells_retained": 4,
+    "finite_fatty_acid_Km_cells": 5,
+    "reported_reaction_kcat_cells": 5,
+    "candidate_same_method_partial_groups": 1,
+    "strict_campaigns_closed": 0,
+    "admitted_rows": 0,
+    "complete_assayed_chains_reconstructed": 0,
+    "distinct_fatty_substrates": 1,
+    "fatty_chain_lengths_from_current_code": [
+      4
+    ],
+    "fatty_chemical_forms_from_current_code": [
+      "acid"
+    ]
+  },
+  "primary_source": {
+    "title": "The Roles of Coenzyme A Binding Pocket Residues in Short and Medium Chain Acyl-CoA Synthetases",
+    "doi": "10.3390/life13081643",
+    "pmcid": "PMC10455477",
+    "published": "2023-07-28",
+    "publisher_url": "https://www.mdpi.com/2075-1729/13/8/1643",
+    "license": "CC-BY-4.0",
+    "license_evidence": "Actual PMC header copyright/license and independent publisher copyright footer link CC BY4; Table3 and author SI have no contrary third-party table credit",
+    "organism": "Methanosarcina acetivorans",
+    "protein": "MacsMa, archaeal medium-chain acyl-CoA synthetase",
+    "scope_decision": "ordinary environmental methanogen metabolism; no pathogen, virulence, host-defense or resistance performance branch reviewed",
+    "source_institution": [
+      "Clemson University Department of Genetics and Biochemistry",
+      "Wenzhou-Kean University College of Science and Technology"
+    ],
+    "measurement_lab": "Author study with Clemson/Wenzhou-Kean affiliations; per-experiment institutional division not stated",
+    "sequence_provider": "Author cloned M.acetivorans macs gene; 2010 actual cloned-ORF method confirmed Sanger at Clemson",
+    "main_raw": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-primary.html",
+      "sha256": "be7a6fe96a26ce5bcb5ada60a54a206729616658d8b054e29aa5d3a117d32038",
+      "bytes": 196386
+    },
+    "independent_publisher_raw": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-publisher.html",
+      "sha256": "ffde3ca4a3782bd72adacded2508f57aacacac3627142a24fb6af650650d706e",
+      "bytes": 433222
+    },
+    "actual_SI_archive": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-SI-landing.html",
+      "sha256": "e8ccfc466da411974deae77ab23853e7583239ef82e5811c5dc6e599640ffd41",
+      "bytes": 49880,
+      "format": "ZIP",
+      "filename_caution": "Saved as SI-landing.html before Content-Type/application/octet-stream was identified as ZIP; bytes unchanged",
+      "official_requested_url": "https://www.mdpi.com/article/10.3390/life13081643/s1",
+      "official_final_url": "https://www.mdpi.com/2075-1729/13/8/1643/s1"
+    },
+    "actual_SI_pdf": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-SI.pdf",
+      "sha256": "7bceb9dec51106806c7c6c427fac63300542345f47aeb24838e4ad02bf187345",
+      "bytes": 54860,
+      "archive_member": "life-2464737-supplementary.pdf",
+      "pages": 2
+    },
+    "SI_visual_review": [
+      {
+        "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-SI-page1.png",
+        "sha256": "c293c866fadda1544ead9abca934901e1d80e6149fc86e45b6322cd61ab7349d",
+        "bytes": 138796
+      },
+      {
+        "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-SI-page2.png",
+        "sha256": "45a9a12a72d32fbafb23ca00e10c3602770f2cec953afe48a44f8c2ad16c6300",
+        "bytes": 37570
+      }
+    ],
+    "source_cell_coverage": "All six Table3 attempts and all six TableS2 attempts; construct names joined by identity, not row position or fitted-value rank",
+    "old_study_overlap": "2023 acknowledgments explicitly say parts are based on Yu Meng2010 dissertation. Do not claim every WT measurement is newly performed in2023 or count a dissertation/paper duplicate as independent evidence."
+  },
+  "method_evidence": {
+    "locators": {
+      "license": {
+        "ancestor_ids": [
+          "article-container",
+          "main-content",
+          "clp_a"
+        ],
+        "normalized_paragraph_sha256": "ca838ad6efff7132773a1acf46b8822bcb496722ad995a52eb8738e200108d75",
+        "locator_marker": "Licensee MDPI, Basel"
+      },
+      "mutagenesis": {
+        "ancestor_ids": [
+          "article-container",
+          "main-content",
+          "sec2-life-13-01643",
+          "sec2dot1-life-13-01643"
+        ],
+        "normalized_paragraph_sha256": "8f892fe0028259a3e7afe0bcf4338889c76b6ddca677b5f33a9412d085ca8e02",
+        "locator_marker": "Site-directed alteration of the MacsMa"
+      },
+      "purification": {
+        "ancestor_ids": [
+          "article-container",
+          "main-content",
+          "sec2-life-13-01643",
+          "sec2dot2-life-13-01643"
+        ],
+        "normalized_paragraph_sha256": "ec983db782734f9c5ad040721fc109ba6453034615fc861febe49a8f704bc82a",
+        "locator_marker": "The MacsMa and AcsMt enzymes were heterologously"
+      },
+      "hydroxamate": {
+        "ancestor_ids": [
+          "article-container",
+          "main-content",
+          "sec2-life-13-01643",
+          "sec2dot3-life-13-01643"
+        ],
+        "normalized_paragraph_sha256": "14b355685603348391333b3b5c84c77d131fca22de4e0db8c0edcdd7c110afad",
+        "locator_marker": "The hydroxamate assay [25,26]"
+      },
+      "fit_and_partners": {
+        "ancestor_ids": [
+          "article-container",
+          "main-content",
+          "sec2-life-13-01643",
+          "sec2dot3-life-13-01643"
+        ],
+        "normalized_paragraph_sha256": "831a23d53026755fb52e4625761e749705eddcf62d7c5ab448a0d2d8f37e988c",
+        "locator_marker": "For determination of apparent kinetic parameters"
+      },
+      "thioester_validation_method": {
+        "ancestor_ids": [
+          "article-container",
+          "main-content",
+          "sec2-life-13-01643",
+          "sec2dot5-life-13-01643"
+        ],
+        "normalized_paragraph_sha256": "3595bb25f827f516cceb047bbb4ab60effe301f644fcae74eb05c6f2127f3e8c",
+        "locator_marker": "Acyl-CoA thioester bond formation was measured"
+      },
+      "Macs_variant_measurements": {
+        "ancestor_ids": [
+          "article-container",
+          "main-content",
+          "sec3-life-13-01643",
+          "sec3dot4-life-13-01643"
+        ],
+        "normalized_paragraph_sha256": "a8e1508a6f0e0adbe62e817591f7fed2272b4cd793d71c4a85cecacb5eb1044f",
+        "locator_marker": "Based on these structural comparisons, we investigated"
+      },
+      "Macs_Lys_measurements": {
+        "ancestor_ids": [
+          "article-container",
+          "main-content",
+          "sec3-life-13-01643",
+          "sec3dot5-life-13-01643"
+        ],
+        "normalized_paragraph_sha256": "a20584bb601b7c61996402abc7f1555c831a789d5747bfda6b0a08a0f01b370f",
+        "locator_marker": "To provide further confirmation that CoA binding"
+      },
+      "old_actual_clone": {
+        "ancestor_ids": [
+          "article-container",
+          "main-content",
+          "sec1",
+          "sec2"
+        ],
+        "normalized_paragraph_sha256": "0bd84637e37572c0235bdb4bde0b2afd865b1b1821bea9845940c5afffdcb575",
+        "locator_marker": "The M. acetivorans macs gene (GenBank accession"
+      },
+      "old_author_time_linearity": {
+        "ancestor_ids": [
+          "article-container",
+          "main-content",
+          "sec1",
+          "sec6"
+        ],
+        "normalized_paragraph_sha256": "882beefea9c5705bb3e75c289eebb912f73723c34420207b2449399c86abaf7b",
+        "locator_marker": "Reaction times were empirically determined"
+      }
+    },
+    "temperature_C": 55,
+    "nominal_buffer_pH": 7.5,
+    "assay": "Methods2.3 hydroxamate assay detects activated acyl groups, both acyl-CoA and acyl-adenylate; A540 comparison to standard curve",
+    "assay_mapping_qualification": "Methods2.3 explicitly supplies apparent-kinetics design and MM fit. Table3 does not separately label a readout; Methods2.4 PPi580nm and2.5 acyl-CoA233nm are also available validation methods. No per-mutant independent product-speciation verification is claimed.",
+    "volume_mL": 0.3,
+    "buffer": "100mM Tris-HCl[pH7.5];600mM hydroxylamine-HCl[pH7.0] as stated; do not silently reconcile the separate pH wording",
+    "solvent": "For ethanol-soluble substrates final ethanol2%; source does not identify which2-MB lot formulation used",
+    "fit_model": "nonlinear Michaelis-Menten; apparent parameters",
+    "varied_substrates": [
+      "acyl substrate",
+      "MgATP",
+      "CoA"
+    ],
+    "fixed_partners": "author explicitly saturating, approximately5-10x ownKm; no per-variant numerical fixed concentration list or raw concentration series in two-page SI",
+    "identical_numerical_fixed_fatty_concentration_across_constructs_proved": false,
+    "statistics": "All reactions triplicate; Methods says fit parameters with standard errors and also values mean±SD. Preserve source uncertainty ambiguity; no independent protein-preparation replicate claim.",
+    "initial_rate_evidence": "2010 directly referenced hydroxamate method states reaction time empirically selected for rate linearity;2023 uses apparent kinetic parameters/triplicates but supplies no per-variant time interval/linearity plot. Author statement accepted as method evidence, not an independent raw-trace validation.",
+    "purification": "E.coli RosettaBlue(DE3)placI; clarified lysate then5mL His-Trap and imidazole gradient; purified enzyme dialyzed25mMTris10%glycerol pH7.5; Bradford quantification",
+    "not_crude_lysate_label": true
+  },
+  "construct_evidence": {
+    "prior_method_source": {
+      "title": "Characterization of an Archaeal Medium-Chain Acyl Coenzyme A Synthetase from Methanosarcina acetivorans",
+      "doi": "10.1128/JB.00600-10",
+      "pmcid": "PMC2976453",
+      "raw": {
+        "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2010-method-primary.html",
+        "sha256": "dbcb2d97e6d6e8bd9aedb21c6eafc31186f8bc2e1c32aae62bcdc921391f4c61",
+        "bytes": 196696
+      },
+      "reuse_scope": "construct/method factual provenance only;2010copyright ASM/no qualifying CC shown; no old numeric table labels imported"
+    },
+    "2023_link": "Methods2.2 uses same heterologous production as previous11/12; reference11 is2010MacsMa study;2.1 confirms variant sequences",
+    "native_accession_as_reported": "NP_617808.1",
+    "GI_as_reported": "20091733",
+    "actual_vector_as_reported": "pET19b(Novagen), NdeI/XhoI cloning",
+    "actual_forward_primer": "CGCACCCATATGACTTCCTTGCTGAGCCAATTTGTTTCC",
+    "actual_reverse_primer": "CTAAACCTCGAGTCATTGGCTCTGGTCCTTGTCACGG",
+    "positive": [
+      "actual native gene accession and cloning endpoints explicitly supplied",
+      "actual cloned ORF Sanger confirmed",
+      "2023 mutations explicitly sequence confirmed",
+      "His-Trap actual protein purification",
+      "no tag cleavage/removal step reported"
+    ],
+    "gap": "Exact retained N-terminal pET19b leader/junction residues are not provided in2023 main or its three-table SI, nor in2010 method text. General vector defaults or3ETC crystal polymer are not substituted for actual assayed chain.",
+    "no_complete_chain_or_native_only_FASTA_emitted": true
+  },
+  "chemical_identity_and_axis": {
+    "fatty_acid_name_as_source": "2-methylbutyrate",
+    "absolute_stereochemistry": "not specified in inspected main/SI; no enantiomer assigned",
+    "code": {
+      "path": "src/biocandidate/substrate_context.py",
+      "sha256": "2d4a3a690c8ca5f731c1f6f63f3712badd8c339ea460799e00b49a6dad984c5d",
+      "bytes": 8643
+    },
+    "actual_descriptor_probes": {
+      "2_methylbutyric_acid_unspecified_stereo": {
+        "smiles": "CCC(C)C(=O)O",
+        "code_result": {
+          "heavy_atoms": 7,
+          "mol_weight": 102.13299999999998,
+          "clogp": 1.1171,
+          "rotatable_bonds": 2,
+          "h_bond_donors": 1,
+          "h_bond_acceptors": 1,
+          "n_carbons": 5,
+          "carbon_chain_length": 4,
+          "n_double_bonds": 0,
+          "n_triple_bonds": 0,
+          "aromatic_atom_ratio": 0.0,
+          "flag_carboxylic_acid": 1.0,
+          "flag_alcohol": 0.0,
+          "flag_aldehyde": 0.0,
+          "flag_ketone": 0.0,
+          "flag_thioester": 0.0,
+          "flag_coa": 0.0,
+          "flag_diacid": 0.0,
+          "flag_ester": 0.0,
+          "flag_phosphate": 0.0,
+          "flag_omega_hydroxy_acid": 0.0,
+          "chemical_form": "acid"
+        },
+        "role": "explicit descriptor probe; not an admitted stereochemical/source-lot assignment"
+      },
+      "free_CoASH_descriptor_probe": {
+        "smiles": "CC(C)(COP(=O)(O)OP(=O)(O)OC[C@@H]1[C@H]([C@H]([C@@H](O1)N2C=NC3=C(N=CN=C32)N)O)OP(=O)(O)O)[C@H](C(=O)NCCC(=O)NCCS)O",
+        "code_result": {
+          "heavy_atoms": 48,
+          "mol_weight": 767.5410000000002,
+          "clogp": -1.6652999999999962,
+          "rotatable_bonds": 18,
+          "h_bond_donors": 10,
+          "h_bond_acceptors": 17,
+          "n_carbons": 21,
+          "carbon_chain_length": 5,
+          "n_double_bonds": 0,
+          "n_triple_bonds": 0,
+          "aromatic_atom_ratio": 0.1875,
+          "flag_carboxylic_acid": 0.0,
+          "flag_alcohol": 1.0,
+          "flag_aldehyde": 0.0,
+          "flag_ketone": 0.0,
+          "flag_thioester": 0.0,
+          "flag_coa": 0.0,
+          "flag_diacid": 0.0,
+          "flag_ester": 0.0,
+          "flag_phosphate": 1.0,
+          "flag_omega_hydroxy_acid": 0.0,
+          "chemical_form": "alcohol"
+        },
+        "role": "explicit descriptor probe; not an admitted stereochemical/source-lot assignment"
+      }
+    },
+    "acid_interpretation": "2-methylbutyrate probe is acid,total5C,longestcarbonchain4; single branchedC5 source, not four ladder substrates",
+    "CoA_role": "consumed cosubstrate supplying CoA moiety of product, not nonconsumed catalytic cofactor; ATP also consumed, Mg is catalytic ion",
+    "CoA_Km_interpretation": "Table3 column3 is CoA Km only. It cannot be relabeled fatty-acid Km or entered with2-methylbutyrateSMILES.",
+    "CoA_descriptor_caution": "Current code classifies freeCoASH probe as alcohol,total21C,chain5,flag_coa0 because flag_coa requires thioester. This is an observed classifier limitation, not permission to count CoA as a C5fattyalcohol or a new fattychemicalform.",
+    "kcat_interpretation": "Table3 pairs reaction kcat with CoA Km; conserve its table/axis context. Author partner-saturation design supports apparent turnover for2-MB-CoA formation, but no numerical equal-fixed-fatty comparison is established. SI TableS2 direct2-MB Km is same reaction/construct evidence; no kcat/Km ratio calculated across independently varied axes.",
+    "eligible_numeric_endpoints_if_other_gates_close": [
+      "five TableS2 direct2-MB Km cells",
+      "five apparent reaction kcat cells with retained Table3CoA-associated axis and partner context"
+    ],
+    "not_extra_independent_rows": "CoA/ATP/fattyacid fits and multiple endpoints of one construct/reaction are not independent constructs; six sourceattempts only"
+  },
+  "rows": [
+    {
+      "stable_row_key": "10.3390/life13081643|MacsMa|Wild-type|2-methylbutyrate|Table3+TableS2|55C|pH7.5",
+      "source_construct_name": "Wild-type",
+      "main_Table3_body_row": 1,
+      "SI_TableS2_body_row": 1,
+      "reaction": "2-methylbutyrate + ATP + CoA -> 2-methylbutyryl-CoA + AMP + PPi",
+      "source_values": [
+        {
+          "endpoint": "kcat",
+          "source_value_string": "2.15 ± 0.10",
+          "measured_axis": "CoA-associated Table3 fit; per-axis raw fit not separately deposited",
+          "source_unit": "s^-1",
+          "locator": "life-13-01643-t003/body_row=1/column=2",
+          "source_cell_text_sha256": "e94821a56916b7565051619644e37d3cbc4b3b4e1e4e3938bb554fc5f4aa3bbb",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "4.09 ± 0.45",
+          "measured_axis": "CoA",
+          "source_unit": "mM",
+          "locator": "life-13-01643-t003/body_row=1/column=3",
+          "source_cell_text_sha256": "942ee241473d77fca53dd433c12c0400a30f3207e8ee985241da583b74b8d91b",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "8.92 ± 0.51",
+          "measured_axis": "2-methylbutyrate",
+          "source_unit": "mM",
+          "locator": "SI/page=1/TableS2/body_row=1/column=2",
+          "source_cell_text_sha256": "19ef227f4f4536ea7a1c6d71a0df4bf9f788c69762e5227b9db68e74e590102a",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "4.21 ± 0.11",
+          "measured_axis": "ATP",
+          "source_unit": "mM",
+          "locator": "SI/page=1/TableS2/body_row=1/column=3",
+          "source_cell_text_sha256": "23221640c298c8e382154e20c7168abea45afcb95ec16b63aadaac2483eec54d",
+          "finite": true
+        }
+      ],
+      "finite_construct": true,
+      "classification": "quantified_same_method_candidate_pending_construct_and_fixed_concentrations",
+      "known_positive_evidence": [
+        "named purified source construct",
+        "same 55C/pH7.5 assay Methods",
+        "sequencing confirmed site-directed alteration",
+        "original numeric cell and fatty-acid Km from licensed SI"
+      ],
+      "exact_actual_chain": "unresolved_retained_pET19b_N_terminal_vector_junction_sequence; no cleavage reported",
+      "fixed_2_methylbutyrate_mM": null,
+      "fixed_ATP_mM": null,
+      "fixed_CoA_mM_for_fatty_acid_axis": null,
+      "author_partner_saturation_design": "Other substrates held at ~5-10 times own Km; per-construct actual fixed concentrations not supplied in main/SI",
+      "numerical_partner_concentrations_inferred_from_Km": false,
+      "formal_admission": false
+    },
+    {
+      "stable_row_key": "10.3390/life13081643|MacsMa|Gly459Ala|2-methylbutyrate|Table3+TableS2|55C|pH7.5",
+      "source_construct_name": "Gly459Ala",
+      "main_Table3_body_row": 2,
+      "SI_TableS2_body_row": 6,
+      "reaction": "2-methylbutyrate + ATP + CoA -> 2-methylbutyryl-CoA + AMP + PPi",
+      "source_values": [
+        {
+          "endpoint": "kcat",
+          "source_value_string": "0.41 ± 0.01",
+          "measured_axis": "CoA-associated Table3 fit; per-axis raw fit not separately deposited",
+          "source_unit": "s^-1",
+          "locator": "life-13-01643-t003/body_row=2/column=2",
+          "source_cell_text_sha256": "d54c45a333b4cb9499ab2efee60ce2a77497746a8995cc92e956ba9c2df91b01",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "2.09 ± 0.06",
+          "measured_axis": "CoA",
+          "source_unit": "mM",
+          "locator": "life-13-01643-t003/body_row=2/column=3",
+          "source_cell_text_sha256": "a17aa0e1082a8fecb41538d3b073d4afaa560232fbd64e0245349f70bc4c1f5f",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "3.07 ± 0.30",
+          "measured_axis": "2-methylbutyrate",
+          "source_unit": "mM",
+          "locator": "SI/page=1/TableS2/body_row=6/column=2",
+          "source_cell_text_sha256": "c8446911a4fb5797c9a751deb7f9a26d6ffb3da1bcb17fe4fe51a9091650723b",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "3.31 ± 0.05",
+          "measured_axis": "ATP",
+          "source_unit": "mM",
+          "locator": "SI/page=1/TableS2/body_row=6/column=3",
+          "source_cell_text_sha256": "60daa03a61bfbac27b9b4cd642a85bb8ca3951dae28ff0a7a63a83fc0dda52a3",
+          "finite": true
+        }
+      ],
+      "finite_construct": true,
+      "classification": "quantified_same_method_candidate_pending_construct_and_fixed_concentrations",
+      "known_positive_evidence": [
+        "named purified source construct",
+        "same 55C/pH7.5 assay Methods",
+        "sequencing confirmed site-directed alteration",
+        "original numeric cell and fatty-acid Km from licensed SI"
+      ],
+      "exact_actual_chain": "unresolved_retained_pET19b_N_terminal_vector_junction_sequence; no cleavage reported",
+      "fixed_2_methylbutyrate_mM": null,
+      "fixed_ATP_mM": null,
+      "fixed_CoA_mM_for_fatty_acid_axis": null,
+      "author_partner_saturation_design": "Other substrates held at ~5-10 times own Km; per-construct actual fixed concentrations not supplied in main/SI",
+      "numerical_partner_concentrations_inferred_from_Km": false,
+      "formal_admission": false
+    },
+    {
+      "stable_row_key": "10.3390/life13081643|MacsMa|Lys461Ala|2-methylbutyrate|Table3+TableS2|55C|pH7.5",
+      "source_construct_name": "Lys461Ala",
+      "main_Table3_body_row": 3,
+      "SI_TableS2_body_row": 2,
+      "reaction": "2-methylbutyrate + ATP + CoA -> 2-methylbutyryl-CoA + AMP + PPi",
+      "source_values": [
+        {
+          "endpoint": "kcat",
+          "source_value_string": "0.55 ± 0.03",
+          "measured_axis": "CoA-associated Table3 fit; per-axis raw fit not separately deposited",
+          "source_unit": "s^-1",
+          "locator": "life-13-01643-t003/body_row=3/column=2",
+          "source_cell_text_sha256": "52ce88886cce60ad408fdaed2c2c43449464f1c87ec3917aca17695dff269115",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "2.19 ± 0.18",
+          "measured_axis": "CoA",
+          "source_unit": "mM",
+          "locator": "life-13-01643-t003/body_row=3/column=3",
+          "source_cell_text_sha256": "2a9a1ad1ee708309b4e78bce7bc545804855465d9ea409abedd2c89afc98df94",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "1.18 ± 0.09",
+          "measured_axis": "2-methylbutyrate",
+          "source_unit": "mM",
+          "locator": "SI/page=1/TableS2/body_row=2/column=2",
+          "source_cell_text_sha256": "5b7bba27338b6b9ca30e93b3ed312eea183551971a674b906e8356460421c625",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "1.64 ± 0.09",
+          "measured_axis": "ATP",
+          "source_unit": "mM",
+          "locator": "SI/page=1/TableS2/body_row=2/column=3",
+          "source_cell_text_sha256": "43aa8248cd7007b8fb101eddf9cdf44bf62b901f7b54b69fd8a70e10190224c3",
+          "finite": true
+        }
+      ],
+      "finite_construct": true,
+      "classification": "quantified_same_method_candidate_pending_construct_and_fixed_concentrations",
+      "known_positive_evidence": [
+        "named purified source construct",
+        "same 55C/pH7.5 assay Methods",
+        "sequencing confirmed site-directed alteration",
+        "original numeric cell and fatty-acid Km from licensed SI"
+      ],
+      "exact_actual_chain": "unresolved_retained_pET19b_N_terminal_vector_junction_sequence; no cleavage reported",
+      "fixed_2_methylbutyrate_mM": null,
+      "fixed_ATP_mM": null,
+      "fixed_CoA_mM_for_fatty_acid_axis": null,
+      "author_partner_saturation_design": "Other substrates held at ~5-10 times own Km; per-construct actual fixed concentrations not supplied in main/SI",
+      "numerical_partner_concentrations_inferred_from_Km": false,
+      "formal_admission": false
+    },
+    {
+      "stable_row_key": "10.3390/life13081643|MacsMa|Lys461Arg|2-methylbutyrate|Table3+TableS2|55C|pH7.5",
+      "source_construct_name": "Lys461Arg",
+      "main_Table3_body_row": 4,
+      "SI_TableS2_body_row": 3,
+      "reaction": "2-methylbutyrate + ATP + CoA -> 2-methylbutyryl-CoA + AMP + PPi",
+      "source_values": [
+        {
+          "endpoint": "kcat",
+          "source_value_string": "0.46 ± 0.10",
+          "measured_axis": "CoA-associated Table3 fit; per-axis raw fit not separately deposited",
+          "source_unit": "s^-1",
+          "locator": "life-13-01643-t003/body_row=4/column=2",
+          "source_cell_text_sha256": "81aa39c9a33ff7d10042dba61f4a275d9d3cae11a3589a97d17e34d9b2d82621",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "1.38 ± 0.14",
+          "measured_axis": "CoA",
+          "source_unit": "mM",
+          "locator": "life-13-01643-t003/body_row=4/column=3",
+          "source_cell_text_sha256": "3ef68499191318968812e20087c07dd23d6312466568090869a61994625517c9",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "0.96 ± 0.06",
+          "measured_axis": "2-methylbutyrate",
+          "source_unit": "mM",
+          "locator": "SI/page=1/TableS2/body_row=3/column=2",
+          "source_cell_text_sha256": "1f1b682edc275c8fc883e619654fda1593fded04c6647ac998190d194aba463c",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "1.28 ± 0.06",
+          "measured_axis": "ATP",
+          "source_unit": "mM",
+          "locator": "SI/page=1/TableS2/body_row=3/column=3",
+          "source_cell_text_sha256": "4fe86a231ebc7d4de1c70f2a0fd48e9ded243679c2bade53102303799b6be22d",
+          "finite": true
+        }
+      ],
+      "finite_construct": true,
+      "classification": "quantified_same_method_candidate_pending_construct_and_fixed_concentrations",
+      "known_positive_evidence": [
+        "named purified source construct",
+        "same 55C/pH7.5 assay Methods",
+        "sequencing confirmed site-directed alteration",
+        "original numeric cell and fatty-acid Km from licensed SI"
+      ],
+      "exact_actual_chain": "unresolved_retained_pET19b_N_terminal_vector_junction_sequence; no cleavage reported",
+      "fixed_2_methylbutyrate_mM": null,
+      "fixed_ATP_mM": null,
+      "fixed_CoA_mM_for_fatty_acid_axis": null,
+      "author_partner_saturation_design": "Other substrates held at ~5-10 times own Km; per-construct actual fixed concentrations not supplied in main/SI",
+      "numerical_partner_concentrations_inferred_from_Km": false,
+      "formal_admission": false
+    },
+    {
+      "stable_row_key": "10.3390/life13081643|MacsMa|Lys519Ala|2-methylbutyrate|Table3+TableS2|55C|pH7.5",
+      "source_construct_name": "Lys519Ala",
+      "main_Table3_body_row": 5,
+      "SI_TableS2_body_row": 4,
+      "reaction": "2-methylbutyrate + ATP + CoA -> 2-methylbutyryl-CoA + AMP + PPi",
+      "source_values": [
+        {
+          "endpoint": "kcat",
+          "source_value_string": "*",
+          "measured_axis": "CoA-associated Table3 fit; per-axis raw fit not separately deposited",
+          "source_unit": "s^-1",
+          "locator": "life-13-01643-t003/body_row=5/column=2",
+          "source_cell_text_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+          "finite": false
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "*",
+          "measured_axis": "CoA",
+          "source_unit": "mM",
+          "locator": "life-13-01643-t003/body_row=5/column=3",
+          "source_cell_text_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+          "finite": false
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "*",
+          "measured_axis": "2-methylbutyrate",
+          "source_unit": "mM",
+          "locator": "SI/page=1/TableS2/body_row=4/column=2",
+          "source_cell_text_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+          "finite": false
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "*",
+          "measured_axis": "ATP",
+          "source_unit": "mM",
+          "locator": "SI/page=1/TableS2/body_row=4/column=3",
+          "source_cell_text_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+          "finite": false
+        }
+      ],
+      "finite_construct": false,
+      "classification": "author_activity_too_low_for_kinetic_parameters_retained_as_censored_attempt",
+      "known_positive_evidence": [
+        "named purified source construct",
+        "same 55C/pH7.5 assay Methods",
+        "sequencing confirmed site-directed alteration",
+        "explicit insufficient-activity footnote; not labeled zero or inactive"
+      ],
+      "exact_actual_chain": "unresolved_retained_pET19b_N_terminal_vector_junction_sequence; no cleavage reported",
+      "fixed_2_methylbutyrate_mM": null,
+      "fixed_ATP_mM": null,
+      "fixed_CoA_mM_for_fatty_acid_axis": null,
+      "author_partner_saturation_design": "Other substrates held at ~5-10 times own Km; per-construct actual fixed concentrations not supplied in main/SI",
+      "numerical_partner_concentrations_inferred_from_Km": false,
+      "formal_admission": false
+    },
+    {
+      "stable_row_key": "10.3390/life13081643|MacsMa|Lys519Arg|2-methylbutyrate|Table3+TableS2|55C|pH7.5",
+      "source_construct_name": "Lys519Arg",
+      "main_Table3_body_row": 6,
+      "SI_TableS2_body_row": 5,
+      "reaction": "2-methylbutyrate + ATP + CoA -> 2-methylbutyryl-CoA + AMP + PPi",
+      "source_values": [
+        {
+          "endpoint": "kcat",
+          "source_value_string": "1.07 ± 0.02",
+          "measured_axis": "CoA-associated Table3 fit; per-axis raw fit not separately deposited",
+          "source_unit": "s^-1",
+          "locator": "life-13-01643-t003/body_row=6/column=2",
+          "source_cell_text_sha256": "23ed8fc26303777d5d19e3383362b9e785403fb1c167b3b3bb6e551fe89a5bd3",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "7.18 ± 0.29",
+          "measured_axis": "CoA",
+          "source_unit": "mM",
+          "locator": "life-13-01643-t003/body_row=6/column=3",
+          "source_cell_text_sha256": "5e5565d0fbe70613ac0ccc80c56761f50ac2e0d45cce78d01577ebfd0a55c726",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "7.96 ± 0.56",
+          "measured_axis": "2-methylbutyrate",
+          "source_unit": "mM",
+          "locator": "SI/page=1/TableS2/body_row=5/column=2",
+          "source_cell_text_sha256": "34f771cc98eb4292fa8ee6b5053b1ac15019264f2f5bb733d616f65678c8e263",
+          "finite": true
+        },
+        {
+          "endpoint": "Km",
+          "source_value_string": "4.63 ± 0.11",
+          "measured_axis": "ATP",
+          "source_unit": "mM",
+          "locator": "SI/page=1/TableS2/body_row=5/column=3",
+          "source_cell_text_sha256": "c0013abf9aea9d91c8adb0d47e5f064c52425fcce777f10a28ebfa3e472504dc",
+          "finite": true
+        }
+      ],
+      "finite_construct": true,
+      "classification": "quantified_same_method_candidate_pending_construct_and_fixed_concentrations",
+      "known_positive_evidence": [
+        "named purified source construct",
+        "same 55C/pH7.5 assay Methods",
+        "sequencing confirmed site-directed alteration",
+        "original numeric cell and fatty-acid Km from licensed SI"
+      ],
+      "exact_actual_chain": "unresolved_retained_pET19b_N_terminal_vector_junction_sequence; no cleavage reported",
+      "fixed_2_methylbutyrate_mM": null,
+      "fixed_ATP_mM": null,
+      "fixed_CoA_mM_for_fatty_acid_axis": null,
+      "author_partner_saturation_design": "Other substrates held at ~5-10 times own Km; per-construct actual fixed concentrations not supplied in main/SI",
+      "numerical_partner_concentrations_inferred_from_Km": false,
+      "formal_admission": false
+    }
+  ],
+  "strict_panel_decision": {
+    "at_least5_finite_constructs": true,
+    "same_named_fatty_substrate": true,
+    "same_reported_temperature_pH_fit_design": true,
+    "same_exact_fixed_partner_concentrations": "unknown",
+    "actual_full_chains": "unresolved",
+    "fatty_acid_Km_present_after_original_SI_review": true,
+    "status": "five_construct_partial_group_reproducible_source_evidence_only",
+    "formal_admission": false,
+    "targeted_next_evidence": [
+      "actual expressed pET19b leader/junction sequence bound to these constructs",
+      "per-variant fixed2-MB/ATP/CoA concentrations or author source proving equality for the intended comparison",
+      "retain original apparent kinetics/readout and unknown substrate stereochemistry; do not manufacture raw measurements"
+    ]
+  },
+  "family_ladder_decision": "Only one acid/onebranchedC5substrate, codechain4. Does not fill4substrates/3chainlengths/2chemicalforms family ladder, even if fiveconstruct campaign later closes.",
+  "out_of_domain_or_nonkinetic_source_material": [
+    "AcsMt acetateC2Tables1/2/S1 excluded",
+    "propionyl-adenylateC3TableS3 is a half-reaction, notCoA-synthesis or an in-domain ladder",
+    "Figure4 additional variants at15mMCoA are specific-activity points, not extra kcat/Km fits",
+    "insoluble variants are not relabeled measuredzero"
+  ],
+  "other_new_locator_only_leads": [
+    {
+      "doi": "10.1042/BJ20051645",
+      "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1479741/",
+      "locator": "Table2,C12-CoA block",
+      "construct_attempts": [
+        "WT",
+        "S10A",
+        "D154A",
+        "H157A",
+        "G44A",
+        "N73A"
+      ],
+      "finite_count_from_original": 5,
+      "ND_count_retained": 1,
+      "status": "copyrightBiochemicalSociety/no qualifying measurement reuse permission established; stop before numeric import",
+      "method_caution": "Published concentration wording25-200mM versus fittedKm scale appears internally inconsistent; no silentmicroMcorrection",
+      "numeric_values_exported": false
+    },
+    {
+      "doi": "10.1021/acschembio.5c00014",
+      "title": "Engineering the Specificity of Acetyl-CoA Synthetase for Diverse Acyl-CoA Thioester Generation",
+      "primary_url": "https://pubs.acs.org/doi/10.1021/acschembio.5c00014",
+      "locator": "Table1,AcsA fromPseudomonaschlororaphis,WT+single/doublevariants",
+      "status": "publisher available-to-purchase/copyrightACS; qualifying measurement reuse permission not established; no numeric import",
+      "PMC_route": "PMC12483075 CAPTCHA, stopped",
+      "numeric_values_exported": false
+    },
+    {
+      "doi": "10.1128/jb.00014-22",
+      "primary_url": "https://journals.asm.org/doi/full/10.1128/jb.00014-22",
+      "locator": "Figure2D/E and datasetsS6/S7,environmental/labE.coliMG1655YigI",
+      "status": "no qualifying measurement reuse permission established; also WT-only two kinetic substrates,mutants single-pointinactive not>=5finiteconstructs",
+      "PMC_route": "PMC9380530 CAPTCHA, stopped",
+      "numeric_values_exported": false
+    },
+    {
+      "doi": "10.1038/s41598-017-04285-5",
+      "primary_url": "https://www.nature.com/articles/s41598-017-04285-5",
+      "status": "PMC5479800 CAPTCHA and independent publisherIDPauthentication stop; not treated as negative evidence about table contents",
+      "numeric_values_exported": false
+    },
+    {
+      "doi": "10.1007/s00253-023-12691-1",
+      "status": "Haemophilusinfluenzae source scopepaused; no performance engineering branch reviewed",
+      "numeric_values_exported": false
+    }
+  ],
+  "acquisition_receipts": [
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2010-method-primary.html.receipt.json",
+      "sha256": "3ffdd5d1988bdafadd10c6f52fbecf15deec8dfb6c6c90ba29a8e6e5004b26f2",
+      "bytes": 437
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-primary.html.receipt.json",
+      "sha256": "440335c5c4fff24e6732b68b49874d7c03e923ee6d8dc9e365a8b9451bfee458",
+      "bytes": 439
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-publisher.html.receipt.json",
+      "sha256": "24516b220d0694be59a854fb375f454e2593a2338d8bf6204dca79abc5496ec7",
+      "bytes": 416
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-SI-landing.html.receipt.json",
+      "sha256": "e6e09bb6b2b3456ad5b7cb271653a4cf5bb481b857c8e4ff365ee0cb339d6db1",
+      "bytes": 431
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-SI.zip.receipt.json",
+      "sha256": "652fae29ac26ea6891c928183d6621d1624299129e79f69adbd5853599b099c4",
+      "bytes": 484
+    }
+  ],
+  "acquisition_stops": [
+    "PMC supplemental ZIP URL singleHTTP200 returnedHTML rather thanZIP; route stopped. Independently publishedMDPI/s1 delivered actualZIP withoutlogin/challengeworkaround.",
+    "No403/429/CAPTCHA or authentication bypass; no authorcontact or externalmessages"
+  ],
+  "original_files_unchanged": true,
+  "formal_data_or_config_writes": [],
+  "duplicate_scope_check": "Bounded rg exactDOI acrossconfigs,data,artifacts/10hda-small-model JSON/CSV/MD before creating this review returned only thisnewSIreceipt, not existing canonical data or earlier review. Not a claim of whole-repository/all-service duplicate exclusion."
+}

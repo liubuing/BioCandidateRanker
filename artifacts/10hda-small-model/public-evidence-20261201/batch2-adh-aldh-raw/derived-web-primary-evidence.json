@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-01T02:45:10.002475+00:00",
+  "document_kind": "derived_web_primary_and_indexed_primary_review_notes_NOT_raw_payload",
+  "raw_primary_PDFs_downloaded": 0,
+  "sources": [
+    {
+      "doi": "10.1093/protein/3.6.523",
+      "url": "https://academic.oup.com/peds/article-abstract/3/6/523/1495904",
+      "locator": "original publisher abstract, published 1990-05-01",
+      "observations": [
+        "Ordinary S. cerevisiae ADH1; T48S, W93F, W93A and double substitutions are described.",
+        "Nominal roster is WT plus five mutant constructs, but numerical original table and fixed-cofactor conditions were not available.",
+        "Publisher says Available for Purchase; PDF-only. No guessed PDF download or paywall bypass attempted."
+      ],
+      "evidence_class": "official_abstract_metadata_only"
+    },
+    {
+      "doi": "10.1016/S0021-9258(18)61419-X",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3546317/",
+      "locator": "original indexed abstract, PMID3546317",
+      "observations": [
+        "Four cloned WT yeast enzymes plus S. cerevisiae ADH1 M294L, with numbering corresponding to M270 in native yeast ADH1.",
+        "The abstract identifies pH7.3/30C and C4-C6 substrate effects, but does not prove a complete five-construct carbon-substrate kinetic panel.",
+        "JBC original fulltext request returned403; did not retry or use unapproved substitutes."
+      ],
+      "evidence_class": "original_abstract_metadata_only"
+    },
+    {
+      "doi": "10.1093/protein/8.5.457",
+      "url": "https://academic.oup.com/peds/article-pdf/8/5/457/4319043/8-5-457.pdf",
+      "locator": "indexed original article TableII, journal p459; institutional cover and references separately indexed",
+      "observations": [
+        "TableII gives complete kcat/Km parameter triples for WT and W54L on butanol, pentanol, hexanol and4-methyl-1-pentanol.",
+        "Source footnote reports25C,pH8.2,32mM sodium pyrophosphate,100mMNa2SO4,10mMNAD+.",
+        "3-methyl-1-butanol turnover at50mM lacks Km and was excluded; relative-activity columns were not converted to kinetics.",
+        "Public ETH institutional PDF cover says In Copyright - Non-Commercial Use Permitted.",
+        "ETH web retrieval returned403; original OUP PDF web retrieval returned500/non-retryable redirect. No local primary PDF or visual verification achieved."
+      ],
+      "evidence_class": "indexed_original_table_only_not_local_PDF"
+    },
+    {
+      "doi": "10.1046/j.1432-1033.2002.03296.x",
+      "url": "https://febs.onlinelibrary.wiley.com/doi/10.1046/j.1432-1033.2002.03296.x",
+      "locator": "official fullweb primary Materials and methods Enzyme activity; Table3",
+      "observations": [
+        "ADH7/YCR105W amplified from S288C and expressed in pYES2; purified in yeast.",
+        "The author explicitly fits initial rates to Michaelis-Menten with LEONORA at25C; associated errors are source standard errors.",
+        "Table3 has five in-scope carbon-substrate fits on four distinct C5 substrates, because3-methylbutanol also has a separate pH7 condition.",
+        "Table2 is a relative-activity screen and is not additional direct kinetic measurements.",
+        "Screening concentrations1mMaldehyde/10mMalcohol are not established actual maxima of the varied-substrate Table3 fits."
+      ],
+      "evidence_class": "official_fullweb_primary_read"
+    },
+    {
+      "doi": "10.1042/BSR20160529",
+      "url": "https://www.bioscirep.org/content/ppbioscirep/37/2/BSR20160529.full.pdf",
+      "locator": "indexed original PDF p4 Enzyme kinetic analysis, p9 Table1",
+      "observations": [
+        "Three measured enzyme constructs: Ald4p,Ald6p,andAld6p-M177V from a fruit isolate of ordinary S.cerevisiae var.boulardii.",
+        "Initial linear progress-curve segments were fitted at340nm, then rates fitted with a Hill equation. K0.5 is not a Michaelis-Menten Km.",
+        "Ald4 usesNAD400uM/KCl20uM/EDTA5mM/PMSF1mM; Ald6 WT andM177V useNADP40uM/MgCl2 20uM. Thus maximum literal same-condition group is two constructs.",
+        "Source Table1 contains apparent kcat positives across C4-C11, but indexed table decimal/exponent/ratio inconsistencies remain and require raw visual checking before any normalization.",
+        "Original primaryPDF download from author institutional repository returned403; receipt retained. PMC web opening showedCAPTCHA and was not interacted with. No bypass or alternate download was attempted.",
+        "Publisher indexed license and official Crossref VOR record both explicitly grantCCBY4.0."
+      ],
+      "evidence_class": "indexed_original_methods_and_table_only_not_local_PDF"
+    }
+  ]
+}

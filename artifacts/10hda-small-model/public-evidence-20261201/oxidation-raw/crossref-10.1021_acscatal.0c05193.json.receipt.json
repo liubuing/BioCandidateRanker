@@ -1,0 +1,46 @@
+{
+  "url": "https://api.crossref.org/works/10.1021%2Facscatal.0c05193",
+  "retrieved_at_utc": "2026-12-01T01:59:04.498071+00:00",
+  "kind": "official_registration_metadata_not_measurement",
+  "limit_bytes": 10485760,
+  "status": 200,
+  "final_url": "https://api.crossref.org/works/10.1021%2Facscatal.0c05193",
+  "content_type": "application/json",
+  "bytes": 9317,
+  "sha256": "f270ebe665aab19ec0410fcf88eb98943369bc0876387fec954122d9eb1f6cfc",
+  "license_metadata": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            2,
+            24
+          ]
+        ],
+        "date-time": "2021-02-24T00:00:00Z",
+        "timestamp": 1614124800000
+      },
+      "content-version": "unspecified",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    }
+  ],
+  "title": [
+    "Substrate Anchoring and Flexibility Reduction in CYP153A<sub><i>M.aq</i></sub> Leads to Highly Improved Efficiency toward Octanoic Acid"
+  ],
+  "links": [
+    {
+      "URL": "https://pubs.acs.org/doi/pdf/10.1021/acscatal.0c05193",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "unspecified"
+    },
+    {
+      "URL": "https://pubs.acs.org/doi/pdf/10.1021/acscatal.0c05193",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "review": {
+    "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-acyl-coa-review.json",
+    "sha256": "f9750b73b3e4a3324b5fece40b1d7910526ed39a1ad4e935a01d87a9bf4c2e36",
+    "bytes": 38482
+  },
+  "builder": {
+    "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-acyl-coa-build.py",
+    "sha256": "7fd42e20684e2801ed5171c84992efdf0cb8a414e6f7d11cd40a93ea3973acd2",
+    "bytes": 23140
+  },
+  "checks": {
+    "Table3_all6_rows_exact_local_original": true,
+    "TableS2_all6_rows_exact_extracted_original": true,
+    "TableS2_page1_render_visually_reviewed": true,
+    "SIarchive_member_byte_equal_extractedPDF": true,
+    "all_row_keys_unique": true,
+    "20finite_cells_plus4starred_cells": true,
+    "no_numeric_labels_imported_from_unlicensed_leads": true,
+    "source_raw_bytes_unchanged": true,
+    "actual_code_probes_executed": true,
+    "no_formal_admission": true
+  },
+  "pins": [
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-primary.html",
+      "sha256": "be7a6fe96a26ce5bcb5ada60a54a206729616658d8b054e29aa5d3a117d32038",
+      "bytes": 196386
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-publisher.html",
+      "sha256": "ffde3ca4a3782bd72adacded2508f57aacacac3627142a24fb6af650650d706e",
+      "bytes": 433222
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2010-method-primary.html",
+      "sha256": "dbcb2d97e6d6e8bd9aedb21c6eafc31186f8bc2e1c32aae62bcdc921391f4c61",
+      "bytes": 196696
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-SI.pdf",
+      "sha256": "7bceb9dec51106806c7c6c427fac63300542345f47aeb24838e4ad02bf187345",
+      "bytes": 54860
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-Macs-2023-SI-landing.html",
+      "sha256": "e8ccfc466da411974deae77ab23853e7583239ef82e5811c5dc6e599640ffd41",
+      "bytes": 49880
+    }
+  ]
+}

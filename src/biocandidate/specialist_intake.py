@@ -21,6 +21,7 @@ from .substrate_context import SUBSTRATE_FEATURE_IDS, describe
 
 PARTITIONS = ("train", "validation", "test")
 _CANONICAL_RESIDUES = frozenset("ACDEFGHIKLMNPQRSTVWY")
+_CARBOXYLATE_OXYGEN = Chem.MolFromSmarts("[O-;$([O-][CX3](=O))]")
 
 
 def _sha(path: Path) -> str:
@@ -81,8 +82,8 @@ def _read_rows(path: Path, prior_sha: str | None):
         if not 0 <= ph <= 14 or temperature <= -273.15:
             raise ValueError(f"{measurement}: invalid assay pH or temperature")
         features = describe(record.substrate_smiles)
-        features["canonical_smiles"] = Chem.MolToSmiles(Chem.MolFromSmiles(record.substrate_smiles))
-        conditions = (features["canonical_smiles"], ph, temperature, _text(assay, "readout"),
+        substrate = Chem.MolFromSmiles(record.substrate_smiles)
+        conditions = (Chem.MolToSmiles(substrate), ph, temperature, _text(assay, "readout"),
                       _text(assay, "buffer"), _text(raw, "reaction"))
         if panel_conditions.setdefault(campaign, conditions) != conditions:
             raise ValueError(f"{measurement}: campaign mixes substrates, reactions or conditions")
@@ -97,7 +98,16 @@ def _read_rows(path: Path, prior_sha: str | None):
                 raise ValueError(f"{measurement}: prior standard deviation must be positive")
             item = SpecialistRow(mean, sd, [features[f] for f in SUBSTRATE_FEATURE_IDS],
                                  family, record.log10_kcat, record.sequence, campaign)
-        yield split, campaign, family, record, features, item
+        # Count acidic protonation states together for ladder coverage. Retain the
+        # exact substrate for campaign matching and the original model features.
+        for (idx,) in substrate.GetSubstructMatches(_CARBOXYLATE_OXYGEN):
+            oxygen = substrate.GetAtomWithIdx(idx)
+            oxygen.SetFormalCharge(0)
+            oxygen.SetNumExplicitHs(1)
+        ladder_smiles = Chem.MolToSmiles(substrate)
+        if ladder_smiles != conditions[0]:
+            features = describe(ladder_smiles)
+        yield split, campaign, family, record, ladder_smiles, features, item
 
 
 def _assess(protocol_path: Path, records_path: Path, checkpoint: Path | None):
@@ -126,12 +136,12 @@ def _assess(protocol_path: Path, records_path: Path, checkpoint: Path | None):
     family_chains = defaultdict(set)
     family_forms = defaultdict(set)
     if records_sha is not None:
-        for split, campaign, family, record, features, row in _read_rows(records_path, prior_sha):
+        for split, campaign, family, record, ladder_smiles, features, row in _read_rows(records_path, prior_sha):
             counts[split]["measurements"] += 1
             for endpoint in CANONICAL_KINETIC_UNITS:
                 counts[split][endpoint] += getattr(record, endpoint) is not None
             campaigns[campaign].add(record.sequence)
-            family_substrates[family].add(features["canonical_smiles"])
+            family_substrates[family].add(ladder_smiles)
             family_chains[family].add(features["carbon_chain_length"])
             family_forms[family].add(features["chemical_form"])
             if row is not None:

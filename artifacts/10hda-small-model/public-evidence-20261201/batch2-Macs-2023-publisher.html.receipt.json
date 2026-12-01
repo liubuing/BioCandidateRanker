@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://www.mdpi.com/2075-1729/13/8/1643",
+  "started_utc": "2026-12-01T02:43:37.202933+00:00",
+  "no_auth_or_challenge_bypass": true,
+  "http_status": 200,
+  "final_url": "https://www.mdpi.com/2075-1729/13/8/1643",
+  "content_type": "text/html;charset=utf-8",
+  "status": "acquired",
+  "bytes": 433222,
+  "sha256": "ffde3ca4a3782bd72adacded2508f57aacacac3627142a24fb6af650650d706e"
+}

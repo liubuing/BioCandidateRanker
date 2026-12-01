@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://www.mdpi.com/article/10.3390/life13081643/s1",
+  "started_utc": "2026-12-01T02:44:30.801365+00:00",
+  "no_auth_or_challenge_bypass": true,
+  "http_status": 200,
+  "final_url": "https://www.mdpi.com/2075-1729/13/8/1643/s1",
+  "content_type": "application/octet-stream",
+  "status": "acquired",
+  "bytes": 49880,
+  "sha256": "e8ccfc466da411974deae77ab23853e7583239ef82e5811c5dc6e599640ffd41"
+}

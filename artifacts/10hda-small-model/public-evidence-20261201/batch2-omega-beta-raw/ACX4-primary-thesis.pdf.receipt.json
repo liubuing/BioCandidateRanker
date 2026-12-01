@@ -1,0 +1,5 @@
+{
+  "url": "https://d-nb.info/1241246688/34",
+  "retrieved_at_utc": "2026-12-01T02:32:13.452333+00:00",
+  "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1081)>"
+}

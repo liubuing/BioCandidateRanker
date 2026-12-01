@@ -1,0 +1,9 @@
+{
+  "requested_url": "https://www.mdpi.com/1422-0067/23/16/8963",
+  "started_utc": "2026-12-01T01:55:24.183816+00:00",
+  "provider": "original_legal_publisher_not_PMC_route",
+  "authentication_or_challenge_bypass": false,
+  "status": "stopped_after_single_bounded_attempt",
+  "error_type": "URLError",
+  "detail": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+}

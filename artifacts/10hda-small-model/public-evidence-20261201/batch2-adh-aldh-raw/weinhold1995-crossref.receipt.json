@@ -1,0 +1,11 @@
+{
+  "url": "https://api.crossref.org/works/10.1093%2Fprotein%2F8.5.457",
+  "retrieved_at_utc": "2026-12-01T02:37:23.490542+00:00",
+  "max_bytes": 2097152,
+  "timeout_seconds": 20,
+  "status": 200,
+  "final_url": "https://api.crossref.org/works/10.1093%2Fprotein%2F8.5.457",
+  "content_type": "application/json",
+  "bytes": 1992,
+  "sha256": "67c248887e31023f0b33338bacdec86e56d647590d58dd16256bf46ea509ded9"
+}

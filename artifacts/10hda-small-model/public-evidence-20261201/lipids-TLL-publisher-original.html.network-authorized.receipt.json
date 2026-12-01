@@ -1,0 +1,10 @@
+{
+  "requested_url": "https://www.mdpi.com/1422-0067/23/16/8963",
+  "started_utc": "2026-12-01T01:56:51.883213+00:00",
+  "provider": "original_legal_publisher_not_PMC_route",
+  "authentication_or_challenge_bypass": false,
+  "retry_reason": "PlatformsocketpermissionfailedbeforeHTTP;authorizedreadonlypublicacquisition",
+  "status": "stopped_after_single_bounded_HTTPattempt",
+  "error_type": "TimeoutError",
+  "detail": "The read operation timed out"
+}

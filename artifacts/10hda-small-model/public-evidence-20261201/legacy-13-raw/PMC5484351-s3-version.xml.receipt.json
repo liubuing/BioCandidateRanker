@@ -1,0 +1,9 @@
+{
+  "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC5484351.1/",
+  "retrieved_at_utc": "2026-12-01T01:47:35.024855+00:00",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC5484351.1/",
+  "content_type": "application/xml",
+  "status": 200,
+  "bytes": 3387,
+  "sha256": "b3184e41316f389e19f704b0108df27a6d0f27ea8c37fabba33302ce6ebf4c21"
+}

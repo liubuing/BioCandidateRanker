@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "scope": "Bounded row-level evidence completion for13 previously staged benign fatty-acid thioesterase measurements; no admission, training, predictions, protocol modification or author contact.",
+  "protocol": "specialist0.2_draft_unfrozen",
+  "not_applied": [
+    "no2023publication_date_cutoff",
+    "no_requirement_of_zeroUniKPdevelopment_homology",
+    "no_new_universal5Km_numeric_gate"
+  ],
+  "counts": {
+    "legacy_candidate_rows_reviewed": 13,
+    "newly_recovered_per_row_kcat_values": 3,
+    "legacy_rows_with_full_assayed_construct_evidence_now_closed": 3,
+    "full_assayed_construct_variants_recovered": 2,
+    "newly_recovered_SI_kinetic_fit_blocks_total": 12,
+    "those_fit_blocks_with_C4_C18_substrates": 10,
+    "additional_C4_C18_fit_blocks_beyond_legacy3": 7,
+    "all_row_gates_passed": 0,
+    "formal_admissions": 0,
+    "external_messages_sent": 0
+  },
+  "constructs": [
+    {
+      "id": "Atf1p-WT-V5-His10",
+      "sequence": "MNEIDEKNQAPVQQECLKEMIQNGHARRMGSVEDLYVALNRQNLYRNFCTYGELSDYCTRDQLTLALREICLKNPTLLHIVLPTRWPNHENYYRSSEYYSRPHPVHDYISVLQELKLSGVVLNEQPEYSAVMKQILEEFKNSKGSYTAKIFKLTTTLTIPYFGPTGPSWRLICLPEEHTEKWKKFIFVSNHCMSDGRSSIHFFHDLRDELNNIKTPPKKLDYIFKYEEDYQLLRKLPEPIEKVIDFRPPYLFIPKSLLSGFIYNHLRFSSKGVCMRMDDVEKTDDVVTEIINISPTEFQAIKANIKSNIQGKCTITPFLHVCWFVSLHKWGKFFKPLNFEWLTDIFIPADCRSQLPDDDEMRQMYRYGANVGFIDFTPWISEFDMNDNKENFWPLIEHYHEVISEALRNKKHLHGLGFNIQGFVQKYVNIDKVMCDRAIGKRRGGTLLSNVGLFNQLEEPDAKYSICDLAFGQFQGSWHQAFSLGVCSTNVKGMNIVVASTKNVVGSQESLEELCSIYKALLLGPSRGPFEGKPIPNPLLGLDSTRTGHHHHHHHHHH",
+      "length": 558,
+      "sequence_sha256": "d46cc1775715c06a08c776503e302e7c9b56a1b98429ec074b0d2367a1476832",
+      "provenance": "SIFigS1 DNA beginsBamHI GGATCC thenATG; translate through terminalTGA. Printed S2 aminoacidsequence independentlyidentical. Nativeprotein+retainedlinkers+V5+His10; no inferred generic vector tail."
+    },
+    {
+      "id": "Atf1p-H191A-V5-His10",
+      "sequence": "MNEIDEKNQAPVQQECLKEMIQNGHARRMGSVEDLYVALNRQNLYRNFCTYGELSDYCTRDQLTLALREICLKNPTLLHIVLPTRWPNHENYYRSSEYYSRPHPVHDYISVLQELKLSGVVLNEQPEYSAVMKQILEEFKNSKGSYTAKIFKLTTTLTIPYFGPTGPSWRLICLPEEHTEKWKKFIFVSNACMSDGRSSIHFFHDLRDELNNIKTPPKKLDYIFKYEEDYQLLRKLPEPIEKVIDFRPPYLFIPKSLLSGFIYNHLRFSSKGVCMRMDDVEKTDDVVTEIINISPTEFQAIKANIKSNIQGKCTITPFLHVCWFVSLHKWGKFFKPLNFEWLTDIFIPADCRSQLPDDDEMRQMYRYGANVGFIDFTPWISEFDMNDNKENFWPLIEHYHEVISEALRNKKHLHGLGFNIQGFVQKYVNIDKVMCDRAIGKRRGGTLLSNVGLFNQLEEPDAKYSICDLAFGQFQGSWHQAFSLGVCSTNVKGMNIVVASTKNVVGSQESLEELCSIYKALLLGPSRGPFEGKPIPNPLLGLDSTRTGHHHHHHHHHH",
+      "length": 558,
+      "sequence_sha256": "c4cec1a6d8b756a37419eb7f8c6a88de9363191cc1c3b3ef428b8d37e9db841a",
+      "provenance": "WT fullchain plus author-specified and sequencing-confirmedH191A; noothersequencechangeimputed."
+    }
+  ],
+  "sources": [
+    {
+      "doi": "10.1002/yea.3229",
+      "pmcid": "PMC5484351",
+      "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5484351/",
+      "primary_file": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC5484351.1.xml",
+      "supplement_file": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/YEA-34-239-s001.docx",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "SI_error_and_unit_note": "TableS1 Km header uses a Symbol-font literalm: mu glyph, supported by main text explicit micromolar values; not millimolar. Fit errors are not calledSD. Rounded kcat/Km values retained exactly, not recomputed.",
+      "render_limit": "Bundled Word renderer failed because LibreOffice executable absent; native OOXML table and independent main-text units inspected. PDF supplements rendered and visually checked.",
+      "additional_kinetic_fits": [
+        {
+          "construct": "WT",
+          "substrate": "acetyl-CoA",
+          "kcat_s_1": 0.4,
+          "kcat_fit_error_s_1": 0.02,
+          "Km_uM": 61.0,
+          "Km_fit_error_uM": 9.0,
+          "kcat_over_Km_reported_M_1_s_1": 6656.0,
+          "efficiency_fit_error_M_1_s_1": 1000.0
+        },
+        {
+          "construct": "H191A",
+          "substrate": "acetyl-CoA",
+          "kcat_s_1": 0.2,
+          "kcat_fit_error_s_1": 0.01,
+          "Km_uM": 40.0,
+          "Km_fit_error_uM": 3.0,
+          "kcat_over_Km_reported_M_1_s_1": 4859.0,
+          "efficiency_fit_error_M_1_s_1": 339.0
+        },
+        {
+          "construct": "WT",
+          "substrate": "butyryl-CoA",
+          "kcat_s_1": 1.0,
+          "kcat_fit_error_s_1": 0.01,
+          "Km_uM": 25.0,
+          "Km_fit_error_uM": 1.0,
+          "kcat_over_Km_reported_M_1_s_1": 41468.0,
+          "efficiency_fit_error_M_1_s_1": 1050.0
+        },
+        {
+          "construct": "H191A",
+          "substrate": "butyryl-CoA",
+          "kcat_s_1": 0.4,
+          "kcat_fit_error_s_1": 0.01,
+          "Km_uM": 42.0,
+          "Km_fit_error_uM": 2.0,
+          "kcat_over_Km_reported_M_1_s_1": 9832.0,
+          "efficiency_fit_error_M_1_s_1": 535.0
+        },
+        {
+          "construct": "WT",
+          "substrate": "hexanoyl-CoA",
+          "kcat_s_1": 0.4,
+          "kcat_fit_error_s_1": 0.03,
+          "Km_uM": 12.0,
+          "Km_fit_error_uM": 3.0,
+          "kcat_over_Km_reported_M_1_s_1": 29106.0,
+          "efficiency_fit_error_M_1_s_1": 8033.0
+        },
+        {
+          "construct": "H191A",
+          "substrate": "hexanoyl-CoA",
+          "kcat_s_1": 0.2,
+          "kcat_fit_error_s_1": 0.01,
+          "Km_uM": 12.0,
+          "Km_fit_error_uM": 1.0,
+          "kcat_over_Km_reported_M_1_s_1": 18803.0,
+          "efficiency_fit_error_M_1_s_1": 948.0
+        },
+        {
+          "construct": "WT",
+          "substrate": "octanoyl-CoA",
+          "kcat_s_1": 0.3,
+          "kcat_fit_error_s_1": 0.01,
+          "Km_uM": 3.0,
+          "Km_fit_error_uM": 1.0,
+          "kcat_over_Km_reported_M_1_s_1": 75758.0,
+          "efficiency_fit_error_M_1_s_1": 11872.0
+        },
+        {
+          "construct": "H191A",
+          "substrate": "octanoyl-CoA",
+          "kcat_s_1": 0.2,
+          "kcat_fit_error_s_1": 0.01,
+          "Km_uM": 5.0,
+          "Km_fit_error_uM": 1.0,
+          "kcat_over_Km_reported_M_1_s_1": 35673.0,
+          "efficiency_fit_error_M_1_s_1": 3479.0
+        },
+        {
+          "construct": "WT",
+          "substrate": "decanoyl-CoA",
+          "kcat_s_1": 1.0,
+          "kcat_fit_error_s_1": 0.1,
+          "Km_uM": 23.0,
+          "Km_fit_error_uM": 7.0,
+          "kcat_over_Km_reported_M_1_s_1": 43421.0,
+          "efficiency_fit_error_M_1_s_1": 14896.0
+        },
+        {
+          "construct": "H191A",
+          "substrate": "decanoyl-CoA",
+          "kcat_s_1": 0.3,
+          "kcat_fit_error_s_1": 0.01,
+          "Km_uM": 14.0,
+          "Km_fit_error_uM": 1.0,
+          "kcat_over_Km_reported_M_1_s_1": 17847.0,
+          "efficiency_fit_error_M_1_s_1": 1622.0
+        },
+        {
+          "construct": "WT",
+          "substrate": "dodecanoyl-CoA",
+          "kcat_s_1": 0.2,
+          "kcat_fit_error_s_1": 0.03,
+          "Km_uM": 6.0,
+          "Km_fit_error_uM": 2.0,
+          "kcat_over_Km_reported_M_1_s_1": 40000.0,
+          "efficiency_fit_error_M_1_s_1": 15868.0
+        },
+        {
+          "construct": "H191A",
+          "substrate": "dodecanoyl-CoA",
+          "kcat_s_1": 0.1,
+          "kcat_fit_error_s_1": 0.01,
+          "Km_uM": 108.0,
+          "Km_fit_error_uM": 18.0,
+          "kcat_over_Km_reported_M_1_s_1": 1291.0,
+          "efficiency_fit_error_M_1_s_1": 252.0
+        }
+      ],
+      "linked_reference_scope_stop": {
+        "pmcid": "PMC4282330",
+        "doi": "10.1002/yea.3046",
+        "status": "PMCweb reCAPTCHA; stopped; no route-around"
+      }
+    },
+    {
+      "doi": "10.1186/s13068-018-1309-3",
+      "pmcid": "PMC6231261",
+      "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231261/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_files": [
+        "PMC6231261.1.xml",
+        "13068_2018_1309_MOESM1_ESM.pdf",
+        "13068_2018_1309_MOESM4_ESM.pdf"
+      ],
+      "scope_note": "FullTable1 includes C3 malonyl andC20:5 outside current C4-C18 branch; not added to these13. Native JGI33198 reference is not exact recombinant insert/junction evidence."
+    },
+    {
+      "doi": "10.1042/BCJ20253120",
+      "primary_url": "https://portlandpress.com/biochemj/article/482/19/1375/236545/Identification-of-a-Sinorhizobium-meliloti-YbgC",
+      "current_attempt": "HTTP403 webfetch 2026-12-01, stopped; earlier staged values preserved but not new primary confirmation"
+    }
+  ],
+  "campaign_note": "Single actual construct or fewer than5 matched constructs does not erase a valid row-level measurement. Here none yet closes all row gates; formal matched-campaign coverage remains separate.",
+  "records": [
+    {
+      "id": "legacy-ptTES1-1",
+      "enzyme": "ptTES1",
+      "doi": "10.1186/s13068-018-1309-3",
+      "substrate": "decanoyl-CoA",
+      "reported": {
+        "Km_uM": 91.76,
+        "kcat_s_1": 0.0099
+      },
+      "numeric_primary_location": "Table1",
+      "initial_rate_status": "time courses acquired; source Results refers to V0, but exact fit window is not assigned and protein amount conflicts",
+      "saturation_context": {
+        "observed_series_uM": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120
+        ],
+        "maximum_divided_by_reported_Km": 1.3077593722755012,
+        "note": "SourceSI FigureS1 exact series; ratio is descriptive, not an imposed5Km admission gate."
+      },
+      "conditions_status": "unresolved_37C_Figure1_vs_room_temperature_Methods_SI;4-5ug_Results_vs25ug_Methods_SI;A420_caption_vsA412_Methods_SI",
+      "construct_status": "unresolved_full_codon_optimized_insert_and_actual_pET28a_junctions;SItableonlycontainsknockout/TALENprimers",
+      "kinetic_model_warning": null,
+      "license_status": "CC-BY-4.0_primary_verified",
+      "disposition": "evidence_hold_not_formally_admitted"
+    },
+    {
+      "id": "legacy-ptTES1-2",
+      "enzyme": "ptTES1",
+      "doi": "10.1186/s13068-018-1309-3",
+      "substrate": "myristoyl-CoA",
+      "reported": {
+        "Km_uM": 21.79,
+        "kcat_s_1": 0.0131
+      },
+      "numeric_primary_location": "Table1",
+      "initial_rate_status": "time courses acquired; source Results refers to V0, but exact fit window is not assigned and protein amount conflicts",
+      "saturation_context": {
+        "observed_series_uM": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120
+        ],
+        "maximum_divided_by_reported_Km": 5.507113354749886,
+        "note": "SourceSI FigureS1 exact series; ratio is descriptive, not an imposed5Km admission gate."
+      },
+      "conditions_status": "unresolved_37C_Figure1_vs_room_temperature_Methods_SI;4-5ug_Results_vs25ug_Methods_SI;A420_caption_vsA412_Methods_SI",
+      "construct_status": "unresolved_full_codon_optimized_insert_and_actual_pET28a_junctions;SItableonlycontainsknockout/TALENprimers",
+      "kinetic_model_warning": null,
+      "license_status": "CC-BY-4.0_primary_verified",
+      "disposition": "evidence_hold_not_formally_admitted"
+    },
+    {
+      "id": "legacy-ptTES1-3",
+      "enzyme": "ptTES1",
+      "doi": "10.1186/s13068-018-1309-3",
+      "substrate": "palmitoyl-CoA",
+      "reported": {
+        "Km_uM": 14.76,
+        "kcat_s_1": 0.0196
+      },
+      "numeric_primary_location": "Table1",
+      "initial_rate_status": "time courses acquired; source Results refers to V0, but exact fit window is not assigned and protein amount conflicts",
+      "saturation_context": {
+        "observed_series_uM": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120
+        ],
+        "maximum_divided_by_reported_Km": 8.130081300813009,
+        "note": "SourceSI FigureS1 exact series; ratio is descriptive, not an imposed5Km admission gate."
+      },
+      "conditions_status": "unresolved_37C_Figure1_vs_room_temperature_Methods_SI;4-5ug_Results_vs25ug_Methods_SI;A420_caption_vsA412_Methods_SI",
+      "construct_status": "unresolved_full_codon_optimized_insert_and_actual_pET28a_junctions;SItableonlycontainsknockout/TALENprimers",
+      "kinetic_model_warning": "substrate_inhibition_reported_above60uM",
+      "license_status": "CC-BY-4.0_primary_verified",
+      "disposition": "evidence_hold_not_formally_admitted"
+    },
+    {
+      "id": "legacy-ptTES1-4",
+      "enzyme": "ptTES1",
+      "doi": "10.1186/s13068-018-1309-3",
+      "substrate": "stearoyl-CoA",
+      "reported": {
+        "Km_uM": 8.246,
+        "kcat_s_1": 0.0196
+      },
+      "numeric_primary_location": "Table1",
+      "initial_rate_status": "time courses acquired; source Results refers to V0, but exact fit window is not assigned and protein amount conflicts",
+      "saturation_context": {
+        "observed_series_uM": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120
+        ],
+        "maximum_divided_by_reported_Km": 14.552510308028134,
+        "note": "SourceSI FigureS1 exact series; ratio is descriptive, not an imposed5Km admission gate."
+      },
+      "conditions_status": "unresolved_37C_Figure1_vs_room_temperature_Methods_SI;4-5ug_Results_vs25ug_Methods_SI;A420_caption_vsA412_Methods_SI",
+      "construct_status": "unresolved_full_codon_optimized_insert_and_actual_pET28a_junctions;SItableonlycontainsknockout/TALENprimers",
+      "kinetic_model_warning": null,
+      "license_status": "CC-BY-4.0_primary_verified",
+      "disposition": "evidence_hold_not_formally_admitted"
+    },
+    {
+      "id": "legacy-ptTES1-5",
+      "enzyme": "ptTES1",
+      "doi": "10.1186/s13068-018-1309-3",
+      "substrate": "oleoyl-CoA",
+      "reported": {
+        "Km_uM": 12.37,
+        "kcat_s_1": 0.022
+      },
+      "numeric_primary_location": "Table1",
+      "initial_rate_status": "time courses acquired; source Results refers to V0, but exact fit window is not assigned and protein amount conflicts",
+      "saturation_context": {
+        "observed_series_uM": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120
+        ],
+        "maximum_divided_by_reported_Km": 9.700889248181085,
+        "note": "SourceSI FigureS1 exact series; ratio is descriptive, not an imposed5Km admission gate."
+      },
+      "conditions_status": "unresolved_37C_Figure1_vs_room_temperature_Methods_SI;4-5ug_Results_vs25ug_Methods_SI;A420_caption_vsA412_Methods_SI",
+      "construct_status": "unresolved_full_codon_optimized_insert_and_actual_pET28a_junctions;SItableonlycontainsknockout/TALENprimers",
+      "kinetic_model_warning": "substrate_inhibition_reported_above60uM",
+      "license_status": "CC-BY-4.0_primary_verified",
+      "disposition": "evidence_hold_not_formally_admitted"
+    },
+    {
+      "id": "legacy-SMc03960-1",
+      "enzyme": "His-SMc03960",
+      "doi": "10.1042/BCJ20253120",
+      "substrate": "octanoyl-CoA",
+      "reported_historical_staging_only": {
+        "Km_uM": 96.3,
+        "Km_reported_SD_uM": 17.8,
+        "kcat_table_multiplier_s_1": 0.0001,
+        "kcat_table_raw": 4.6,
+        "kcat_table_raw_SD": 0.2,
+        "kcat_s_1": 0.00045999999999999996
+      },
+      "numeric_primary_location": "Historical evidence ledger cites Table1 p1380; not reacquired in current pass",
+      "primary_access_status": "publisherHTTP403_stop_no_alternate_route",
+      "initial_rate_status": "not_revalidated",
+      "conditions_status": "historical_pH7.5_30C_generalmax300uM_not_revalidated_per_row",
+      "construct_status": "actual_His_recombinant_junction_unresolved",
+      "license_status": "historically_reported_CC-BY4_not_revalidated",
+      "disposition": "retained_historical_candidate_access_hold_not_admitted"
+    },
+    {
+      "id": "legacy-SMc03960-2",
+      "enzyme": "His-SMc03960",
+      "doi": "10.1042/BCJ20253120",
+      "substrate": "decanoyl-CoA",
+      "reported_historical_staging_only": {
+        "Km_uM": 147.1,
+        "Km_reported_SD_uM": 18.3,
+        "kcat_table_multiplier_s_1": 0.0001,
+        "kcat_table_raw": 20.0,
+        "kcat_table_raw_SD": 0.7,
+        "kcat_s_1": 0.002
+      },
+      "numeric_primary_location": "Historical evidence ledger cites Table1 p1380; not reacquired in current pass",
+      "primary_access_status": "publisherHTTP403_stop_no_alternate_route",
+      "initial_rate_status": "not_revalidated",
+      "conditions_status": "historical_pH7.5_30C_generalmax300uM_not_revalidated_per_row",
+      "construct_status": "actual_His_recombinant_junction_unresolved",
+      "license_status": "historically_reported_CC-BY4_not_revalidated",
+      "disposition": "retained_historical_candidate_access_hold_not_admitted"
+    },
+    {
+      "id": "legacy-SMc03960-3",
+      "enzyme": "His-SMc03960",
+      "doi": "10.1042/BCJ20253120",
+      "substrate": "lauroyl-CoA",
+      "reported_historical_staging_only": {
+        "Km_uM": 42.6,
+        "Km_reported_SD_uM": 6.0,
+        "kcat_table_multiplier_s_1": 0.0001,
+        "kcat_table_raw": 22.0,
+        "kcat_table_raw_SD": 0.8,
+        "kcat_s_1": 0.0022
+      },
+      "numeric_primary_location": "Historical evidence ledger cites Table1 p1380; not reacquired in current pass",
+      "primary_access_status": "publisherHTTP403_stop_no_alternate_route",
+      "initial_rate_status": "not_revalidated",
+      "conditions_status": "historical_pH7.5_30C_generalmax300uM_not_revalidated_per_row",
+      "construct_status": "actual_His_recombinant_junction_unresolved",
+      "license_status": "historically_reported_CC-BY4_not_revalidated",
+      "disposition": "retained_historical_candidate_access_hold_not_admitted"
+    },
+    {
+      "id": "legacy-SMc03960-4",
+      "enzyme": "His-SMc03960",
+      "doi": "10.1042/BCJ20253120",
+      "substrate": "myristoyl-CoA",
+      "reported_historical_staging_only": {
+        "Km_uM": 18.6,
+        "Km_reported_SD_uM": 2.2,
+        "kcat_table_multiplier_s_1": 0.0001,
+        "kcat_table_raw": 20.8,
+        "kcat_table_raw_SD": 0.5,
+        "kcat_s_1": 0.0020800000000000003
+      },
+      "numeric_primary_location": "Historical evidence ledger cites Table1 p1380; not reacquired in current pass",
+      "primary_access_status": "publisherHTTP403_stop_no_alternate_route",
+      "initial_rate_status": "not_revalidated",
+      "conditions_status": "historical_pH7.5_30C_generalmax300uM_not_revalidated_per_row",
+      "construct_status": "actual_His_recombinant_junction_unresolved",
+      "license_status": "historically_reported_CC-BY4_not_revalidated",
+      "disposition": "retained_historical_candidate_access_hold_not_admitted"
+    },
+    {
+      "id": "legacy-SMc03960-5",
+      "enzyme": "His-SMc03960",
+      "doi": "10.1042/BCJ20253120",
+      "substrate": "palmitoyl-CoA",
+      "reported_historical_staging_only": {
+        "Km_uM": 38.5,
+        "Km_reported_SD_uM": 4.9,
+        "kcat_table_multiplier_s_1": 0.0001,
+        "kcat_table_raw": 23.2,
+        "kcat_table_raw_SD": 0.8,
+        "kcat_s_1": 0.00232
+      },
+      "numeric_primary_location": "Historical evidence ledger cites Table1 p1380; not reacquired in current pass",
+      "primary_access_status": "publisherHTTP403_stop_no_alternate_route",
+      "initial_rate_status": "not_revalidated",
+      "conditions_status": "historical_pH7.5_30C_generalmax300uM_not_revalidated_per_row",
+      "construct_status": "actual_His_recombinant_junction_unresolved",
+      "license_status": "historically_reported_CC-BY4_not_revalidated",
+      "disposition": "retained_historical_candidate_access_hold_not_admitted"
+    },
+    {
+      "id": "legacy-Atf1p-butyryl-CoA",
+      "enzyme": "Atf1p-WT-V5-His10",
+      "doi": "10.1002/yea.3229",
+      "substrate": "butyryl-CoA",
+      "reported": {
+        "construct": "WT",
+        "substrate": "butyryl-CoA",
+        "kcat_s_1": 1.0,
+        "kcat_fit_error_s_1": 0.01,
+        "Km_uM": 25.0,
+        "Km_fit_error_uM": 1.0,
+        "kcat_over_Km_reported_M_1_s_1": 41468.0,
+        "efficiency_fit_error_M_1_s_1": 1050.0
+      },
+      "numeric_primary_location": "SI TableS1 native Word table, WT columns",
+      "error_semantics": "curve_fit_errors_from_initial_linear_rates; not established as independent-preparationSD",
+      "initial_rate_status": "explicit_initial_linear_regression_in_main_Methods_and_SITableS1",
+      "conditions_known": {
+        "temperature_C": 25,
+        "enzyme_uM": 0.5,
+        "reaction_volume_uL": 400,
+        "alpha_ketoglutarate_dehydrogenase_U_per_reaction": 0.01
+      },
+      "conditions_remaining": "Full coupled-assay buffer/pH and complete coupling-reagent conditions inherited by citation, not fully assigned here. Do not borrow pH7.4 from separate p-nitrophenyl assay. Coupling nonlimitation not independently established.",
+      "range_status": "Figure4B directly shows octanoyl-CoA kinetics; substrate-specific C4/C6 concentration series not supplied by TableS1",
+      "construct_status": "closed_full558aa_chain_from_S1_DNA_and_independent_S2_AA_exact_match",
+      "chemistry_status": "defined_named_acyl-CoA; individualRDKit_structure_binding_not_done_in_this_pass",
+      "license_status": "CC-BY-4.0_primary_verified",
+      "disposition": "numeric_and_construct_evidence_recovered_remaining_assay_gate_hold_not_admitted"
+    },
+    {
+      "id": "legacy-Atf1p-hexanoyl-CoA",
+      "enzyme": "Atf1p-WT-V5-His10",
+      "doi": "10.1002/yea.3229",
+      "substrate": "hexanoyl-CoA",
+      "reported": {
+        "construct": "WT",
+        "substrate": "hexanoyl-CoA",
+        "kcat_s_1": 0.4,
+        "kcat_fit_error_s_1": 0.03,
+        "Km_uM": 12.0,
+        "Km_fit_error_uM": 3.0,
+        "kcat_over_Km_reported_M_1_s_1": 29106.0,
+        "efficiency_fit_error_M_1_s_1": 8033.0
+      },
+      "numeric_primary_location": "SI TableS1 native Word table, WT columns",
+      "error_semantics": "curve_fit_errors_from_initial_linear_rates; not established as independent-preparationSD",
+      "initial_rate_status": "explicit_initial_linear_regression_in_main_Methods_and_SITableS1",
+      "conditions_known": {
+        "temperature_C": 25,
+        "enzyme_uM": 0.5,
+        "reaction_volume_uL": 400,
+        "alpha_ketoglutarate_dehydrogenase_U_per_reaction": 0.01
+      },
+      "conditions_remaining": "Full coupled-assay buffer/pH and complete coupling-reagent conditions inherited by citation, not fully assigned here. Do not borrow pH7.4 from separate p-nitrophenyl assay. Coupling nonlimitation not independently established.",
+      "range_status": "Figure4B directly shows octanoyl-CoA kinetics; substrate-specific C4/C6 concentration series not supplied by TableS1",
+      "construct_status": "closed_full558aa_chain_from_S1_DNA_and_independent_S2_AA_exact_match",
+      "chemistry_status": "defined_named_acyl-CoA; individualRDKit_structure_binding_not_done_in_this_pass",
+      "license_status": "CC-BY-4.0_primary_verified",
+      "disposition": "numeric_and_construct_evidence_recovered_remaining_assay_gate_hold_not_admitted"
+    },
+    {
+      "id": "legacy-Atf1p-octanoyl-CoA",
+      "enzyme": "Atf1p-WT-V5-His10",
+      "doi": "10.1002/yea.3229",
+      "substrate": "octanoyl-CoA",
+      "reported": {
+        "construct": "WT",
+        "substrate": "octanoyl-CoA",
+        "kcat_s_1": 0.3,
+        "kcat_fit_error_s_1": 0.01,
+        "Km_uM": 3.0,
+        "Km_fit_error_uM": 1.0,
+        "kcat_over_Km_reported_M_1_s_1": 75758.0,
+        "efficiency_fit_error_M_1_s_1": 11872.0
+      },
+      "numeric_primary_location": "SI TableS1 native Word table, WT columns",
+      "error_semantics": "curve_fit_errors_from_initial_linear_rates; not established as independent-preparationSD",
+      "initial_rate_status": "explicit_initial_linear_regression_in_main_Methods_and_SITableS1",
+      "conditions_known": {
+        "temperature_C": 25,
+        "enzyme_uM": 0.5,
+        "reaction_volume_uL": 400,
+        "alpha_ketoglutarate_dehydrogenase_U_per_reaction": 0.01
+      },
+      "conditions_remaining": "Full coupled-assay buffer/pH and complete coupling-reagent conditions inherited by citation, not fully assigned here. Do not borrow pH7.4 from separate p-nitrophenyl assay. Coupling nonlimitation not independently established.",
+      "range_status": "Figure4B shows MM curve and data extending beyond60uM; no graph-derived fitted values substituted",
+      "construct_status": "closed_full558aa_chain_from_S1_DNA_and_independent_S2_AA_exact_match",
+      "chemistry_status": "defined_named_acyl-CoA; individualRDKit_structure_binding_not_done_in_this_pass",
+      "license_status": "CC-BY-4.0_primary_verified",
+      "disposition": "numeric_and_construct_evidence_recovered_remaining_assay_gate_hold_not_admitted"
+    }
+  ],
+  "evidence_inputs": [
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/13068_2018_1309_MOESM1_ESM-page1.png",
+      "bytes": 155147,
+      "sha256": "4c17417ebe407c7aa09dacba8ac0a823c9456233b43743e183710a3611e5faa7"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/13068_2018_1309_MOESM1_ESM.pdf",
+      "bytes": 460009,
+      "sha256": "1a10bdecfbeef806fa7700529542f685dab7e827697749b52171a91512fb81e3"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/13068_2018_1309_MOESM1_ESM.pdf.receipt.json",
+      "bytes": 501,
+      "sha256": "d1955a892d83d7ede2d2f3aa1797348501d236dcb9490504cc86b4c969463224"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/13068_2018_1309_MOESM4_ESM-page1.png",
+      "bytes": 91468,
+      "sha256": "c171c4d827c1e0a6be897799df48e53a7420a40bc41da0c09d1feb942f9daf6a"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/13068_2018_1309_MOESM4_ESM.pdf",
+      "bytes": 12678,
+      "sha256": "cd34ca7f34441c7d1d90a10c7eba5aec8ee0f503329f67e2a965baa5f3d05390"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/13068_2018_1309_MOESM4_ESM.pdf.receipt.json",
+      "bytes": 500,
+      "sha256": "7c179809d58be60b0b5034c25b7cdd456c5758c0194afca1cb145f77a3f10ea8"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC5484351-s3-index.xml",
+      "bytes": 344,
+      "sha256": "3dc68b61e50bda5ece4609693bfd28636f0a1a5c28b9bc938824a4fffed5e7aa"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC5484351-s3-index.xml.receipt.json",
+      "bytes": 420,
+      "sha256": "3e5c0c2150926fde8910f18e0316084d30324cab7806675e8038126facfd54e3"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC5484351-s3-version.xml",
+      "bytes": 3387,
+      "sha256": "b3184e41316f389e19f704b0108df27a6d0f27ea8c37fabba33302ce6ebf4c21"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC5484351-s3-version.xml.receipt.json",
+      "bytes": 401,
+      "sha256": "a61803c921a870ac5375eefd43d8523795e06b7615c65992c8ce5f1133fd119f"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC5484351-version.json",
+      "bytes": 1287,
+      "sha256": "31edb1b18ff3563373c61de07c69846daafd56700c0ff4eac3f10264db09af50"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC5484351-version.json.receipt.json",
+      "bytes": 399,
+      "sha256": "477b0cc70679087354c7ad1471f04146ec2bc704cba039cc4241fc6a262f610b"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC5484351.1.xml",
+      "bytes": 132446,
+      "sha256": "4b2b7c7ab01a34e5306056eb9c85a82e35acbac8004603e0afa48db82e9fbf5d"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC5484351.1.xml.receipt.json",
+      "bytes": 473,
+      "sha256": "17af57d548b2ef107694f35354285df1a191c87cfc60696bea41ff0a5fc0a483"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC6231261-s3-index.xml",
+      "bytes": 344,
+      "sha256": "ade661a9fd2ebcf5f41d6cebfd683730e6a3fca201d861aabda35ea7f1d9199d"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC6231261-s3-index.xml.receipt.json",
+      "bytes": 420,
+      "sha256": "f0298e2b5ad4e098d4fba168e8860f3713fdba4ae13e1304cb8d59cdb083059b"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC6231261-s3-version.xml",
+      "bytes": 5711,
+      "sha256": "19c277e1a7829374770fd04321c59c1e2f4e3c430057d4109600d506ab898fb8"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC6231261-s3-version.xml.receipt.json",
+      "bytes": 401,
+      "sha256": "7ccdd382ca76489a3c05a7080a0433b51b1b0a385747e398c696fd2fe6b8728b"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC6231261-version.json",
+      "bytes": 2175,
+      "sha256": "070d03e8ed68c7bf6c9cccc25f0fd1359c2d21e23e0bcb868426a973515c1d9b"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC6231261-version.json.receipt.json",
+      "bytes": 399,
+      "sha256": "eae8670e5537ed544597e764e3d5b6ed63fef304875505b7da4e13f0d0455350"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC6231261.1.xml",
+      "bytes": 165266,
+      "sha256": "103b9d017b5293986ca7d661abcdaf8ac4cc5dea0e06e9d1db3c7224b674b317"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/PMC6231261.1.xml.receipt.json",
+      "bytes": 473,
+      "sha256": "9e343e0d9720e5d801541060e3ce7f94219c00d2a683ff6f72119a76f5d7a575"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/YEA-34-239-g004.jpg",
+      "bytes": 54848,
+      "sha256": "ced73198af82b4696d3819cfc6ed5e631ffac9b910a2715cf41f32206f8c4193"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/YEA-34-239-g004.jpg.receipt.json",
+      "bytes": 478,
+      "sha256": "98ebd81f2150eea8095d4241e7ce7d9de8c8aa2c49fc7cb51ed6829fb9543bc6"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/YEA-34-239-s001.docx",
+      "bytes": 2821018,
+      "sha256": "2e956044d3bba3c591cb3fea81b8c5b75dfdb5dbd2b3a8961310b84e40fa3ca0"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/legacy-13-raw/YEA-34-239-s001.docx.receipt.json",
+      "bytes": 482,
+      "sha256": "26ba3f206b4efd55322df157329b04d9f2499ba57dafb6019e73e670d6d86dbe"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261128/evidence-ledger.json",
+      "bytes": 7222,
+      "sha256": "a39385a189813c19eb093ac615aa89e0f0bb776f6e069bee4d2fd9c93cb5fb81"
+    },
+    {
+      "path": "configs/10hda_small_model_data_protocol.json",
+      "bytes": 8239,
+      "sha256": "5bbe23943fb4ac519f225bd2695c11b2d5b23a1db9c7a74611d7c636ac1e5bfa"
+    }
+  ],
+  "claim_boundary": "Evidence recovery only. No formal accepted specialist measurements created, and no claimed accuracy or titer improvement."
+}

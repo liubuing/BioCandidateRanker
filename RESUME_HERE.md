@@ -179,3 +179,43 @@ in batch12; downloads and metadata are not admissions. No predictions ran.
 External requests are drafts only; zero messages were sent. Sender name `chy` was supplied,
 but organization and email were not. No real prospective campaign collaborator or
 independent label custodian was supplied.
+
+2026-12-01 update (supersedes stale paths and counts above where they conflict):
+
+The repository now lives at `D:\biological\BioCandidateRanker` (the old
+`C:\biological\BioCandidateRanker` path in older notes and skills is stale).
+Use Python 3.11 at
+`C:/Users/34342/AppData/Local/Programs/Python/Python311/python.exe` with
+`PYTHONPATH=src`; `openpyxl` and `ruff` were missing from that environment and
+were installed on 2026-12-01 (Tsinghua mirror returned 403; Aliyun mirror worked).
+Keep ruff pinned at 0.15.22: newer ruff releases widen the default rule set and
+would flag hundreds of style items in the governance scripts that pyproject.toml
+explicitly keeps in their authored style.
+
+Current work order is `artifacts/data-pool-management/completion-workplan-20261124.json`:
+the strict quality-aware pool is 147 retained / 300 target, gap 153 (85 inherited
+identities await evidence-bound final whole-protocol confirmation plus 62 journal
+entries). The 251/48/82 global counts above are the older looser ledger, not the
+work-order baseline. All five workstreams in `configs/external_data_blockers.json`
+remain `blocked_pending_external_data`. No predictions are permitted.
+
+A second, separate line is the 10-HDA C4-C18 specialist model:
+official records 0/300, anchor families 0/6, assay campaigns 0/5; protocol 0.2 is
+`draft_unfrozen` and the intake audit blocks fitting. See
+`docs/10HDA_300_RECORD_PROGRESS_20261201_CN.md` and
+`artifacts/10hda-small-model/specialist-progress-20261201.json`. The first pilot
+is yeast ADH, 6 constructs x 4 substrates = 24 conditions
+(`outputs/01a104ed-cc72-74a0-9492-faacfa1bf2c1/10HDA_ADH_pilot_record.xlsx`);
+no experimental data has arrived. The 2026-12-01 intake change counts free-acid
+and carboxylate protonation states together for ladder coverage only; campaign
+matching and model features keep the exact substrate.
+
+Manuscript: the Framework A rewrite ("Leakage-controlled re-benchmarking of enzyme
+kinetic predictors") is complete; all four DOCX/PDF were re-exported and visually
+reviewed on 2026-11-18 (`artifacts/manuscript-review-20261118/`). Remaining
+submission steps are human-only: §2 metadata, Zenodo DOI upload, and
+`built_from_commit` check in `manuscript/SUBMISSION_METADATA_CHECKLIST.md`.
+
+Verification on 2026-12-01: pytest 396 passed / 5 skipped / 8 subtests passed,
+v12 release verifier valid, ruff clean after fixing two lint issues in
+`scripts/build_10hda_domain_20261128.py` (not a frozen file).

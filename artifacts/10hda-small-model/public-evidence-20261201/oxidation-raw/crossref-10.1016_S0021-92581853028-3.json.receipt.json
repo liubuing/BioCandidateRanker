@@ -1,0 +1,78 @@
+{
+  "url": "https://api.crossref.org/works/10.1016%2FS0021-9258%2818%2953028-3",
+  "retrieved_at_utc": "2026-12-01T01:59:09.035858+00:00",
+  "kind": "official_registration_metadata_not_measurement",
+  "limit_bytes": 10485760,
+  "status": 200,
+  "final_url": "https://api.crossref.org/works/10.1016%2FS0021-9258%2818%2953028-3",
+  "content_type": "application/json",
+  "bytes": 11832,
+  "sha256": "e5cba811540894f5feb87efc3315490d8e836dd86e1db6605c2b145eeda578c4",
+  "license_metadata": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            1993,
+            4,
+            1
+          ]
+        ],
+        "date-time": "1993-04-01T00:00:00Z",
+        "timestamp": 733622400000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            1993,
+            4,
+            1
+          ]
+        ],
+        "date-time": "1993-04-01T00:00:00Z",
+        "timestamp": 733622400000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/legal/tdmrep-license"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2020,
+            10,
+            14
+          ]
+        ],
+        "date-time": "2020-10-14T00:00:00Z",
+        "timestamp": 1602633600000
+      },
+      "content-version": "vor",
+      "delay-in-days": 10058,
+      "URL": "http://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "title": [
+    "Inversion of the substrate specificity of yeast alcohol dehydrogenase."
+  ],
+  "links": [
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0021925818530283?httpAccept=text/xml",
+      "content-type": "text/xml",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0021925818530283?httpAccept=text/plain",
+      "content-type": "text/plain",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "reviewed_on": "2026-12-01",
+  "article_doi": "10.1016/S0021-9258(18)61419-X",
+  "publisher_url": "https://www.sciencedirect.com/science/article/pii/S002192581861419X",
+  "readable_source": "https://www.studocu.com/de/document/berliner-hochschule-fur-technik/biochemisches-praktikum/kinetic-characterization-of-yeast-alcohol-dehydrogenases-adh/147964018",
+  "evidence_grade": "Public text extraction from a branded facsimile; the kinetic value columns in the OCR are misaligned. The paper's Table V caption, Results description, and Figure 4 caption agree on the studied panel.",
+  "original_tables": {
+    "Table V": {
+      "substrate_ladder_in_scope": [
+        "1-butanol",
+        "1-pentanol",
+        "1-hexanol"
+      ],
+      "printed_construct_categories": [
+        "S. cerevisiae ADH I",
+        "S. cerevisiae ADH I-leucine",
+        "S. cerevisiae ADH II",
+        "S. cerevisiae ADH III"
+      ],
+      "extra_isozyme_in_other_assays_not_in_ladder": "S. pombe ADH",
+      "fixed_NAD_plus_mM": 2,
+      "max_construct_categories_per_substrate": 4,
+      "in_scope_table_positions": 12,
+      "endpoints_copied": 0
+    }
+  },
+  "decision": "Close the previously uncertain fifth-member lead: the five enzymes described in the abstract do not form a five-member C4-C6 Table V campaign. Keep source locators for four members without transcribing misaligned numeric cells.",
+  "data_license": "CC BY 4.0 recorded for the Version of Record in the ADH/ALDH evidence ledger.",
+  "formal_admissions": 0
+}

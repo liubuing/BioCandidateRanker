@@ -28,7 +28,6 @@ import csv
 import hashlib
 import json
 import sys
-from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -120,7 +119,7 @@ def sha256(path: Path) -> str:
 
 def load_sequence(accession: str) -> str:
     lines = (SEQ_DIR / f"{accession}.fasta").read_text().splitlines()
-    return "".join(l.strip() for l in lines if not l.startswith(">"))
+    return "".join(line.strip() for line in lines if not line.startswith(">"))
 
 
 def stratified_ladder() -> list[dict]:

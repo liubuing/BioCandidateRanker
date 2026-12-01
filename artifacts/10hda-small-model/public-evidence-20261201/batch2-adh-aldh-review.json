@@ -1,0 +1,1126 @@
+{
+  "schema_version": 1,
+  "task": "batch2_incremental_ADH_ALDH_true_carbon_substrate_evidence",
+  "reviewed_at_utc": "2026-12-01T02:45:10.005425+00:00",
+  "status": "bounded_incremental_review_complete_no_formal_admission",
+  "protocol_observed": {
+    "path": "configs/10hda_small_model_data_protocol.json",
+    "sha256": "5bbe23943fb4ac519f225bd2695c11b2d5b23a1db9c7a74611d7c636ac1e5bfa",
+    "version_applied": "0.2",
+    "changed": false,
+    "not_applied": [
+      "post2023 restriction",
+      "UniKP development homology-cold restriction"
+    ]
+  },
+  "deduplication": {
+    "prior_report": {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/campaign-oxidation-review.json",
+      "sha256": "afc994aa6de953e03e0d280616703b6c4c440bf92be4fbef6604cd9f61fc2139",
+      "bytes": 33097
+    },
+    "prior_sources_not_re_reviewed": [
+      "Green1993 DOI10.1016/S0021-9258(18)53028-3",
+      "AlkJ2014 DOI10.1128/AEM.04297-13",
+      "CYP153A2012 DOI10.1039/C2CC18103G",
+      "CYP153A2021 DOI10.1021/acscatal.0c05193",
+      "ALDH3H1 DOI10.1016/j.bbapap.2014.01.008"
+    ],
+    "rules": [
+      "One fitted curve is one measurement object, not three outputs from kcat,Km and ratio.",
+      "A named carbon substrate held fixed while varying NAD(P) does not establish carbon-substrate Km.",
+      "Different buffers,pH,cofactor identity or cofactor concentration are different condition groups.",
+      "Old values in review/thesis/comparative tables are not new independent measurements.",
+      "A nominal roster of five or six constructs does not prove that all have in-scope measured fits."
+    ]
+  },
+  "counts": {
+    "new_source_works": 5,
+    "official_fullweb_primary_works_read": 1,
+    "indexed_original_table_and_methods_works": 2,
+    "abstract_and_metadata_only_works": 2,
+    "local_original_PDF_payloads": 0,
+    "strict_at_least_five_same_fixed_condition_campaigns_closed": 0,
+    "formal_admissions": 0,
+    "official_fullweb_MM_fit_measurement_contexts": 5,
+    "official_fullweb_distinct_enzyme_substrate_pairs": 4,
+    "indexed_original_MM_pairs_provisional": 8,
+    "indexed_original_Hill_kcat_pairs_provisional": 19,
+    "Hill_K0_5_rows_relabelled_as_Km": 0,
+    "new_formal_training_rows": 0,
+    "source_numeric_fit_measurement_contexts_preserved_with_evidence_grade": 32
+  },
+  "source_reviews": [
+    {
+      "id": "B2-CREASER1990",
+      "doi": "10.1093/protein/3.6.523",
+      "pmid": "2196559",
+      "title": "Protein engineering of alcohol dehydrogenases; effects of amino acid changes at positions93and48of yeastADH1",
+      "scope": "ordinary S.cerevisiae alcohol catalysis, no harmful application pursued",
+      "evidence_grade": "official_abstract_only",
+      "nominal_construct_roster": [
+        "WT",
+        "T48S",
+        "W93F",
+        "W93A",
+        "T48S:W93F",
+        "T48S:W93A"
+      ],
+      "numbering": "source historical positions, no unchecked conversion to current sequence coordinates",
+      "nominal_construct_count": 6,
+      "carbon_substrate_range_from_abstract": "aliphatic alcohols up to C8; double variants described C3-C8",
+      "condition_matched_fit_count": null,
+      "numeric_rows": [],
+      "license": {
+        "status": "unknown_open_reuse_not_established",
+        "metadata": {
+          "raw": {
+            "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/creaser1990-crossref.json",
+            "sha256": "f236983da8c8ee67062d376d4908f55937fae3e63d7980af8ad78686594abdd3",
+            "bytes": 2125
+          },
+          "crossref_license_records": [],
+          "crossref_links": [
+            {
+              "URL": "http://academic.oup.com/peds/article-pdf/3/6/523/4323325/3-6-523.pdf",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ]
+        },
+        "publisher_status": "PDF-only Available for Purchase; no fulltable obtained"
+      },
+      "actual_full_assayed_sequence_closed": false,
+      "stop_reasons": [
+        "Original numerical table not available; fixed NAD,temperature,buffer,actual perfit range and complete measured sequence not closed.",
+        "No independent CC0/CCBY4 measurement deposit identified in available metadata."
+      ],
+      "strict_campaign_status": "hold_not_proven",
+      "formal_admitted": false
+    },
+    {
+      "id": "B2-GANZHORN1987",
+      "doi": "10.1016/S0021-9258(18)61419-X",
+      "pmid": "3546317",
+      "title": "Kinetic characterization of yeast alcohol dehydrogenases. Amino acid residue294and substrate specificity.",
+      "scope": "ordinary S.cerevisiae and S.pombe yeast ADHs",
+      "evidence_grade": "official_abstract_and_license_metadata_only",
+      "nominal_construct_roster": [
+        "S.cerevisiae ADH1",
+        "S.cerevisiae ADH2",
+        "S.cerevisiae ADH3",
+        "S.pombe ADH",
+        "S.cerevisiae ADH1-M294L(horse numbering)/M270L(native yeast numbering)"
+      ],
+      "nominal_construct_count": 5,
+      "abstract_conditions": {
+        "pH": 7.3,
+        "temperature_C": 30
+      },
+      "original_primary_carbon_fit_table_read": false,
+      "numeric_rows": [],
+      "license": {
+        "status": "official_CCBY4_VOR_metadata_positive",
+        "uri": "http://creativecommons.org/licenses/by/4.0/",
+        "start": "2020-11-14",
+        "metadata": {
+          "raw": {
+            "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/ganzhorn1987-crossref.json",
+            "sha256": "f6f84540d33332ac108ae055b17dd398036fe3e9cf695dc41035ac59f64a0e13",
+            "bytes": 14217
+          },
+          "crossref_license_records": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    1987,
+                    3,
+                    1
+                  ]
+                ],
+                "date-time": "1987-03-01T00:00:00Z",
+                "timestamp": 541555200000
+              },
+              "content-version": "tdm",
+              "delay-in-days": 0,
+              "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    1987,
+                    3,
+                    1
+                  ]
+                ],
+                "date-time": "1987-03-01T00:00:00Z",
+                "timestamp": 541555200000
+              },
+              "content-version": "tdm",
+              "delay-in-days": 0,
+              "URL": "https://www.elsevier.com/legal/tdmrep-license"
+            },
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2020,
+                    11,
+                    14
+                  ]
+                ],
+                "date-time": "2020-11-14T00:00:00Z",
+                "timestamp": 1605312000000
+              },
+              "content-version": "vor",
+              "delay-in-days": 12312,
+              "URL": "http://creativecommons.org/licenses/by/4.0/"
+            }
+          ],
+          "crossref_links": [
+            {
+              "URL": "https://api.elsevier.com/content/article/PII:S002192581861419X?httpAccept=text/xml",
+              "content-type": "text/xml",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            },
+            {
+              "URL": "https://api.elsevier.com/content/article/PII:S002192581861419X?httpAccept=text/plain",
+              "content-type": "text/plain",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            }
+          ]
+        },
+        "independent_measurement_deposit": "not_identified"
+      },
+      "actual_full_assayed_sequence_closed": false,
+      "stop_reasons": [
+        "JBC fulltext403 stopped.",
+        "Abstract five-enzyme mechanism statement may concern ethanol/C2; not proof that each C4-C6 substrate has five fits.",
+        "No original carbon-table values,fixed NAD concentrations,percurve ranges or actual sequence correspondence verified."
+      ],
+      "strict_campaign_status": "hold_highest_priority_CCBY4_primary_table_gap",
+      "formal_admitted": false
+    },
+    {
+      "id": "B2-WEINHOLD1995",
+      "doi": "10.1093/protein/8.5.457",
+      "pmid": "8532667",
+      "title": "Engineering yeast alcohol dehydrogenase. ReplacingTrp54byLeu broadens substrate specificity.",
+      "scope": "ordinary S.cerevisiae ADH1",
+      "evidence_grade": "indexed_original_TableII_not_downloaded_or_visual_verified",
+      "source_urls": [
+        "https://academic.oup.com/peds/article-pdf/8/5/457/4319043/8-5-457.pdf",
+        "https://www.research-collection.ethz.ch/server/api/core/bitstreams/18474a80-919c-42db-b068-2818db29fe0f/content"
+      ],
+      "construct_count": 2,
+      "conditions": {
+        "temperature_C": 25,
+        "pH": 8.2,
+        "buffer": "32mM sodium pyrophosphate",
+        "Na2SO4_mM": 100,
+        "fixed_NAD_mM": 10,
+        "actual_varied_ranges_for_selected_C4_C6_fits": null
+      },
+      "numeric_rows": [
+        {
+          "row_id": "B2-W1995-01",
+          "enzyme": "ADH1-WT",
+          "substrate": "1-butanol",
+          "carbon_count": 4,
+          "table": "II",
+          "kcat_raw": "118 ± 7",
+          "kcat_unit": "s^-1",
+          "Km_raw": "53.9 ± 4.3",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "2.20 ± 0.04",
+          "kcat_over_Km_unit": "s^-1 mM^-1",
+          "measurement_object": "one_curve_with_correlated_endpoints",
+          "evidence_class": "indexed_original_table_not_visual_verified",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-W1995-02",
+          "enzyme": "ADH1-W54L",
+          "substrate": "1-butanol",
+          "carbon_count": 4,
+          "table": "II",
+          "kcat_raw": "32.7 ± 1.8",
+          "kcat_unit": "s^-1",
+          "Km_raw": "29.4 ± 2.4",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "1.11 ± 0.03",
+          "kcat_over_Km_unit": "s^-1 mM^-1",
+          "measurement_object": "one_curve_with_correlated_endpoints",
+          "evidence_class": "indexed_original_table_not_visual_verified",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-W1995-03",
+          "enzyme": "ADH1-WT",
+          "substrate": "1-pentanol",
+          "carbon_count": 5,
+          "table": "II",
+          "kcat_raw": "56.2 ± 6.1",
+          "kcat_unit": "s^-1",
+          "Km_raw": "56.8 ± 7.6",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "0.99 ± 0.03",
+          "kcat_over_Km_unit": "s^-1 mM^-1",
+          "measurement_object": "one_curve_with_correlated_endpoints",
+          "evidence_class": "indexed_original_table_not_visual_verified",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-W1995-04",
+          "enzyme": "ADH1-W54L",
+          "substrate": "1-pentanol",
+          "carbon_count": 5,
+          "table": "II",
+          "kcat_raw": "18.4 ± 0.5",
+          "kcat_unit": "s^-1",
+          "Km_raw": "11.8 ± 0.6",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "1.56 ± 0.04",
+          "kcat_over_Km_unit": "s^-1 mM^-1",
+          "measurement_object": "one_curve_with_correlated_endpoints",
+          "evidence_class": "indexed_original_table_not_visual_verified",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-W1995-05",
+          "enzyme": "ADH1-WT",
+          "substrate": "1-hexanol",
+          "carbon_count": 6,
+          "table": "II",
+          "kcat_raw": "29.6 ± 2.7",
+          "kcat_unit": "s^-1",
+          "Km_raw": "13.8 ± 2.0",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "2.14 ± 0.11",
+          "kcat_over_Km_unit": "s^-1 mM^-1",
+          "measurement_object": "one_curve_with_correlated_endpoints",
+          "evidence_class": "indexed_original_table_not_visual_verified",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-W1995-06",
+          "enzyme": "ADH1-W54L",
+          "substrate": "1-hexanol",
+          "carbon_count": 6,
+          "table": "II",
+          "kcat_raw": "23.9 ± 1.8",
+          "kcat_unit": "s^-1",
+          "Km_raw": "6.5 ± 0.9",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "3.67 ± 0.22",
+          "kcat_over_Km_unit": "s^-1 mM^-1",
+          "measurement_object": "one_curve_with_correlated_endpoints",
+          "evidence_class": "indexed_original_table_not_visual_verified",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-W1995-07",
+          "enzyme": "ADH1-WT",
+          "substrate": "4-methyl-1-pentanol",
+          "carbon_count": 6,
+          "table": "II",
+          "kcat_raw": "6.7 ± 1.9",
+          "kcat_unit": "s^-1",
+          "Km_raw": "53.8 ± 17.9",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "0.115 ± 0.003",
+          "kcat_over_Km_unit": "s^-1 mM^-1",
+          "measurement_object": "one_curve_with_correlated_endpoints",
+          "evidence_class": "indexed_original_table_not_visual_verified",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-W1995-08",
+          "enzyme": "ADH1-W54L",
+          "substrate": "4-methyl-1-pentanol",
+          "carbon_count": 6,
+          "table": "II",
+          "kcat_raw": "18.6 ± 0.7",
+          "kcat_unit": "s^-1",
+          "Km_raw": "6.7 ± 0.4",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "2.79 ± 0.05",
+          "kcat_over_Km_unit": "s^-1 mM^-1",
+          "measurement_object": "one_curve_with_correlated_endpoints",
+          "evidence_class": "indexed_original_table_not_visual_verified",
+          "formal_admitted": false
+        }
+      ],
+      "excluded": [
+        "C2 ethanol and C3 propanol: out of chosen C4-C18 scope",
+        "3-methyl-1-butanol single50mM activity without Km: not a complete MMfit",
+        "Cinnamyl alcohol aromatic row: outside selected fatty-aliphatic branch",
+        "secondary alcohol rows not transcribed in this bounded pass"
+      ],
+      "license": {
+        "status": "not_CCBY4_or_CC0_established",
+        "institutional_notice": "In Copyright - Non-Commercial Use Permitted",
+        "metadata": {
+          "raw": {
+            "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/weinhold1995-crossref.json",
+            "sha256": "67c248887e31023f0b33338bacdec86e56d647590d58dd16256bf46ea509ded9",
+            "bytes": 1992
+          },
+          "crossref_license_records": [],
+          "crossref_links": [
+            {
+              "URL": "http://academic.oup.com/peds/article-pdf/8/5/457/4319043/8-5-457.pdf",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ]
+        }
+      },
+      "actual_full_assayed_sequence_closed": false,
+      "stop_reasons": [
+        "Only two assayed construct identities.",
+        "Primary table indexed data not locally visually verified; fullchain and exact assay ranges unresolved.",
+        "An institutional noncommercial notice and absence of Crossref CC grant do not establish unrestricted data reuse."
+      ],
+      "strict_campaign_status": "fail_minimum_construct_count_two",
+      "formal_admitted": false
+    },
+    {
+      "id": "B2-ADH7-2002",
+      "doi": "10.1046/j.1432-1033.2002.03296.x",
+      "title": "Characterization of a Saccharomyces cerevisiae NADP(H)-dependent alcohol dehydrogenase(ADHVII),a member of the cinnamyl alcohol dehydrogenase family",
+      "scope": "ordinary S.cerevisiae aldehyde/alcohol biochemistry",
+      "evidence_grade": "official_fullweb_primary",
+      "source_url": "https://febs.onlinelibrary.wiley.com/doi/10.1046/j.1432-1033.2002.03296.x",
+      "actual_protein": "ADHVII/YCR105W amplified from S288C,overexpressed withpYES2,purified in yeast",
+      "construct_count": 1,
+      "method": {
+        "initial_rate_positive": true,
+        "method": "Cary400spectrophotometer at25C; authors fit initial rates toMM usingLEONORA",
+        "carbon_readout": "NADPH decrease orNADP reduction at340nm for selected aliphatic substrates",
+        "raw_time_series_not_obtained": true,
+        "errors": "source associated standard errors"
+      },
+      "conditions": {
+        "reduction": "33mMNaH2PO4,pH7.0,0.2mMNADPH,25C",
+        "oxidation": "0.1Mglycine,pH10.0,1.2mMNADP,25C",
+        "footnote_a": "33mM sodium phosphate,pH7.0; same table condition footnote does not re-specify cofactor concentration",
+        "screening_concentrations_not_fit_Smax": [
+          "1mM aldehydes",
+          "10mM alcohols"
+        ]
+      },
+      "numeric_rows": [
+        {
+          "row_id": "B2-ADH7-2002-01",
+          "enzyme": "ADHVII/YCR105W",
+          "substrate": "pentanal",
+          "carbon_count": 5,
+          "pH": 7.0,
+          "temperature_C": 25,
+          "condition_id": "reduction-pH7-NADPH200uM",
+          "table": "3",
+          "kcat_raw": "11915 ± 353",
+          "kcat_unit": "min^-1",
+          "Km_raw": "0.049 ± 0.005",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "242584 ± 19509",
+          "kcat_over_Km_unit": "min^-1 mM^-1",
+          "fit": "Michaelis-Menten initial rates",
+          "evidence_class": "official_fullweb_primary",
+          "actual_varied_substrate_range": null,
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ADH7-2002-02",
+          "enzyme": "ADHVII/YCR105W",
+          "substrate": "3-methylbutanal",
+          "carbon_count": 5,
+          "pH": 7.0,
+          "temperature_C": 25,
+          "condition_id": "reduction-pH7-NADPH200uM",
+          "table": "3",
+          "kcat_raw": "9581 ± 285",
+          "kcat_unit": "min^-1",
+          "Km_raw": "0.048 ± 0.006",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "201718 ± 19940",
+          "kcat_over_Km_unit": "min^-1 mM^-1",
+          "fit": "Michaelis-Menten initial rates",
+          "evidence_class": "official_fullweb_primary",
+          "actual_varied_substrate_range": null,
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ADH7-2002-03",
+          "enzyme": "ADHVII/YCR105W",
+          "substrate": "1-pentanol",
+          "carbon_count": 5,
+          "pH": 10.0,
+          "temperature_C": 25,
+          "condition_id": "oxidation-pH10-NADP1200uM",
+          "table": "3",
+          "kcat_raw": "918 ± 9",
+          "kcat_unit": "min^-1",
+          "Km_raw": "0.99 ± 0.03",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "923 ± 26",
+          "kcat_over_Km_unit": "min^-1 mM^-1",
+          "fit": "Michaelis-Menten initial rates",
+          "evidence_class": "official_fullweb_primary",
+          "actual_varied_substrate_range": null,
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ADH7-2002-04",
+          "enzyme": "ADHVII/YCR105W",
+          "substrate": "3-methyl-1-butanol",
+          "carbon_count": 5,
+          "pH": 10.0,
+          "temperature_C": 25,
+          "condition_id": "oxidation-pH10-NADP1200uM",
+          "table": "3",
+          "kcat_raw": "2866 ± 46",
+          "kcat_unit": "min^-1",
+          "Km_raw": "1.61 ± 0.07",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "1776 ± 52",
+          "kcat_over_Km_unit": "min^-1 mM^-1",
+          "fit": "Michaelis-Menten initial rates",
+          "evidence_class": "official_fullweb_primary",
+          "actual_varied_substrate_range": null,
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ADH7-2002-05",
+          "enzyme": "ADHVII/YCR105W",
+          "substrate": "3-methyl-1-butanol",
+          "carbon_count": 5,
+          "pH": 7.0,
+          "temperature_C": 25,
+          "condition_id": "oxidation-pH7-footnote-a",
+          "table": "3",
+          "kcat_raw": "173 ± 4",
+          "kcat_unit": "min^-1",
+          "Km_raw": "4.6 ± 0.3",
+          "Km_unit": "mM",
+          "kcat_over_Km_raw": "37.5 ± 2.2",
+          "kcat_over_Km_unit": "min^-1 mM^-1",
+          "fit": "Michaelis-Menten initial rates",
+          "evidence_class": "official_fullweb_primary",
+          "actual_varied_substrate_range": null,
+          "formal_admitted": false
+        }
+      ],
+      "license": {
+        "status": "free_access_not_open_measurement_license_confirmed",
+        "metadata": {
+          "raw": {
+            "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/adh7-2002-crossref.json",
+            "sha256": "b9930068168a6cd8a51e9ba2dc71b7a84597fd5a866257e83be9ac4e51321b0a",
+            "bytes": 7451
+          },
+          "crossref_license_records": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2002,
+                    10,
+                    30
+                  ]
+                ],
+                "date-time": "2002-10-30T00:00:00Z",
+                "timestamp": 1035936000000
+              },
+              "content-version": "vor",
+              "delay-in-days": 0,
+              "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+            }
+          ],
+          "crossref_links": [
+            {
+              "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1046%2Fj.1432-1033.2002.03296.x",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            },
+            {
+              "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1046%2Fj.1432-1033.2002.03296.x",
+              "content-type": "application/pdf",
+              "content-version": "vor",
+              "intended-application": "text-mining"
+            },
+            {
+              "URL": "https://febs.onlinelibrary.wiley.com/doi/pdf/10.1046/j.1432-1033.2002.03296.x",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ]
+        },
+        "article_or_data_CCBY4_or_CC0_found": false,
+        "independent_measurement_deposit": "not_identified"
+      },
+      "actual_full_assayed_sequence_closed": false,
+      "stop_reasons": [
+        "One construct only; five fitted contexts comprise four distinct enzyme-substrate pairs and an additionalpH condition,not five constructs.",
+        "Wiley free-access or terms-and-conditions metadata is not CC0/CCBY4.",
+        "Exact assayed fullchain and perfit actual concentration series still unclosed."
+      ],
+      "strict_campaign_status": "fail_minimum_construct_count_one",
+      "formal_admitted": false
+    },
+    {
+      "id": "B2-BOULARDII2017",
+      "doi": "10.1042/BSR20160529",
+      "pmcid": "PMC5483954",
+      "title": "Different specificities of two aldehyde dehydrogenases fromSaccharomyces cerevisiaevar.boulardii",
+      "scope": "ordinary fruit-isolate yeast purified-enzyme biochemistry; no infection or harmful optimization data pursued",
+      "evidence_grade": "indexed_original_primary_methods_and_Table1_only",
+      "source_url": "https://www.bioscirep.org/content/ppbioscirep/37/2/BSR20160529.full.pdf",
+      "construct_roster": [
+        "Ald4p",
+        "Ald6p-WT",
+        "Ald6p-M177V"
+      ],
+      "native_gene_records_reported": [
+        "ALD4 KX022008",
+        "ALD6 KT869135"
+      ],
+      "identity_caution": "ReportedALD6differs fromS288c atI163V; do not assumeS288c native sequence",
+      "construct_count": 3,
+      "maximum_same_cofactor_condition_construct_count": 2,
+      "method": {
+        "readout": "initial linearA340NAD(P)H formation; points every5s; source uses6.22mM^-1cm^-1",
+        "fit_model": "Hill equation v=Vmax[S]^h/(K0.5^h+[S]^h)",
+        "replicates": "triplicates from same96wellplate; not three independent construct measurements",
+        "source_method_substrate_range_uM": [
+          10,
+          1200
+        ],
+        "perfit_actual_concentration_series_unresolved": true,
+        "K0_5_is_Km": false
+      },
+      "conditions": {
+        "shared": "100mM sodium phosphate,pH7.3,30C",
+        "Ald4p": "NAD400uM,KCl20uM,EDTA5mM,PMSF1mM",
+        "Ald6p_WT_and_M177V": "NADP40uM,MgCl2 20uM",
+        "C8_C13_solvent": "1.7percentv/vDMSO"
+      },
+      "numeric_rows": [
+        {
+          "row_id": "B2-ALDH2017-01",
+          "enzyme": "Ald4p",
+          "substrate_raw": "isobutyraldehyde",
+          "carbon_count": 4,
+          "table": "1",
+          "kcat_mantissa_raw": "5.25 ± 2.30",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "81.7 ± 25.88",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "1.26 ± 0.28",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-02",
+          "enzyme": "Ald6p-WT",
+          "substrate_raw": "isobutyraldehyde",
+          "carbon_count": 4,
+          "table": "1",
+          "kcat_mantissa_raw": "7.56 ± 0.36",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "91.00 ± 4.33",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "3.72 ± 0.56",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-03",
+          "enzyme": "Ald6p-M177V",
+          "substrate_raw": "isobutyraldehyde",
+          "carbon_count": 4,
+          "table": "1",
+          "kcat_mantissa_raw": "7.5 ± 0.78",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "37.00 ± 4.83",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "2.31 ± 0.44",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-04",
+          "enzyme": "Ald6p-WT",
+          "substrate_raw": "butyraldehyde",
+          "carbon_count": 4,
+          "table": "1",
+          "kcat_mantissa_raw": "3.22 ± 0.09",
+          "kcat_multiplier_raw": "10^-2",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "95.36 ± 2.79",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "4.12 ± 0.42",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-05",
+          "enzyme": "Ald4p",
+          "substrate_raw": "valeraldehyde/pentanal",
+          "carbon_count": 5,
+          "table": "1",
+          "kcat_mantissa_raw": "3.22 ± 0.16",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "30.21 ± 2.25",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "2.00 ± 0.21",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-06",
+          "enzyme": "Ald6p-WT",
+          "substrate_raw": "valeraldehyde/pentanal",
+          "carbon_count": 5,
+          "table": "1",
+          "kcat_mantissa_raw": "3.41 ± 0.15",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "21.32 ± 1.47",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "2.39 ± 0.38",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-07",
+          "enzyme": "Ald6p-M177V",
+          "substrate_raw": "valeraldehyde/pentanal",
+          "carbon_count": 5,
+          "table": "1",
+          "kcat_mantissa_raw": "1.21 ± 0.07",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "37.17 ± 2.31",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "4.88 ± 1.00",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-08",
+          "enzyme": "Ald4p",
+          "substrate_raw": "hexanaldehyde/hexanal",
+          "carbon_count": 6,
+          "table": "1",
+          "kcat_mantissa_raw": "1.75 ± 0.05",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "12.43 ± 0.79",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "2.89 ± 0.51",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-09",
+          "enzyme": "Ald6p-WT",
+          "substrate_raw": "hexanaldehyde/hexanal",
+          "carbon_count": 6,
+          "table": "1",
+          "kcat_mantissa_raw": "1.26 ± 0.38",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "49.19 ± 6.48",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "1.86 ± 0.51",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-10",
+          "enzyme": "Ald6p-M177V",
+          "substrate_raw": "hexanaldehyde/hexanal",
+          "carbon_count": 6,
+          "table": "1",
+          "kcat_mantissa_raw": "8.43 ± 0.58",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "19.88 ± 2.15",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "3.25 ± 1.14",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-11",
+          "enzyme": "Ald4p",
+          "substrate_raw": "heptanaldehyde/heptanal",
+          "carbon_count": 7,
+          "table": "1",
+          "kcat_mantissa_raw": "2.74 ± 0.13",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "23.80 ± 1.61",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "4.46 ± 1.34",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-12",
+          "enzyme": "Ald6p-WT",
+          "substrate_raw": "heptanaldehyde/heptanal",
+          "carbon_count": 7,
+          "table": "1",
+          "kcat_mantissa_raw": "6.91 ± 2.24",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "53.81 ± 21.8",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "1.87 ± 0.58",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-13",
+          "enzyme": "Ald6p-M177V",
+          "substrate_raw": "heptanaldehyde/heptanal",
+          "carbon_count": 7,
+          "table": "1",
+          "kcat_mantissa_raw": "5.2 ± 0.18",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "16.99 ± 1.13",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "3.67 ± 0.77",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-14",
+          "enzyme": "Ald4p",
+          "substrate_raw": "octanaldehyde/octanal",
+          "carbon_count": 8,
+          "table": "1",
+          "kcat_mantissa_raw": "2.32 ± 0.08",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "25.86 ± 1.16",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "4.00 ± 0.71",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-15",
+          "enzyme": "Ald6p-WT",
+          "substrate_raw": "octanaldehyde/octanal",
+          "carbon_count": 8,
+          "table": "1",
+          "kcat_mantissa_raw": "1.46 ± 0.06",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "30.15 ± 6.67",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "3.6 ± 2.56",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-16",
+          "enzyme": "Ald4p",
+          "substrate_raw": "nonanaldehyde/nonanal",
+          "carbon_count": 9,
+          "table": "1",
+          "kcat_mantissa_raw": "2.52 ± 2.00",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "72.97 ± 6.51",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "1.86 ± 0.92",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-17",
+          "enzyme": "Ald6p-WT",
+          "substrate_raw": "nonanaldehyde/nonanal",
+          "carbon_count": 9,
+          "table": "1",
+          "kcat_mantissa_raw": "1.74 ± 4.00",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "288.5 ± 0.74",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "1.24 ± 0.36",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-18",
+          "enzyme": "Ald6p-WT",
+          "substrate_raw": "decyl aldehyde/decanal",
+          "carbon_count": 10,
+          "table": "1",
+          "kcat_mantissa_raw": "3.27 ± 1.41",
+          "kcat_multiplier_raw": "10^-3",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "52.62 ± 32.29",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "1.61 ± 0.62",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        },
+        {
+          "row_id": "B2-ALDH2017-19",
+          "enzyme": "Ald6p-WT",
+          "substrate_raw": "undecyl aldehyde/undecanal",
+          "carbon_count": 11,
+          "table": "1",
+          "kcat_mantissa_raw": "9.82 ± 2.80",
+          "kcat_multiplier_raw": "10^-4",
+          "kcat_unit": "s^-1",
+          "K0_5_raw": "49.08 ± 13.65",
+          "K0_5_unit": "uM",
+          "Hill_h_raw": "2.81 ± 1.20",
+          "Km": null,
+          "Km_not_available_reason": "cooperative Hill K0.5; not a Michaelis-Menten Km",
+          "evidence_class": "indexed_original_table_not_raw_visual_verified",
+          "transcription_gate": "hold_source_decimal_exponent_conflicts_not_repaired",
+          "formal_admitted": false
+        }
+      ],
+      "source_preservation_limitations": [
+        "Indexed table contains decimal/exponent and ratio inconsistencies,for example pentanalM177Vkcat indexed1.21e-3 versus kcat/K0.5indexed3.26e-4; no decimal correction made.",
+        "HexanalAld6p kcat exponent differs between indexed reprints; only originalpublisher indexed literal preserved and flagged pending rawPDFvisualcheck.",
+        "Neither K0.5 nor kcat/K0.5 relabelled asKm or kcat/Km.",
+        "Non-detect asterisks are not kcat=0; no negative measured labels invented.",
+        "Table2thermalstability values are not kcatlabels."
+      ],
+      "license": {
+        "status": "official_CCBY4_VOR_metadata_positive_and_original_indexed_license",
+        "uri": "http://creativecommons.org/licenses/by/4.0/",
+        "crossref_start": "2019-07-25",
+        "metadata": {
+          "raw": {
+            "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/boulardii2017-crossref.json",
+            "sha256": "6808545bb5486cea89ebdc485b0766d3732ac612af85b85cec1e278d3d13038b",
+            "bytes": 26765
+          },
+          "crossref_license_records": [
+            {
+              "start": {
+                "date-parts": [
+                  [
+                    2019,
+                    7,
+                    25
+                  ]
+                ],
+                "date-time": "2019-07-25T00:00:00Z",
+                "timestamp": 1564012800000
+              },
+              "content-version": "vor",
+              "delay-in-days": 875,
+              "URL": "http://creativecommons.org/licenses/by/4.0/"
+            }
+          ],
+          "crossref_links": [
+            {
+              "URL": "https://portlandpress.com/bioscirep/article-pdf/doi/10.1042/BSR20160529/518069/bsr-2016-0529.pdf",
+              "content-type": "application/pdf",
+              "content-version": "vor",
+              "intended-application": "syndication"
+            },
+            {
+              "URL": "https://portlandpress.com/bioscirep/article-pdf/doi/10.1042/BSR20160529/518069/bsr-2016-0529.pdf",
+              "content-type": "unspecified",
+              "content-version": "vor",
+              "intended-application": "similarity-checking"
+            }
+          ]
+        }
+      },
+      "primary_download_failure_receipt": {
+        "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/boulardii2017-primary.pdf.receipt.json",
+        "sha256": "e390849fbb85880c772735eb9ff7c39bbf6da0c0c1e391baf5a2c00bd3f72fac",
+        "bytes": 239
+      },
+      "actual_full_assayed_sequence_closed": false,
+      "stop_reasons": [
+        "Three totalconstructs,onlytwo withsamecofactorconditions.",
+        "Hill apparent parameters require endpoint/model interpretation; K0.5 cannot fillKm.",
+        "Original rawPDFdownload403 stopped; exact decimal/exponent transcription and completeengineeredchains notclosed."
+      ],
+      "strict_campaign_status": "fail_minimum_condition_matched_construct_count_two_plus_transcription_hold",
+      "formal_admitted": false
+    }
+  ],
+  "strict_campaign_verdict": "No new source is a fully closed >=5-construct fixed-condition campaign. Creaser1990 and Ganzhorn1987 are genuinely new high-count primary-work leads, not new labels yet. Five officialfullweb carbonfits are preserved with their source units;27indexedprimary pairs remain explicitlyprovisional. ExistingGreen andotherpriorwork were not counted again.",
+  "scope_notes": [
+    "Plant and ordinary-yeast discovery was attempted; boundedselectednewworks here are ordinaryyeast. No newplantpanel was falselyclaimed.",
+    "PathogenicP.syringaeAldC/AldA searchhits were metadataexcluded; no sequences,kineticmutationpanel oroptimization data extracted.",
+    "Other review/thesis/BRENDA/Catlog results were discoveryonly,notmeasurementauthority."
+  ],
+  "access_notes": [
+    "No paywall,CAPTCHA,403orfailedPDFpath was bypassed.",
+    "Crossref rawJSONandreceipts retained byte-for-byte.",
+    "The worklist,formaldata,protocol and canonical sources were not modified.",
+    "No authorscontacted,no externalmessages,noBailian.",
+    "One attempt to delegate plantdiscovery was refused byagentthreadlimit; rootteamcontinuedwithoutnewagent."
+  ],
+  "web_evidence_notes": {
+    "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/derived-web-primary-evidence.json",
+    "sha256": "df20611da6a686bec49f4b6026c984e19aad7f927e56d5a1e0291d927c6b1778",
+    "bytes": 4764
+  },
+  "next_actions_requiring_new_evidence": [
+    "If available through lawful publicauthor/institutiondeposit,obtainGanzhorn1987originalC4-C6table andfullclonedsequence/conditions beforeclaimingfiveconstructpanel.",
+    "Creaser1990needslawfullypublicoriginaltableandreusegrant;abstractalonecannotclosethepanel.",
+    "Boulardii2017needsrawvisualcheckofdecimal/exponentsandactualengineeredchains;potentialauxiliarykcatonly,notautomaticKmdata."
+  ],
+  "formal_data_changed": false,
+  "immutable_local_evidence_inventory": [
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/adh7-2002-crossref.json",
+      "sha256": "b9930068168a6cd8a51e9ba2dc71b7a84597fd5a866257e83be9ac4e51321b0a",
+      "bytes": 7451
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/adh7-2002-crossref.receipt.json",
+      "sha256": "79fb089c86de545f9797c0ae4e7adb684c9a9ee9e0724a79a165ed4437a1bb62",
+      "bytes": 435
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/boulardii2017-crossref.json",
+      "sha256": "6808545bb5486cea89ebdc485b0766d3732ac612af85b85cec1e278d3d13038b",
+      "bytes": 26765
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/boulardii2017-crossref.json.receipt.json",
+      "sha256": "2817fba85834285d53713d2296685d65bc3eb006d2a753d075389e80644b8634",
+      "bytes": 411
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/boulardii2017-primary.pdf.receipt.json",
+      "sha256": "e390849fbb85880c772735eb9ff7c39bbf6da0c0c1e391baf5a2c00bd3f72fac",
+      "bytes": 239
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/creaser1990-crossref.json",
+      "sha256": "f236983da8c8ee67062d376d4908f55937fae3e63d7980af8ad78686594abdd3",
+      "bytes": 2125
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/creaser1990-crossref.receipt.json",
+      "sha256": "d80ceeff7583006770b238fb259ba6d54aea79836bc221b141b98a9219e7f7fe",
+      "bytes": 421
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/derived-web-primary-evidence.json",
+      "sha256": "df20611da6a686bec49f4b6026c984e19aad7f927e56d5a1e0291d927c6b1778",
+      "bytes": 4764
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/ganzhorn1987-crossref.json",
+      "sha256": "f6f84540d33332ac108ae055b17dd398036fe3e9cf695dc41035ac59f64a0e13",
+      "bytes": 14217
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/ganzhorn1987-crossref.receipt.json",
+      "sha256": "9068f337d465390ed10fa5152576c57fe82040038a81f02db9b9fb42b5a7e6fb",
+      "bytes": 438
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/weinhold1995-crossref.json",
+      "sha256": "67c248887e31023f0b33338bacdec86e56d647590d58dd16256bf46ea509ded9",
+      "bytes": 1992
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-adh-aldh-raw/weinhold1995-crossref.receipt.json",
+      "sha256": "ff905de250df7ff9b4aafad79ca2989d21d30b605e0388aeaafd1db5e5af87ec",
+      "bytes": 421
+    }
+  ],
+  "validation": {
+    "inventory_all_exist_and_match": true,
+    "source_works": 5,
+    "row_count_by_source": {
+      "B2-CREASER1990": 0,
+      "B2-GANZHORN1987": 0,
+      "B2-WEINHOLD1995": 8,
+      "B2-ADH7-2002": 5,
+      "B2-BOULARDII2017": 19
+    },
+    "numeric_row_total": 32,
+    "measurement_admitted_any": false
+  }
+}

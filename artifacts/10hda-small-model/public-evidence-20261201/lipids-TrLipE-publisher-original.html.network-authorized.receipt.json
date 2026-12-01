@@ -1,0 +1,13 @@
+{
+  "requested_url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2023.1193955/full",
+  "started_utc": "2026-12-01T01:56:40.942341+00:00",
+  "provider": "original_legal_publisher_not_PMC_route",
+  "authentication_or_challenge_bypass": false,
+  "retry_reason": "PlatformsocketpermissionfailedbeforeHTTP;authorizedreadonlypublicacquisition",
+  "http_status": 200,
+  "final_url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2023.1193955/full",
+  "content_type": "text/html;charset=utf-8",
+  "bytes": 1198504,
+  "sha256": "aa1f4f51425d5bef653e46ffb3caa9f137c22323c7124fc66d4953cd9c1e4ca5",
+  "status": "acquired"
+}

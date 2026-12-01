@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-01",
+  "scope": "Second bounded safety-screened omega/beta-oxidation source review: plantACX4, industrialnonpathogenicStarmerellaCYP52, environmentalAlcanivoraxCYP153. No pathogen/virulence/AMR curation, training, predictions, protocol edits or author contact.",
+  "protocol": "specialist0.2 draft; no2023cutoff; UniKPdevelopmenthomology notautomaticexclusion; rowlevelgates and formalpanelgates separate",
+  "counts": {
+    "new_measurement_primary_works_reviewed": 2,
+    "additional_source_screened_without_kinetic_rows": 1,
+    "new_primary_fatty_acid_derivative_measurement_candidates": 6,
+    "new_kcat_measurement_candidates": 4,
+    "new_Km_measurement_candidates": 6,
+    "additional_aromatic_ACX4_fit_outside_this_fatty_acid_branch": 1,
+    "strict_five_construct_campaigns": 0,
+    "all_row_gates_passed": 0,
+    "formal_admissions": 0,
+    "external_messages_sent": 0
+  },
+  "source_reviews": [
+    {
+      "doi": "10.1016/j.chembiol.2018.04.009",
+      "title": "Combining Promiscuous Acyl-CoA Oxidase and Enoyl-CoA Carboxylase/Reductases for Atypical Polyketide Extender Unit Biosynthesis",
+      "first_original_publication": "2018-05-03",
+      "original_url": "https://www.sciencedirect.com/science/article/pii/S2451945618301235",
+      "author_primary_reproduction_url": "https://d-nb.info/1241246688/34",
+      "local_primary": "artifacts/10hda-small-model/public-evidence-20261201/batch2-omega-beta-raw/ACX4-primary-thesis-native.pdf",
+      "same_work_not_extra_source": "KyraGeyer cumulative author thesis2020/2021, chapterp44 identifies original2018 article and authorcontributions; measurements not countedtwice",
+      "reproduction_license": {
+        "license": "CC-BY-NC-SA-3.0-DE",
+        "location": "thesisPDFp3",
+        "url": "http://creativecommons.org/licenses/by-nc-sa/3.0/de/",
+        "priority_CC0_or_CC_BY4": false
+      },
+      "journal_license_observed": "ElsevierUserLicense/OpenArchive; notCC-BY4",
+      "current_access_notes": [
+        "RepositoryPython TLSchainerror correctedonce with native systemcertificate validation; successful11.5MBpdf.",
+        "Publisherfulltextweb403 after discovery snippet; no retry/route-around. Existingauthorcopy downloadedbeforethatdenial."
+      ],
+      "constructs": [
+        {
+          "id": "ACX4-His10-457aa",
+          "sequence": "MGHHHHHHHHHHSSGHIEGRHMAVLSSADRASNEKKVKSSYFDLPPMEMSVAFPQATPASTFPPCTSDYYHFNDLLTPEEQAIRKKVRECMEKEVAPIMTEYWEKAEFPFHITPKLGAMGVAGGSIKGYGCPGLSITANAIATAEIARVDASCSTFILVHSSLGMLTIALCGSEAQKEKYLPSLAQLNTVACWALTEPDNGSDASGLGTTATKVEGGWKINGQKRWIGNSTFADLLIIFARNTTTNQINGFIVKKDAPGLKATKIPNKIGLRMVQNGDILLQNVFVPDEDRLPGVNSFQDTSKVLAVSRVMVAWQPIGISMGIYDMCHRYLKERKQFGAPLAAFQLNQQKLVQMLGNVQAMFLMGWRLCKLYETGQMTPGQASLGKAWISSKARETASLGRELLGGNGILADFLVAKAFCDLEPIYTYEGTYDINTLVTGREVTGIASFKPATRSRL",
+          "length": 457,
+          "sequence_sha256": "63e18d3e4b6472b90a3fdcee30cc1cb3a688cbc4779843048867c7e2675b7e9a",
+          "source": "TableS4 DNAandProtein spansp65-66",
+          "validation": "DNA1374nt translatedto457aa+stop; exactlymatchesindependentprintedprotein; retainedMGHis10/linkerexplicit. MethodsHisTrap and no tagremoval; no genericvectorsequenceinferred."
+        }
+      ],
+      "rows": [
+        {
+          "record_id": "batch2-ACX4-Butyl-CoA",
+          "enzyme": "Arabidopsis thaliana ACX4 N-terminal His10 fusion",
+          "substrate_name_as_printed": "Butyl-CoA",
+          "substrate_identity_note": "Table says Butyl-CoA; adjacent synthesis text explicitly names butanoic acid. Keep source spelling; binding to a canonical butanoyl-CoA structure still needs explicit curation.",
+          "acyl_group_carbons": 4,
+          "source_locator": "Table1, thesis PDFp52 reproducing CellChemicalBiology2018 Table1",
+          "reported": {
+            "kcat_s_1": 30,
+            "kcat_plus_minus_s_1": 1.1,
+            "Km_uM": 66,
+            "Km_plus_minus_uM": 9,
+            "kcat_over_Km_M_1_s_1": 450000.0,
+            "efficiency_plus_minus_M_1_s_1": 80000.0
+          },
+          "uncertainty_note": "Preserve printed plus/minus; FigureS1 point error bars areSD and each point istriplicate. Parameter-error semantics not silently assigned from point errors.",
+          "construct_id": "ACX4-His10-457aa",
+          "conditions_known": {
+            "buffer": "100mM Tris-HCl",
+            "pH": 8,
+            "readout": "direct enoyl-CoA double-bond formation A290",
+            "pathlength_cm": 1,
+            "delta_epsilon_mM_1_cm_1": 2.26
+          },
+          "fit_evidence": "FigureS1 acquired and visually inspected; source states minimum18points perMMcurve. Do not digitize fitted values or substitute a point turnover forauthor kcat.",
+          "open_gates": [
+            "kinetic-assay temperature notexplicitly assigned in spectroscopyMethods; do not borrow30C from synthesis",
+            "explicit initial-linear timewindow and matchedO2/nonlimiting-cosubstrate evidence notclosed",
+            "canonical RDKit structure notyetbound to this source record",
+            "reuse scope differs frompriorityCC0/CC-BY4; thesisCC-BY-NC-SA3DE and journalElsevierUserLicense",
+            "formal matchedcampaign hasoneconstruct, belowfive"
+          ],
+          "row_disposition": "primary_measurement_staged_no_formal_admission"
+        },
+        {
+          "record_id": "batch2-ACX4-Hexanoyl-CoA",
+          "enzyme": "Arabidopsis thaliana ACX4 N-terminal His10 fusion",
+          "substrate_name_as_printed": "Hexanoyl-CoA",
+          "substrate_identity_note": null,
+          "acyl_group_carbons": 6,
+          "source_locator": "Table1, thesis PDFp52 reproducing CellChemicalBiology2018 Table1",
+          "reported": {
+            "kcat_s_1": 66,
+            "kcat_plus_minus_s_1": 2.1,
+            "Km_uM": 31,
+            "Km_plus_minus_uM": 3,
+            "kcat_over_Km_M_1_s_1": 2200000.0,
+            "efficiency_plus_minus_M_1_s_1": 300000.0
+          },
+          "uncertainty_note": "Preserve printed plus/minus; FigureS1 point error bars areSD and each point istriplicate. Parameter-error semantics not silently assigned from point errors.",
+          "construct_id": "ACX4-His10-457aa",
+          "conditions_known": {
+            "buffer": "100mM Tris-HCl",
+            "pH": 8,
+            "readout": "direct enoyl-CoA double-bond formation A290",
+            "pathlength_cm": 1,
+            "delta_epsilon_mM_1_cm_1": 2.26
+          },
+          "fit_evidence": "FigureS1 acquired and visually inspected; source states minimum18points perMMcurve. Do not digitize fitted values or substitute a point turnover forauthor kcat.",
+          "open_gates": [
+            "kinetic-assay temperature notexplicitly assigned in spectroscopyMethods; do not borrow30C from synthesis",
+            "explicit initial-linear timewindow and matchedO2/nonlimiting-cosubstrate evidence notclosed",
+            "canonical RDKit structure notyetbound to this source record",
+            "reuse scope differs frompriorityCC0/CC-BY4; thesisCC-BY-NC-SA3DE and journalElsevierUserLicense",
+            "formal matchedcampaign hasoneconstruct, belowfive"
+          ],
+          "row_disposition": "primary_measurement_staged_no_formal_admission"
+        },
+        {
+          "record_id": "batch2-ACX4-Octanoyl-CoA",
+          "enzyme": "Arabidopsis thaliana ACX4 N-terminal His10 fusion",
+          "substrate_name_as_printed": "Octanoyl-CoA",
+          "substrate_identity_note": null,
+          "acyl_group_carbons": 8,
+          "source_locator": "Table1, thesis PDFp52 reproducing CellChemicalBiology2018 Table1",
+          "reported": {
+            "kcat_s_1": 2.8,
+            "kcat_plus_minus_s_1": 0.3,
+            "Km_uM": 33,
+            "Km_plus_minus_uM": 5,
+            "kcat_over_Km_M_1_s_1": 85000.0,
+            "efficiency_plus_minus_M_1_s_1": 13000.0
+          },
+          "uncertainty_note": "Preserve printed plus/minus; FigureS1 point error bars areSD and each point istriplicate. Parameter-error semantics not silently assigned from point errors.",
+          "construct_id": "ACX4-His10-457aa",
+          "conditions_known": {
+            "buffer": "100mM Tris-HCl",
+            "pH": 8,
+            "readout": "direct enoyl-CoA double-bond formation A290",
+            "pathlength_cm": 1,
+            "delta_epsilon_mM_1_cm_1": 2.26
+          },
+          "fit_evidence": "FigureS1 acquired and visually inspected; source states minimum18points perMMcurve. Do not digitize fitted values or substitute a point turnover forauthor kcat.",
+          "open_gates": [
+            "kinetic-assay temperature notexplicitly assigned in spectroscopyMethods; do not borrow30C from synthesis",
+            "explicit initial-linear timewindow and matchedO2/nonlimiting-cosubstrate evidence notclosed",
+            "canonical RDKit structure notyetbound to this source record",
+            "reuse scope differs frompriorityCC0/CC-BY4; thesisCC-BY-NC-SA3DE and journalElsevierUserLicense",
+            "formal matchedcampaign hasoneconstruct, belowfive"
+          ],
+          "row_disposition": "primary_measurement_staged_no_formal_admission"
+        },
+        {
+          "record_id": "batch2-ACX4-5-Methylhexanoyl-CoA",
+          "enzyme": "Arabidopsis thaliana ACX4 N-terminal His10 fusion",
+          "substrate_name_as_printed": "5-Methylhexanoyl-CoA",
+          "substrate_identity_note": null,
+          "acyl_group_carbons": 7,
+          "source_locator": "Table1, thesis PDFp52 reproducing CellChemicalBiology2018 Table1",
+          "reported": {
+            "kcat_s_1": 7.2,
+            "kcat_plus_minus_s_1": 0.3,
+            "Km_uM": 32,
+            "Km_plus_minus_uM": 7,
+            "kcat_over_Km_M_1_s_1": 230000.0,
+            "efficiency_plus_minus_M_1_s_1": 50000.0
+          },
+          "uncertainty_note": "Preserve printed plus/minus; FigureS1 point error bars areSD and each point istriplicate. Parameter-error semantics not silently assigned from point errors.",
+          "construct_id": "ACX4-His10-457aa",
+          "conditions_known": {
+            "buffer": "100mM Tris-HCl",
+            "pH": 8,
+            "readout": "direct enoyl-CoA double-bond formation A290",
+            "pathlength_cm": 1,
+            "delta_epsilon_mM_1_cm_1": 2.26
+          },
+          "fit_evidence": "FigureS1 acquired and visually inspected; source states minimum18points perMMcurve. Do not digitize fitted values or substitute a point turnover forauthor kcat.",
+          "open_gates": [
+            "kinetic-assay temperature notexplicitly assigned in spectroscopyMethods; do not borrow30C from synthesis",
+            "explicit initial-linear timewindow and matchedO2/nonlimiting-cosubstrate evidence notclosed",
+            "canonical RDKit structure notyetbound to this source record",
+            "reuse scope differs frompriorityCC0/CC-BY4; thesisCC-BY-NC-SA3DE and journalElsevierUserLicense",
+            "formal matchedcampaign hasoneconstruct, belowfive"
+          ],
+          "row_disposition": "primary_measurement_staged_no_formal_admission"
+        }
+      ],
+      "additional_fit_not_counted": {
+        "substrate": "phenylpropionyl-CoA",
+        "kcat_s_1": 0.21,
+        "kcat_plus_minus_s_1": 0.01,
+        "Km_uM": 12,
+        "Km_plus_minus_uM": 2,
+        "reason": "aromaticratherthanfatty-acidderivative branch; differentA308readout. Table/Methods extinction16.6vs16.4 also notsilentlycorrected."
+      },
+      "panel_boundary": "OneACX4construct acrosssubstrates, allthioesters. Fullchain recoveredbutneitherfiveconstructpercampaignnor2chemicalforms satisfied. SixECRsinarticle belongtootherreactionclass and cannotstandinforACX4family."
+    },
+    {
+      "doi": "10.1128/AEM.02886-13",
+      "title": "Expression and Characterization of CYP52 Genes Involved in the Biosynthesis of Sophorolipid and Alkane Metabolism from Starmerella bombicola",
+      "primary_url": "https://journals.asm.org/doi/10.1128/aem.02886-13",
+      "primary_evidence_class": "official_publisher_web_primary",
+      "locators": [
+        "MethodsDeterminationofkineticparameters",
+        "Table2",
+        "Table1activities"
+      ],
+      "license_note": "PublisherpagecopyrightASM2014; noCC0/CC-BY4reusegrantverifiedhere. PMCPMC3911089 webreCAPTCHAencountered andstopped, no alternatePMCendpointused.",
+      "construct_count_note": "ThreeclonedCYP52ORFs inarticle, onlyCYP52M1hasTable2Kmfits; no5constructmatchingpanel.",
+      "important_correction": "OriginalTable2 isVmax pmol/min/mg microsomalprotein, notturnoverperenzyme. Secondaryreview535 labeledkcat mustnotbeimported.",
+      "rows": [
+        {
+          "record_id": "batch2-CYP52M1-oleic-acid",
+          "enzyme": "Starmerella bombicola CYP52M1 expressed in S.cerevisiae microsomes",
+          "substrate": "oleic acid",
+          "source_locator": "originalTable2",
+          "reported": {
+            "Km_uM": 40,
+            "Km_plus_minus_uM": 2,
+            "Vmax_pmol_min_1_mg_microsomal_protein_1": 535,
+            "Vmax_plus_minus": 60,
+            "Vmax_over_Km_as_printed": 13.5,
+            "ratio_plus_minus": 1
+          },
+          "admissible_endpoint_candidate": "Km_only_after_remaining_gates; Vmax is notkcat",
+          "kcat_s_1": null,
+          "conditions_note": "Kinetic optimum described as25-30C,pH7. General activity protocol is20min endpoint; exact Table2 series/time/temperature and actual recombinantchain notclosed. Do nottransfer general300uM substrate as actualMMmaximum.",
+          "open_gates": [
+            "initial-rate/timewindow",
+            "exact per-fit condition/series assignment",
+            "actual assayed fullchain frompYES2construct",
+            "matched cosubstrate/partner evidence",
+            "acceptedreuse/license scope",
+            "singlekineticallycharacterizedconstruct; nofive-constructcampaign"
+          ],
+          "row_disposition": "Km_primary_candidate_not_formal_admission"
+        },
+        {
+          "record_id": "batch2-CYP52M1-linoleic-acid",
+          "enzyme": "Starmerella bombicola CYP52M1 expressed in S.cerevisiae microsomes",
+          "substrate": "linoleic acid",
+          "source_locator": "originalTable2",
+          "reported": {
+            "Km_uM": 68,
+            "Km_plus_minus_uM": 10,
+            "Vmax_pmol_min_1_mg_microsomal_protein_1": 451,
+            "Vmax_plus_minus": 50,
+            "Vmax_over_Km_as_printed": 7,
+            "ratio_plus_minus": 0.4
+          },
+          "admissible_endpoint_candidate": "Km_only_after_remaining_gates; Vmax is notkcat",
+          "kcat_s_1": null,
+          "conditions_note": "Kinetic optimum described as25-30C,pH7. General activity protocol is20min endpoint; exact Table2 series/time/temperature and actual recombinantchain notclosed. Do nottransfer general300uM substrate as actualMMmaximum.",
+          "open_gates": [
+            "initial-rate/timewindow",
+            "exact per-fit condition/series assignment",
+            "actual assayed fullchain frompYES2construct",
+            "matched cosubstrate/partner evidence",
+            "acceptedreuse/license scope",
+            "singlekineticallycharacterizedconstruct; nofive-constructcampaign"
+          ],
+          "row_disposition": "Km_primary_candidate_not_formal_admission"
+        }
+      ],
+      "outside_C4_C18_fit": {
+        "substrate": "arachidonicacidC20",
+        "Table2_Km_uM": 54,
+        "Table2_Km_plus_minus_uM": 10,
+        "text_conflict": "Resultsparagraphsays46uM; preserveTable54/text46separately",
+        "disposition": "outsidecurrentC4-C18branch_notadded"
+      }
+    },
+    {
+      "doi": "10.3390/catal12101213",
+      "title": "CYP153A71 from Alcanivorax dieselolei: Oxidation beyond Monoterminal Hydroxylation of n-Alkanes",
+      "primary_url": "https://www.mdpi.com/2073-4344/12/10/1213",
+      "scope": "bounded_scope_screen_not_a_completeSIreview",
+      "reason": "AccessibleprimaryshowsCFE/whole-cellconversionsandstructuralcharacterization; noKm/kcatcurvefoundinmaintext. Binding/conversion/24hproductnotturnoverlabel.",
+      "kinetic_rows_added": 0,
+      "safety_scope": "OnlyenvironmentalA.dieselolei/A.borkumensislead; non-targetMycobacteriumcomparatorsnotcurated."
+    }
+  ],
+  "immutable_inputs": [
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-omega-beta-raw/ACX4-primary-thesis-native.pdf",
+      "bytes": 11545113,
+      "sha256": "dbd033dc6f1fb9076e7713c0512656a8600809be0f04ace66ba6847d1a747ba8"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-omega-beta-raw/ACX4-primary-thesis-native.pdf.native-receipt.json",
+      "bytes": 603,
+      "sha256": "1d74aad0c981faaed59ae366dccce7573b23e2e4783cbcc6672842549efef4e8"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-omega-beta-raw/ACX4-primary-thesis.pdf.receipt.json",
+      "bytes": 269,
+      "sha256": "007104da4720117dc88cb5d82c12a7fbba99be8e666817ac0a8ed8dec83bf100"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-omega-beta-raw/ACX4-thesis-page3.png",
+      "bytes": 55214,
+      "sha256": "58fd80c2235029a85119ca8bde969ec5074306061e46cfa3b10972220809b6a1"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-omega-beta-raw/ACX4-thesis-page52.png",
+      "bytes": 117640,
+      "sha256": "e19a0e149f031fa7a2fc5c45ea78b172bad307b29f925fcdcbe890ced5d4dbfa"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-omega-beta-raw/ACX4-thesis-page66.png",
+      "bytes": 94582,
+      "sha256": "70c2b40d23e4163a87c6b51aa95348f74d907f2ff1c205fd901f0c4a42e1be3b"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-omega-beta-raw/ACX4-thesis-page67.png",
+      "bytes": 172890,
+      "sha256": "0728b9914ff066ff9afd0c14ba8c7800e306738eca250292ea1152e7406e95cc"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-omega-beta-raw/ACX4-thesis-page77.png",
+      "bytes": 204735,
+      "sha256": "95af7fa84f8fe8d9fbc44146d1c63e01885c461f89f3f8e47ff820b515407d11"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/batch2-omega-beta-raw/CYP52-2014-EPMC-metadata.json.receipt.json",
+      "bytes": 250,
+      "sha256": "539ebb1feec55b5a73430763d63d5402e491c666f7266914d666ae682178f3f7"
+    },
+    {
+      "path": "artifacts/10hda-small-model/public-evidence-20261201/campaign-oxidation-review.json",
+      "bytes": 33097,
+      "sha256": "afc994aa6de953e03e0d280616703b6c4c440bf92be4fbef6604cd9f61fc2139"
+    },
+    {
+      "path": "configs/10hda_small_model_data_protocol.json",
+      "bytes": 8239,
+      "sha256": "5bbe23943fb4ac519f225bd2695c11b2d5b23a1db9c7a74611d7c636ac1e5bfa"
+    }
+  ],
+  "next_actions": [
+    "ResolveACX4specifickinetictemperature/timewindow andO2evidence before rowadmission; fullchainneednotbereopened.",
+    "KeepCYP52Km-onlycandidateprovenance; do notturnmicrosomalVmaxintokcat.",
+    "No unchangedrepeatreview ofexcludedoldMarinobacter2012/2021orYarrowiaPOX1999.",
+    "Formal300readinessrequireswholeprotocolcertificationandpanelcoverage; these6arecandidates, notaccepted300delta."
+  ],
+  "claim_boundary": "Primaryevidenceexpansiononly. Acceptedmeasurementcountsunchanged. Noaccuracy/titerperformanceclaim."
+}

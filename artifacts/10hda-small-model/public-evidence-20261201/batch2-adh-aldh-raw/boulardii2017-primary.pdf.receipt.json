@@ -1,0 +1,7 @@
+{
+  "url": "https://research.brighton.ac.uk/files/436242/BSR20160529.full.pdf",
+  "retrieved_at_utc": "2026-12-01T02:40:46.353082+00:00",
+  "max_bytes": 10485760,
+  "timeout_seconds": 25,
+  "error": "<HTTPError 403: 'Forbidden'>"
+}

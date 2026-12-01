@@ -1,0 +1,14 @@
+{
+  "reviewed_on": "2026-12-01",
+  "source_url": "https://www.beilstein-strenda-db.org/strenda/public/query.xhtml",
+  "index_file": "artifacts/external/public-database-pilot-20261118/strenda-complete-index.json",
+  "index_sha256": "b334ed657aca363880713c74a4145245dfc6a6621060e16d2fa73eafd5e47fb2",
+  "scope": "Archive of the complete public search index for that snapshot; target names and ordinary hosts only; results are pointers, not kinetic measurements.",
+  "snapshot_rows": 134,
+  "snapshot_pages": 6,
+  "organism_name_filter": "saccharomyces|arabidopsis|marinobacter|yarrowia|phaeodactylum|methanosarcina|starmerella|alcanivorax|bacillus subtilis|thermus thermophilus|pseudomonas putida|brassica|nicotiana|cuphea",
+  "protein_name_filter": "alcohol dehydrogenase|aldehyde dehydrogenase|acyl.*thioesterase|thioesterase|acyl[- ]?(?:coa|coenzyme a) (?:oxidase|synthetase|ligase|dehydrogenase)|cyp[- ]?(?:52|153)|omega.hydroxylase|enoyl.*hydratase|thiolase",
+  "matching_index_rows": 0,
+  "matches": [],
+  "formal_admissions": 0
+}

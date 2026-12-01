@@ -1,0 +1,9 @@
+{
+  "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6231261.1/PMC6231261.1.xml?md5=dabacb328e2133863779097767362fc3",
+  "retrieved_at_utc": "2026-12-01T01:50:03.079086+00:00",
+  "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6231261.1/PMC6231261.1.xml?md5=dabacb328e2133863779097767362fc3",
+  "content_type": "binary/octet-stream",
+  "status": 200,
+  "bytes": 165266,
+  "sha256": "103b9d017b5293986ca7d661abcdaf8ac4cc5dea0e06e9d1db3c7224b674b317"
+}

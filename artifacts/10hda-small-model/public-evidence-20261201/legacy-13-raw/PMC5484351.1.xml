@@ -1,0 +1,1051 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article article-type="research-article" xml:lang="en" dtd-version="1.4"><front><journal-meta><journal-id journal-id-type="nlm-ta">Yeast</journal-id><journal-id journal-id-type="iso-abbrev">Yeast</journal-id><journal-id journal-id-type="pmc-domain-id">379</journal-id><journal-id journal-id-type="pmc-domain">blackwellopen</journal-id><journal-id journal-id-type="nlm-id">8607637</journal-id><journal-id journal-id-type="publisher-id">YEA</journal-id><journal-title-group><journal-title>Yeast (Chichester, England)</journal-title></journal-title-group><issn pub-type="ppub">0749-503X</issn><issn pub-type="epub">1097-0061</issn><custom-meta-group><custom-meta><meta-name>pmc-is-collection-domain</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-collection-title</meta-name><meta-value>Wiley Open Access Collection</meta-value></custom-meta></custom-meta-group></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC5484351</article-id><article-id pub-id-type="pmcid-ver">PMC5484351.1</article-id><article-id pub-id-type="pmcaid">5484351</article-id><article-id pub-id-type="pmcaiid">5484351</article-id><article-id pub-id-type="pmid">28160314</article-id><article-id pub-id-type="doi">10.1002/yea.3229</article-id><article-id pub-id-type="publisher-id">YEA3229</article-id><article-id pub-id-type="other">YEA-Jul-16-0070.R1</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="overline"><subject>Research Article</subject></subj-group><subj-group subj-group-type="heading"><subject>Research Articles</subject></subj-group></article-categories><title-group><article-title>
+<styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content> Atf1p is an alcohol acetyltransferase and a thioesterase <italic toggle="yes">in vitro</italic>
+</article-title><alt-title alt-title-type="right-running-head">Characterization of Atf1p</alt-title><alt-title alt-title-type="left-running-head">B. Nancolas et al.</alt-title></title-group><contrib-group><contrib id="yea3229-cr-0001" contrib-type="author"><name name-style="western"><surname>Nancolas</surname><given-names initials="B">Bethany</given-names></name><xref ref-type="aff" rid="yea3229-aff-0001">
+<sup>1</sup>
+</xref></contrib><contrib id="yea3229-cr-0002" contrib-type="author"><name name-style="western"><surname>Bull</surname><given-names initials="ID">Ian D.</given-names></name><xref ref-type="aff" rid="yea3229-aff-0002">
+<sup>2</sup>
+</xref></contrib><contrib id="yea3229-cr-0003" contrib-type="author"><name name-style="western"><surname>Stenner</surname><given-names initials="R">Richard</given-names></name><xref ref-type="aff" rid="yea3229-aff-0001">
+<sup>1</sup>
+</xref><xref ref-type="aff" rid="yea3229-aff-0003">
+<sup>3</sup>
+</xref></contrib><contrib id="yea3229-cr-0004" contrib-type="author"><name name-style="western"><surname>Dufour</surname><given-names initials="V">Virginie</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">http://orcid.org/0000-0003-2912-056X</contrib-id><xref ref-type="aff" rid="yea3229-aff-0001">
+<sup>1</sup>
+</xref><xref ref-type="aff" rid="yea3229-aff-0004">
+<sup>4</sup>
+</xref></contrib><contrib id="yea3229-cr-0005" contrib-type="author" corresp="yes"><name name-style="western"><surname>Curnow</surname><given-names initials="P">Paul</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">http://orcid.org/0000-0001-9889-0248</contrib-id><address><email>p.curnow@bristol.ac.uk</email></address><xref ref-type="aff" rid="yea3229-aff-0001">
+<sup>1</sup>
+</xref><xref ref-type="aff" rid="yea3229-aff-0004">
+<sup>4</sup>
+</xref></contrib></contrib-group><aff id="yea3229-aff-0001"><label><sup>1</sup></label><named-content content-type="organisation-division">School of Biochemistry</named-content><institution>University of Bristol</institution><named-content content-type="city">Bristol</named-content><country country="GB">UK</country></aff><aff id="yea3229-aff-0002"><label><sup>2</sup></label><named-content content-type="organisation-division">School of Chemistry</named-content><institution>University of Bristol</institution><named-content content-type="city">Bristol</named-content><country country="GB">UK</country></aff><aff id="yea3229-aff-0003"><label><sup>3</sup></label><named-content content-type="organisation-division">Bristol Centre for Functional Nanomaterials</named-content><institution>University of Bristol</institution><named-content content-type="city">Bristol</named-content><country country="GB">UK</country></aff><aff id="yea3229-aff-0004"><label><sup>4</sup></label><named-content content-type="organisation-division">BrisSynBio</named-content><institution>Life Sciences Building, Tyndall Avenue</institution><named-content content-type="city">Bristol</named-content><country country="GB">UK</country></aff><author-notes><corresp id="correspondenceTo"><label>*</label>
+Correspondence to: Paul Curnow, School of Biochemistry, University of Bristol, University Walk, Bristol, UK.<break/>
+E‐mail: <email>p.curnow@bristol.ac.uk</email><break/></corresp></author-notes><pub-date pub-type="epub"><day>06</day><month>3</month><year>2017</year></pub-date><pub-date pub-type="ppub"><month>6</month><year>2017</year></pub-date><volume>34</volume><issue>6</issue><issue-id pub-id-type="pmc-issue-id">294399</issue-id><issue-id pub-id-type="doi">10.1002/yea.v34.6</issue-id><fpage>239</fpage><lpage>251</lpage><history><date date-type="received"><day>05</day><month>7</month><year>2016</year></date><date date-type="rev-recd"><day>30</day><month>1</month><year>2017</year></date><date date-type="accepted"><day>01</day><month>2</month><year>2017</year></date></history><pub-history><event event-type="pmc-release"><date><day>26</day><month>06</month><year>2017</year></date></event><event event-type="pmc-live"><date><day>10</day><month>07</month><year>2017</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2023-08-03 23:25:09.177"><day>03</day><month>08</month><year>2023</year></date></event></pub-history><permissions><copyright-statement content-type="article-copyright">© 2017 The Authors. <italic toggle="yes">Yeast</italic> published by John Wiley &amp; Sons, Ltd.</copyright-statement><license license-type="creativeCommonsBy"><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>This is an open access article under the terms of the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution</ext-link> License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="YEA-34-239.pdf"/><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pdf" xlink:href="file:YEA-34-239.pdf"/><abstract><title>Abstract</title><p>The alcohol‐<italic toggle="yes">O</italic>‐acyltransferases are bisubstrate enzymes that catalyse the transfer of acyl chains from an acyl‐coenzyme A (CoA) donor to an acceptor alcohol. In the industrial yeast <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content> this reaction produces acyl esters that are an important influence on the flavour of fermented beverages and foods. There is also a growing interest in using acyltransferases to produce bulk quantities of acyl esters in engineered microbial cell factories. However, the structure and function of the alcohol‐<italic toggle="yes">O</italic>‐acyltransferases remain only partly understood. Here, we recombinantly express, purify and characterize Atf1p, the major alcohol acetyltransferase from <styled-content style="fixed-case"><styled-content style="italic-in-any-context">S. cerevisiae</styled-content></styled-content>. We find that Atf1p is promiscuous with regard to the alcohol cosubstrate but that the acyltransfer activity is specific for acetyl‐CoA. Additionally, we find that Atf1p is an efficient thioesterase <italic toggle="yes">in vitro</italic> with specificity towards medium‐chain‐length acyl‐CoAs. Unexpectedly, we also find that mutating the supposed catalytic histidine (H191) within the conserved HXXXDG active site motif only moderately reduces the thioesterase activity of Atf1p. Our results imply a role for Atf1p in CoA homeostasis and suggest that engineering Atf1p to reduce the thioesterase activity could improve product yields of acetate esters from cellular factories. © 2017 The Authors. <italic toggle="yes">Yeast</italic> published by John Wiley &amp; Sons, Ltd.</p></abstract><kwd-group kwd-group-type="author-generated"><kwd id="yea3229-kwd-0001">enzymes</kwd><kwd id="yea3229-kwd-0002">metabolism</kwd><kwd id="yea3229-kwd-0003">protein purification</kwd></kwd-group><funding-group><award-group><funding-source>European Research Council</funding-source><award-id>282101</award-id></award-group></funding-group><funding-group><award-group><funding-source>Engineering and Physical Sciences Research Council</funding-source><award-id>EP/L016648/1</award-id></award-group></funding-group><funding-group><award-group><funding-source>Natural Environment Research Council</funding-source><award-id>R8/H10/63</award-id></award-group></funding-group><funding-group><award-group><funding-source>Biotechnology and Biological Sciences Research Council</funding-source><award-id>BB/L01386X/1</award-id></award-group></funding-group><counts><fig-count count="5"/><table-count count="0"/><page-count count="13"/><word-count count="4904"/></counts><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta><custom-meta><meta-name>source-schema-version-number</meta-name><meta-value>2.0</meta-value></custom-meta><custom-meta><meta-name>component-id</meta-name><meta-value>yea3229</meta-value></custom-meta><custom-meta><meta-name>cover-date</meta-name><meta-value>June 2017</meta-value></custom-meta><custom-meta><meta-name>details-of-publishers-convertor</meta-name><meta-value>Converter:WILEY_ML3GV2_TO_NLMPMC version:5.1.2 mode:remove_FC converted:26.06.2017</meta-value></custom-meta></custom-meta-group></article-meta><notes><p content-type="self-citation">
+<mixed-citation publication-type="journal" id="yea3229-cit-0000">
+<string-name name-style="western">
+<surname>Nancolas</surname>, <given-names>B.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bull</surname>, <given-names>I. D.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Stenner</surname>, <given-names>R.</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dufour</surname>, <given-names>V.</given-names>
+</string-name>, and <string-name name-style="western">
+<surname>Curnow</surname>, <given-names>P.</given-names>
+</string-name> (<year>2017</year>) <article-title>
+<styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content> Atf1p is an alcohol acetyltransferase and a thioesterase <italic toggle="yes">in vitro</italic>
+</article-title>. <source>Yeast</source>, <volume>34</volume>: <fpage>239</fpage>–<lpage>251</lpage>. doi: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1002/yea.3229">10.1002/yea.3229</ext-link>.<pub-id pub-id-type="pmid">28160314</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/yea.3229</pub-id><pub-id pub-id-type="pmcid">PMC5484351</pub-id></mixed-citation>
+</p></notes></front><body><sec id="yea3229-sec-0001"><title>Introduction</title><p>Volatile esters are secondary metabolites produced by yeast and fungi during fermentation (Saerens <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0050" ref-type="ref">2010</xref>; Mason and Dufour, <xref rid="yea3229-bib-0036" ref-type="ref">2000</xref>) and in plants during fruit ripening (El Hadi <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0010" ref-type="ref">2013</xref>). These compounds are important and desirable components of the flavour of fruits and of fermented beverages such as beer and wine (Saerens <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0050" ref-type="ref">2010</xref>; Robinson <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0047" ref-type="ref">2014</xref>). Understanding the biochemistry of the volatile esters is thus of considerable importance in industrial agriculture, winemaking and brewing. In addition, the enzymes responsible for ester synthesis are targets for the metabolic engineering of cellular ‘factories’ intended to produce fragrances, industrial solvents, fine chemicals, pharmaceuticals and renewable biofuels (Rodriguez <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0048" ref-type="ref">2014</xref>; Tashiro <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0056" ref-type="ref">2015</xref>; Layton and Trinh, <xref rid="yea3229-bib-0026" ref-type="ref">2014</xref>; Tai <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0055" ref-type="ref">2015</xref>). However, in many cases the molecular structures and biological functions of these enzymes remain cryptic.</p><p>The <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content> alcohol‐<italic toggle="yes">O</italic>‐acetyltransferases (AATs; EC 2.3.1.84) Atf1p and Atf2p are thought to synthesize a range of acetate esters from acetyl‐coenzyme A (CoA) and various alcohols (Saerens <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0050" ref-type="ref">2010</xref>; Mason and Dufour, <xref rid="yea3229-bib-0036" ref-type="ref">2000</xref>; Verstrepen <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0061" ref-type="ref">2003a</xref>). The most important acetate esters from the perspective of fermented foods and beverages are probably ethyl acetate (fruity, solvent aroma), isobutyl acetate (sweet, fruit), isoamyl acetate (banana) and 2‐phenylethyl acetate (rose). Homologues of these two enzymes are also found in other yeasts (Van Laere <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0059" ref-type="ref">2008</xref>). From the perspective of yeast biology, AATs are thought to play an important role in detoxifying ethanol and other metabolites, in recycling CoA from acyl‐CoA and in fatty acid metabolism (Saerens <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0050" ref-type="ref">2010</xref>). A series of investigations have now defined the contribution of AATs to ester production in <styled-content style="fixed-case"><styled-content style="italic-in-any-context">S. cerevisiae</styled-content></styled-content> at the cellular level. Knockout strains of Atf1p and Atf2p exhibit reduced synthesis of numerous acetate esters relative to wild‐type strains and, conversely, overexpression of Atf1p and Atf2p leads to the increased production of acetate esters (Verstrepen <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0062" ref-type="ref">2003b</xref>; Fujii <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0013" ref-type="ref">1996</xref>; Lilly <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0029" ref-type="ref">2000</xref>; Lilly <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0030" ref-type="ref">2006</xref>). It appears that, of these two proteins, Atf1p plays the major role in acetate ester synthesis (Verstrepen <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0062" ref-type="ref">2003b</xref>); there is evidence that Atf2p is important for sterol detoxification (Tiwari <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0057" ref-type="ref">2007</xref>). Although these previous reports provide compelling evidence for the importance of AATs in yeast metabolism, they reveal little about the detailed structure and function of Atf1p and Atf2p. Such an understanding could be provided by studies of purified proteins <italic toggle="yes">in vitro</italic>.</p><p>Atf1p is a peripheral membrane protein that is localized to the endoplasmic reticulum and lipid particles via amphipathic domains at the N‐ and C‐termini (Lin and Wheeldon, <xref rid="yea3229-bib-0031" ref-type="ref">2014</xref>; Verstrepen <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0063" ref-type="ref">2004</xref>). This membrane localization presents a challenge to protein purification because Atf1p must first be extracted from the lipid milieu. Earlier studies found that endogenous Atf1p could be partially isolated by serial column chromatography after washing <styled-content style="fixed-case"><styled-content style="italic-in-any-context">S. cerevisiae</styled-content></styled-content> membranes with detergents (Malcorps and Dufour, <xref rid="yea3229-bib-0035" ref-type="ref">1992</xref>; Minetoki <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0040" ref-type="ref">1993</xref>; Yoshioka and Hashimoto, <xref rid="yea3229-bib-0068" ref-type="ref">1981</xref>; Akita <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0002" ref-type="ref">1990</xref>). Recombinant Atf1p and Atf2p both form aggregates with significantly diminished activity when overexpressed in <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Escherichia coli</styled-content></styled-content>, and this is also the case for at least some plant AATs (Zhu <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0069" ref-type="ref">2015</xref>). Here, we adopt an alternative approach in which recombinant Atf1p, including a polyhistidine purification tag, is overexpressed from an autonomous plasmid in a laboratory yeast strain. We show that this recombinant Atf1p can be successfully purified from sedimenting membranes and characterize the activity and substrate specificity of the purified protein.</p></sec><sec id="yea3229-sec-0002"><title>Materials and methods</title><sec id="yea3229-sec-0003"><title>Materials</title><p>Molecular biology reagents were from New England Biolabs. The yeast shuttle vector pYES2/CT and the antibody anti‐V5‐HRP (catalogue number R961–25) were from Life Technologies. Precast acrylamide gels were from NuSep. Acyl‐CoAs, reagents for assays of esterase and thioesterase activity and Thesit were from Sigma‐Aldrich. <italic toggle="yes">n</italic>‐Dodecyl‐β‐<sc>d</sc>‐maltopyranoside (DDM) was from Anatrace. HisTrap Ni‐NTA columns, PD‐10 desalting columns and Superdex 200 10/300 GL size exclusion column were from GE Healthcare. Spin concentrators were from Sartorius. LumiGLO chemiluminescent reagents were from Cell Signaling Technology.</p></sec><sec id="yea3229-sec-0004"><title>Gene cloning</title><p>A synthetic gene corresponding to <styled-content style="fixed-case"><styled-content style="italic-in-any-context">S. cerevisiae</styled-content></styled-content>
+<italic toggle="yes">atf1</italic> (open reading frame YOR377w) was purchased from Eurofins Genomics. The stop codon was not synthesized and, to allow subcloning, the synthetic gene sequence was flanked by upstream and downstream sites for restriction by BamHI and XbaI, respectively. An internal BamHI site was also removed from the synthetic gene by changing the codon for G476 from GGA to GGT. Gene <italic toggle="yes">atf2</italic> (YGR177c) was amplified by PCR from <styled-content style="fixed-case"><styled-content style="italic-in-any-context">S. cerevisiae</styled-content></styled-content> genomic DNA prepared by ethanol precipitation (Knight <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0023" ref-type="ref">2014</xref>) using the forward and reverse primers 5′‐atgcggatccatggaagatatagaaggatacgaaccacatatcac‐3′ and 5′‐agtctctagaaagcgacgcaaattcgccgatgg‐3′, respectively. This removes the stop codon and introduces BamHI and XbaI restriction sites for cloning as for a<italic toggle="yes">tf1</italic>. After restriction digestion with BamHI and XbaI, <italic toggle="yes">atf1</italic> and <italic toggle="yes">atf2</italic> were cloned into the multiple cloning site of the yeast expression vector pYES2/CT by cohesive end ligation. This strategy places the cDNA in‐frame with vector sequences that introduce a V5 epitope (GKPIPNPLLGLDST), His<sub>10</sub> tag (introduced by ourselves to replace the manufacturers His<sub>6</sub> tag) and stop codon in that order at the carboxyl terminal of the translated protein. For protein expression, plasmids were transformed into the protease‐deficient auxotroph <styled-content style="fixed-case"><styled-content style="italic-in-any-context">S. cerevisiae</styled-content></styled-content> strain FGY217 (<italic toggle="yes">MATa</italic>, <italic toggle="yes">ura3–52</italic>, <italic toggle="yes">lys2</italic>Δ<italic toggle="yes">201</italic>, <italic toggle="yes">pep4</italic>Δ) as described (Kota <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0024" ref-type="ref">2007</xref>; Gietz and Schiestl, <xref rid="yea3229-bib-0015" ref-type="ref">2007</xref>). Site‐directed mutations were made via plasmid PCR with overlapping primers (‘Quikchange’). For mutant H191A the forward and reverse primers were 5′‐agaaaagtggaaaaaatttatctttgtatctaatgcttgcatgtctgatggtcg‐3′ and 5′‐cgaccatcagacatgcaagcattagatacaaagataaattttttccacttttct‐3′, respectively. For D195N the forward and reverse primers were 5′‐ggatcgaagaccgaccattagacatgcaatgattaga‐3′ and 5′‐tctaatcattgcatgtctaatggtcggtcttcgatcc‐3′, respectively. Mutations were confirmed by sequencing.</p></sec><sec id="yea3229-sec-0005"><title>Protein expression and purification</title><p>Recombinant yeast strains were grown at 30°C with shaking at 250 rpm in selective media without uracil supplemented with glucose. The overexpression of recombinant Atf1p and Atf2p was induced by diluting the cultures to <italic toggle="yes">A</italic>
+<sub>600</sub> = 0.4 in selective media containing 2% galactose/0.1% glucose and growing for a further 24 h. Recombinant proteins were ultimately purified from isolated yeast membranes by immobilized metal affinity chromatography. This was carried out essentially as described previously (Knight <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0023" ref-type="ref">2014</xref>), but with the purification resin in column format rather than batch mode. Briefly, following cell lysis with a continuous‐flow cell disruptor at 35 kPSI (Constant Systems Ltd, UK), membranes were sedimented by ultracentrifugation at 170000 <bold><italic toggle="yes">g</italic></bold> for 1 h. To liberate the overexpressed recombinant proteins, the sedimenting membranes were treated with either 2% DDM or 2% Thesit (hydroxypolyethoxydodecane; also known as C12E9), both of which were previously used to extract endogenous Atf1p (Malcorps and Dufour, <xref rid="yea3229-bib-0035" ref-type="ref">1992</xref>). A second ultracentrifugation step was used to remove insoluble material. Detergent‐solubilized proteins were then loaded onto a 1 mL Ni‐NTA HisTrap column equilibrated in Column Buffer (50 m<sc>m</sc> sodium phosphate, 150 m<sc>m</sc> NaCl, 5% glycerol, 0.02% Thesit or 0.05% DDM, pH 7.4) plus 20 m<sc>m</sc> imidazole at a flow rate of 1 mL min<sup>−1</sup>. The resin was washed with 40 vols of Column Buffer plus 60 m<sc>m</sc> imidazole. Purified protein was eluted in 2.5 vols of Column Buffer plus 0.5 <sc>m</sc> imidazole at a flow rate of 0.2 mL min<sup>−1</sup>. Imidazole was removed immediately using a PD‐10 desalting column before the protein was concentrated to 2 mg mL<sup>−1</sup> in a centrifugal concentrator with molecular weight cut‐off of either 30 kDa (Thesit) or 100 kDa (DDM). These ‐purified proteins were confirmed as full‐length recombinant Atf1p by mass spectrometry and used directly without any further purification. Protein concentrations in cell fractions were determined using a detergent‐compatible Lowry assay (BioRad DC Protein Assay) and the concentration of purified recombinant protein was additionally determined by absorbance at 280 nm using a calculated extinction coefficient of 83 770 <sc>m</sc>
+<sup>−1</sup> cm<sup>−1</sup> and theoretical molecular weight of 64.8 kDa for the tagged Atf1p (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://web.expasy.org/protparam/">http://web.expasy.org/protparam/</ext-link>).</p></sec><sec id="yea3229-sec-0006"><title>Protein analysis</title><p>Size exclusion chromatography (SEC), SDS‐PAGE and circular dichroism (CD) were all carried out as described previously (Knight <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0023" ref-type="ref">2014</xref>), with detergents at 2–4 × critical micelle concentration (CMC) in all working buffers unless otherwise stated. The SEC column was calibrated against the following protein standards: ovalbumin (molecular weight 44 kDa, Stokes radius 3.1 nm), conalbumin (75 kDa, 3.6 nm), aldolase (158 kDa, 4.8 nm) and ferritin (440 kDa, 6.1 nm). To access lower wavelengths in CD, Atf1p was diluted to 0.2 mg mL<sup>−1</sup> to give buffer conditions of 10 m<sc>m</sc> sodium phosphate, pH 7.4, 135 m<sc>m</sc> NaF, 15 m<sc>m</sc> NaCl and 5% glycerol. Protein concentration was determined from the absorbance at 280 nm as described above. A 1 mm pathlength cell was freshly cleaned with 2% Hellmanex and washed extensively before loading with 200 µL of Atf1p. Scan parameters on a Jasco J‐1500 instrument were 25°C, 100 nm min<sup>−1</sup>, 1 nm bandwidth, 2 s integration, eight accumulations. The DICHROWEB suite for CD analysis was accessed at <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://dichroweb.cryst.bbk.ac.uk">http://dichroweb.cryst.bbk.ac.uk</ext-link>.</p></sec><sec id="yea3229-sec-0007"><title>Biochemical acyltransferase assay</title><p>Acyltransferase activity was determined using a coupled assay as described previously (Dunn <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0009" ref-type="ref">2013</xref>; Knight <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0023" ref-type="ref">2014</xref>), except that the <italic toggle="yes">α</italic>‐ketoglutarate dehydrogenase complex was purified by D. Denton (McCormack and Denton, <xref rid="yea3229-bib-0037" ref-type="ref">1979</xref>) and was used at 0.01 U per reaction. Atf1p was used at 0.5 µ<sc>m</sc> in 400 µL reaction volume at 25°C . The initial (linear) rates of enzyme progress curves under different substrate conditions were determined by linear regression. These rates were fit to a hyperbolic Michaelis–Menten curve by non‐linear regression with GraphPad Prism. Thin‐layer chromatography was performed in a mobile phase of 9:1:0.1 dichloromethane–methanol–formic acid (<italic toggle="yes">v</italic>/v) after spotting 1 µL of each reaction on a silica gel F<sub>254</sub> plate (Merck Millipore). The plate was developed with iodine.</p></sec><sec id="yea3229-sec-0008"><title>Thioesterase assay</title><p>Purified recombinant Atf1p was incubated at 25°C with 25 µ<sc>m</sc>
+<italic toggle="yes">p</italic>‐nitrophenylthioacetate or <italic toggle="yes">p‐</italic>nitrophenylacetate in 50 m<sc>m</sc> sodium phosphate buffer, pH 7.4, 150 m<sc>m</sc> NaCl. The concentration of <italic toggle="yes">p</italic>‐nitrophenol generated by thioesterase activity was determined by absorbance at 400 nm relative to a standard curve.</p></sec><sec id="yea3229-sec-0009"><title>Gas chromatography–mass spectrometry</title><p>Volatile products of the enzymatic acyltransferase reaction were analysed by solid phase microextraction (SPME) gas chromatography–mass spectrometry (GC–MS). The extraction procedure, instrument parameters and data analysis were as described previously (Plutowska and Wardencki, <xref rid="yea3229-bib-0046" ref-type="ref">2008</xref>; Knight <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0023" ref-type="ref">2014</xref>) except that the MS scanning was carried out in the range <italic toggle="yes">m</italic>/<italic toggle="yes">z</italic> 30–550. Typical reaction mixtures were 0.2 m<sc>m</sc> acyl‐CoA, 2.5% alcohol (at least 400‐fold molar excess) and 2–4 µ<sc>m</sc> Atf1p in 50 m<sc>m</sc> sodium phosphate buffer, pH 7.4. For the most volatile esters (ethyl acetate, ethyl butyrate and isobutyl acetate) a lower‐temperature programme was used in which samples were heated from 50 to 70°C at 5°C min<sup>−1</sup> before being ultimately heated to 240°C for injection, with MS scanning in the range <italic toggle="yes">m</italic>/<italic toggle="yes">z</italic> 5–300. In all cases the molecular ions are minor peaks or are not observed, and products are instead identified based upon characteristic fragmentation patterns (Christie, <xref rid="yea3229-bib-0007" ref-type="ref">2014</xref>; Knight <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0023" ref-type="ref">2014</xref>; Sharkey <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0051" ref-type="ref">1959</xref>).</p></sec></sec><sec id="yea3229-sec-0010"><title>Results and discussion</title><sec id="yea3229-sec-0011"><title>Protein expression and purification</title><p>Atf1p and Atf2p were cloned into a commercial expression vector (pYES2/CT) to enable the expression of these recombinant proteins after galactose induction. Each of these constructs was designed to include two additional components at the protein carboxyl terminus. The first of these was an artificial V5 epitope, to allow the detection of overexpressed protein by western blotting. The second component was a 10‐residue polyhistidine tag (His<sub>10</sub>) to allow protein purification by immobilized metal affinity chromatography. For convenience we refer here to the recombinant Atfp–V5–His<sub>10</sub> constructs simply as Atf1p or Atf2p. The full sequence of each of these expression constructs is shown in Figure <xref rid="yea3229-supitem-0001" ref-type="supplementary-material">S1</xref> in the Supporting Information.</p><p>We found that the recombinant Atf1p could be successfully expressed by <styled-content style="fixed-case"><styled-content style="italic-in-any-context">S. cerevisiae</styled-content></styled-content> (Figure <xref rid="yea3229-fig-0001" ref-type="fig">1</xref>). In contrast, recombinant Atf2p was not overexpressed for unknown reasons. Atf2p is already known to be overexpressed with difficulty in other recombinant systems (Zhu <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0069" ref-type="ref">2015</xref>). Given the apparent challenges associated with Atf2p, we thus focus here on characterizing Atf1p. We used ultracentrifugation to fractionate the recombinant cell and used western blotting to show that, as expected, the expressed Atf1p was found to localize to the sedimenting membrane fraction. We treated these membranes with either of the detergents Thesit or DDM to form soluble protein–detergent–lipid complexes. The solublilized membranes were applied to an Ni<sup>2+</sup> affinity resin and recombinant Atf1p was purified to homogeneity in a single step (Figure <xref rid="yea3229-fig-0001" ref-type="fig">1</xref>). Western blotting was used to demonstrate successful solubilization and column binding, with soluble Atf1p (Figure <xref rid="yea3229-fig-0001" ref-type="fig">1</xref>, <italic toggle="yes">Soluble membranes</italic>) being depleted from the column flow‐through (Figure <xref rid="yea3229-fig-0001" ref-type="fig">1</xref>, <italic toggle="yes">Unbound</italic>) and retained during column washing. After elution, the purified recombinant Atf1p migrated as a single band on an SDS‐PAGE gel at an apparent molecular weight close to the calculated theoretical weight of 65 kDa. Some minor bands were observed at lower molecular weight. These were also detected by western blotting and so presumably represent minor species of Atf1p with unusual migration, perhaps caused by anomalous SDS binding. The major band at 65 kDa was excised and confirmed to be recombinant Atf1p by mass spectrometry (Figure <xref rid="yea3229-supitem-0001" ref-type="supplementary-material">S2</xref> in the Supporting Information). Typical yields from this purification were 1 mg of Atf1 per litre of recombinant yeast culture.</p><fig fig-type="Figure" xml:lang="en" id="yea3229-fig-0001" orientation="portrait" position="float"><label>Figure 1</label><caption><p>Expression of Atf1p and purification after solubilization with the detergent Thesit. Top panel, SDS‐PAGE gel of cell fractions and column purification fractions as shown, stained with Coomassie Brilliant Blue. Bottom panel, western blot (IB) of the same samples with anti‐V5‐HRP (<italic toggle="yes">α</italic>‐V5) confirming both the membrane localization of recombinant Atf1p and the success of detergent solubilization and purification. The protein loadings used for Coomassie staining and western blotting are shown</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="nlm-graphic-1" position="float" orientation="portrait" xlink:href="YEA-34-239-g001.jpg"/></fig></sec><sec id="yea3229-sec-0012"><title>Characterization of Atf1p</title><p>The oligomeric state of Atf1p was characterized by Size exclusion chromatography (SEC) and the secondary structure and thermal stability by circular dichroism (CD). The results are shown in Figure <xref rid="yea3229-fig-0002" ref-type="fig">2</xref>. SEC chromatograms were generally heterogenous, suggesting non‐specific protein aggregation (Figure <xref rid="yea3229-fig-0002" ref-type="fig">2</xref>a). This aggregation was somewhat reduced by maintaining Thesit within the SEC buffer, which resulted in a relatively smaller peak in the void volume and a relatively larger peak at an elution volume corresponding to an apparent molecular weight of 140 kDa (Stokes radius of 4.6 nm). This peak is consistent with a protein–detergent complex comprising an Atf1p monomer of 65 kDa associated with the Thesit micelle, which is approximately 83 kDa (Strop and Brunger, <xref rid="yea3229-bib-0052" ref-type="ref">2005</xref>). DDM made only a modest difference to the chromatogram vs. no detergent, suggesting that this detergent does not prevent protein aggregation.</p><fig fig-type="Figure" xml:lang="en" id="yea3229-fig-0002" orientation="portrait" position="float"><label>Figure 2</label><caption><p>Characterization of purified Atf1p. (a) Size‐exclusion chromatography shows a tendency for Atf1p to aggregate with a significant peak in the void volume (Vo) corresponding to an apparent molecular weight of &gt;600 kDa. This is somewhat alleviated by the detergent Thesit. (b) CD of Atf1p in low detergent NaF buffer, with the spectrum characteristic of mixed <italic toggle="yes">α</italic>/<italic toggle="yes">β</italic> structure. The high‐tension voltage (HT) signal is shown underneath, with the quality threshold of 700 V indicated by a horizontal line. (c) Qualitative CD of Atf1p in purification buffers, and comparison with mutant H191A. Secondary structure is apparently lost at detergent concentrations above the critical micelle concentration. Data are truncated at the lowest wavelength for which HT &lt;700 V. (c) Thermal stability of wild‐type Atf1p determined by CD melt</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="nlm-graphic-3" position="float" orientation="portrait" xlink:href="YEA-34-239-g002.jpg"/></fig><p>The secondary structure of Atf1p was predicted from the primary sequence using the PSIPRED web server (Jones, <xref rid="yea3229-bib-0019" ref-type="ref">1999</xref>; Buchan <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0005" ref-type="ref">2013</xref>). The results, shown in Figure <xref rid="yea3229-supitem-0001" ref-type="supplementary-material">S3</xref> in the Supporting Information, predict that Atf1p will adopt a mixed α/β structure. This is similar to the secondary structure content of other <italic toggle="yes">O</italic>‐acetyltransferases (Leslie <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0027" ref-type="ref">1988</xref>; Cai <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0006" ref-type="ref">2004</xref>; Govindasamy <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0016" ref-type="ref">2004</xref>), including the BAHD superfamily to which plant AATs belong (Ma <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0034" ref-type="ref">2005</xref>; Walker <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0064" ref-type="ref">2013</xref>; Unno <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0058" ref-type="ref">2007</xref>). It is informative to directly compare the secondary structure prediction of Atf1p with a similar analysis of an AAT from papaya, VpAAT1, because in the latter case the PSIPRED prediction can be benchmarked against the secondary structure observed in a homology model (Protein Model Database ID: PM0079098; Morales‐Quintana <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0041" ref-type="ref">2011</xref>)). For VpAAT1 the homology model and the structure prediction are in reasonably good agreement. Comparing VpAAT1 and Atf1p shows that the number, order and sequence position of predicted secondary structure elements are broadly similar. The major difference between the two proteins is the presence of an additional amphipathic helix predicted at the <italic toggle="yes">N</italic>‐terminal of Atf1p. This helix is known to play a role in localizing Atf1p to the ER and lipid droplet (Lin and Wheeldon, <xref rid="yea3229-bib-0031" ref-type="ref">2014</xref>) and so may be a novel feature of Atf1p compared with the plant AATs.</p><p>The secondary structure of Atf1p was determined experimentally by CD in two independent experiments. In the first of these, data for wild‐type Atf1 were recorded in NaF buffer to obtain higher‐quality CD spectra that extend to lower wavelengths (Kelly <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0021" ref-type="ref">2005</xref>). In the second set of experiments, data were recorded in the same buffer as used for functional assays, which was not optimized for CD measurements. Nonetheless, these experiments allowed for direct qualitative comparison between wild‐type Atf1p and mutant H191A, as well as comparisons with the same proteins at high detergent concentrations. In all cases a photomultiplier high‐tension voltage (HT) signal of &lt;700 V was taken as a quality threshold (Kelly <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0021" ref-type="ref">2005</xref>).</p><p>The CD spectrum of wild‐type Atf1p diluted into detergent‐free buffer was as expected for a protein with mixed α/β secondary structure, with major deflections at 222 and 208 nm (Figure <xref rid="yea3229-fig-0002" ref-type="fig">2</xref>b). We analysed this data using the tools implemented at the DICHROWEB server (Whitmore and Wallace, <xref rid="yea3229-bib-0065" ref-type="ref">2004</xref>, <xref rid="yea3229-bib-0066" ref-type="ref">2008</xref>; Lobley <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0033" ref-type="ref">2002</xref>). The best results with lowest RMSD (0.095) were obtained with CONTIN‐LL (van Stokkum <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0060" ref-type="ref">1990</xref>) using the SMP180 dataset (Abdul‐Gader <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0001" ref-type="ref">2011</xref>), although qualitatively similar results were obtained with other analysis methods and datasets. This analysis suggested that the relative proportion of different secondary structure elements in Atf1p was 0.23 α‐helix, 0.25 β‐strand, 0.12 Turn and 0.40 Unordered. Accurately deconvoluting the composite circular dichroic spectra of mixed α/β structures is known to be challenging (Whitmore and Wallace, <xref rid="yea3229-bib-0066" ref-type="ref">2008</xref>). However, the experimental results were in reasonable agreement with the secondary structure prediction (Figure <xref rid="yea3229-supitem-0001" ref-type="supplementary-material">S3</xref> in the Supporting Information), which suggested that, of the 558 residues in recombinant Atf1p, 159 (0.28) will be in α‐helix and 76 (0.14) will be in β‐strand.</p><p>Figure <xref rid="yea3229-fig-0002" ref-type="fig">2</xref>c shows qualitative CD data suggesting that the secondary structure of Atf1p was sensitive to the presence of detergent, with a substantial loss of the 208 nm signal in 0.02% Thesit and 0.05% DDM. This result is consistent with previous suggestions that DDM can inactivate Atf1p (Malcorps and Dufour, <xref rid="yea3229-bib-0035" ref-type="ref">1992</xref>). Figure <xref rid="yea3229-fig-0002" ref-type="fig">2</xref>(c) also shows that introducing the active‐site mutation H191A (see below) did not perturb the gross protein secondary structure. This is consistent with prior results showing that introducing the same mutant to a homology model did not perturb the structure of VpAAT1 <italic toggle="yes">in silico</italic> (Morales‐Quintana <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0043" ref-type="ref">2013</xref>). Recombinant Atf1p was reasonably stable to increases in temperature up to 40°C with a substantial loss in secondary structure thereafter (Figure <xref rid="yea3229-fig-0002" ref-type="fig">2</xref>d).</p><p>It thus appears that, while including Thesit in working buffers reduces protein aggregation (Figure <xref rid="yea3229-fig-0002" ref-type="fig">2</xref>a), detergents at concentrations above the critical micelle concentration (CMC) also influence the secondary structure of Atf1p (Figure <xref rid="yea3229-fig-0002" ref-type="fig">2</xref>c). Because of this, in all of the functional studies described below we dilute the purified protein to work at detergent concentrations below the CMC.</p></sec><sec id="yea3229-sec-0013"><title>Acetate ester production by Atf1p</title><p>To study the alcohol acetyltransferase activity of Atf1p, we systematically screened this enzyme against a panel of alcohol and acyl‐CoA cosubstrates and detected volatile ester products with GC–MS (Figure <xref rid="yea3229-fig-0003" ref-type="fig">3</xref> and <xref rid="yea3229-supitem-0001" ref-type="supplementary-material">S4–S6</xref> in the Supporting Information). We found that Atf1p could use acetyl‐CoA to synthesize acetate esters from all of the alcohols tested, producing ethyl acetate, isoamyl acetate, isobutyl acetate, butyl acetate, hexyl acetate, heptyl acetate and octyl acetate. However, we could not detect any volatile products in reactions in which Atf1p was tested against other acyl‐CoAs (C3, C4, C5, C6, C8, C10, C12). Thus we confirm previous observations that the alcohol acyltransferase activity of Atf1p is promiscuous with regard to alcohol but relatively specific for acetyl‐CoA (Verstrepen et al., <xref rid="yea3229-bib-0061" ref-type="ref">2003a</xref>; Fujii <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0013" ref-type="ref">1996</xref>; Lilly <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0029" ref-type="ref">2000</xref>, Lilly <italic toggle="yes">et al</italic>., <xref rid="yea3229-bib-0030" ref-type="ref">2006</xref>; Yoshioka and Hashimoto, <xref rid="yea3229-bib-0068" ref-type="ref">1981</xref>; Rodriguez <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0048" ref-type="ref">2014</xref>).</p><fig fig-type="Figure" xml:lang="en" id="yea3229-fig-0003" orientation="portrait" position="float"><label>Figure 3</label><caption><p>Production of a volatile ester by Atf1p. (a) Incubating purified recombinant Atf1p, isoamyl alcohol and acetyl‐CoA generates a GC peak at 5.1 min (boxed) that is confirmed as isoamyl acetate by coupled MS (inset). As expected, the molecular ion, which would have <italic toggle="yes">m</italic>/<italic toggle="yes">z</italic> = 130, is not observed. Instead, the characteristic fragmentation peaks are: <italic toggle="yes">m</italic>/<italic toggle="yes">z</italic> = 43, CH<sub>3</sub>C=O<sup>+</sup>, acetyl cation; <italic toggle="yes">m</italic>/<italic toggle="yes">z</italic> = 87, C<sub>2</sub>H<sub>4</sub>OC(=O)CH<sub>3</sub>
+<sup>+</sup>, loss of alkyl free radical from molecular ion; <italic toggle="yes">m</italic>/<italic toggle="yes">z</italic> = 70, [(CH<sub>3</sub>)<sub>2</sub>CHCH=CH<sub>2</sub>]<sup>•+</sup>, elimination of neutral acetic acid from molecular ion; <italic toggle="yes">m</italic>/<italic toggle="yes">z</italic> = 55, CH<sub>3</sub>C(=CH<sub>2</sub>)CH<sub>2</sub>
+<sup>+</sup>, cleavage of the preceding alkyl radical cation; the minor unlabelled peak at <italic toggle="yes">m</italic>/<italic toggle="yes">z</italic> = 61 is protonated acetic acid from the ‘McLafferty +1’ or ‘2H’ rearrangement (Sharkey <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0051" ref-type="ref">1959</xref>; McGoran <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0038" ref-type="ref">1996</xref>; McLafferty and Tureček, <xref rid="yea3229-bib-0039" ref-type="ref">1993</xref>). (b–d) The isoamyl acetate product is not formed spontaneously in controls lacking one of either enzyme (−Atf1p), acetyl‐CoA (−acetyl‐CoA) or alcohol (−isoamyl alcohol)</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="nlm-graphic-5" position="float" orientation="portrait" xlink:href="YEA-34-239-g003.jpg"/></fig></sec><sec id="yea3229-sec-0014"><title>Biochemical assays of Atf1p</title><p>We next measured the enzymatic activity of recombinant Atf1p using a coupled assay (Dunn <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0009" ref-type="ref">2013</xref>). The principle of the assay is that the turnover of acyl‐CoA by Atf1p generates free CoA, which in turn is a substrate for α‐ketoglutarate dehydrogenase complex (αKGDH). The activity of the coupled αKGDH reduces NAD<sup>+</sup> to NADH and so generates an absorption signal at 340 nm. This assay thus measures CoA release, rather than ethyl ester synthesis. This is shown in Scheme <xref rid="yea3229-fig-0005" ref-type="fig">1</xref>.</p><fig fig-type="Scheme" xml:lang="en" id="yea3229-fig-0005" orientation="portrait" position="float"><label>Scheme 1</label><caption><p>Atf1p alcohol acetyltransferase reaction and the coupled system (boxed) used to study enzyme kinetics. <italic toggle="yes">α</italic>KGDH, <italic toggle="yes">α</italic>‐Ketoglutarate dehydrogenase complex</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="nlm-graphic-7" position="float" orientation="portrait" xlink:href="YEA-34-239-g005.jpg"/></fig><p>We first recorded the activity of Atf1p in the presence of both acetyl‐CoA and alcohol substrates as well as in controls where one or other of the substrates was omitted. Surprisingly, we found that the activity of Atf1p was virtually identical regardless of the presence or absence of an alcohol cosubstrate (Figure <xref rid="yea3229-fig-0004" ref-type="fig">4</xref>a). It thus appears that Atf1p can efficiently hydrolyse acetyl‐CoA and we confirmed the formation of hydrolysis products by thin‐layer chromatography (Figure <xref rid="yea3229-supitem-0001" ref-type="supplementary-material">S7</xref> in the Supporting Information). We then tested the activity of Atf1p against acyl‐CoA substrates of up to C14 chain length and found that, with the exception of C14, enzyme kinetics from these assays could be successfully fit to the Michaelis–Menten equation (Figure <xref rid="yea3229-fig-0004" ref-type="fig">4</xref>b). These results generally agree with the conclusions of Lin and colleagues, who recently also reported a broad substrate spectrum for Atf1p in recombinant cell lysates (Lin <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0032" ref-type="ref">2016</xref>). Although Atf1p could hydrolyse all of the acyl‐CoA substrates tested, we observed a clear preference (highest <italic toggle="yes">k</italic>
+<sub>cat</sub>/<italic toggle="yes">K</italic>
+<sub>M</sub> ) for C8 chain lengths (Figure <xref rid="yea3229-fig-0004" ref-type="fig">4</xref>c). This was largely the result of changes in <italic toggle="yes">K</italic>
+<sub>M</sub>, which decreased with increasing chain length up to C8 (octanoyl) and then began to increase again at higher chain lengths (Table <xref rid="yea3229-supitem-0001" ref-type="supplementary-material">S1</xref> in the Supporting Information). For example, <italic toggle="yes">K</italic>
+<sub>M</sub> was 61 ± 9 μ<sc>m</sc> for acetyl‐CoA, 25 ± 1 μ<sc>m</sc> for butyryl‐CoA, 12 ± 3 μ<sc>m</sc> for hexanoyl‐CoA and 3 ± 1 μ<sc>m</sc> for octanoyl‐CoA. In contrast <italic toggle="yes">k</italic>
+<sub>cat</sub> was relatively similar for all of the substrates tested, being in the range 0.2–1 s<sup>−1</sup> with no obvious trend. These results are similar to those that we previously obtained with the <styled-content style="fixed-case"><styled-content style="italic-in-any-context">S. cerevisiae</styled-content></styled-content> alcohol acyltransferase Eht1p. This enzyme synthesized medium‐chain‐length fatty acid ethyl esters but was also an effective acyl‐CoA hydrolase (Knight <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0023" ref-type="ref">2014</xref>). The major differences between the enzymes are that Eht1p had a narrower substrate range and an even clearer preference for octanoyl‐CoA. Eht1p was also more efficient, with <italic toggle="yes">k</italic>
+<sub>cat</sub>/<italic toggle="yes">K</italic>
+<sub>M</sub> for Eht1p and Atf1p against octanoyl‐CoA being 15 × 10<sup>4</sup> and 8 × 10<sup>4</sup> <sc>m</sc>
+<sup>−1</sup> s<sup>−1</sup>, respectively.</p><fig fig-type="Figure" xml:lang="en" id="yea3229-fig-0004" orientation="portrait" position="float"><label>Figure 4</label><caption><p>Biochemical assays of Atf1p. (a) The activity of Atf1p against acetyl‐CoA in a coupled assay does not require the alcohol cosubstrate. (b) Example of the initial (linear) rates from Atf1p assays fit to the Michaelis–Menten equation (solid line). (c) Atf1p is active against a range of acyl‐CoAs, with greatest catalytic efficiency toward C8 (octanoyl) substrates. Mutating the conserved active site residue H191 decreases activity overall and (d) significantly influences activity against C12 substrates, where <italic toggle="yes">K</italic>
+<sub>M</sub> is increased 20‐fold vs. wild‐type. (e) Apparent product inhibition in wild‐type Atf1p at C14 chain lengths. (f) Atf1p is active as a thioesterase but is not a general esterase. Data are mean ± SD (<italic toggle="yes">n</italic> = 3)</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="nlm-graphic-9" position="float" orientation="portrait" xlink:href="YEA-34-239-g004.jpg"/></fig><p>Atf1p contains the conserved HXXXD(G) active site motif common to CoA‐dependent <italic toggle="yes">O‐</italic>acyltransferases generally and to the plant AATs within the BAHD superfamily in particular (D'Auria, <xref rid="yea3229-bib-0008" ref-type="ref">2006</xref>). This is in contrast to Eht1p, which has a classical Ser‐His‐Asp catalytic triad (Saerens <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0049" ref-type="ref">2006</xref>; Knight <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0023" ref-type="ref">2014</xref>). To test the importance of the HXXXDG motif in Atf1p protein structure and function, we introduced the independent mutations H191A and D195N. The mutation D195N was apparently highly deleterious to Atf1p and this mutant could not be recombinantly expressed. In contrast, mutant H191A was expressed at levels only slightly below those of wild‐type protein and could be purified from cell membranes using the same methods. Values of <italic toggle="yes">k</italic>
+<sub>cat</sub>/<italic toggle="yes">K</italic>
+<sub>M</sub> for H191A were about half that of the wild‐type at most of the acyl chain lengths tested (Figure <xref rid="yea3229-fig-0004" ref-type="fig">4</xref>c and Table <xref rid="yea3229-supitem-0001" ref-type="supplementary-material">S1</xref> in the Supporting Information). This was caused by a reduction in <italic toggle="yes">k</italic>
+<sub>cat</sub>, with <italic toggle="yes">K</italic>
+<sub>M</sub> being reasonably similar between the mutant and wild‐type proteins between C2 and C10. However, a marked difference was observed for the C12 substrate. Although <italic toggle="yes">k</italic>
+<sub>cat</sub> was half that of wild‐type, <italic toggle="yes">K</italic>
+<sub>M</sub> for H191A was increased to 108 ± 18 μ<sc>m</sc> vs. 6 ± 2 μ<sc>m</sc> for wild‐type (Figure <xref rid="yea3229-fig-0004" ref-type="fig">4</xref>d). This observed increase in <italic toggle="yes">K</italic>
+<sub>M</sub> is a hallmark of competitive inhibition, and probably arises from product inhibition. This effect was even more pronounced for the C14 acyl‐CoA, with both wild‐type Atf1p and H191A showing a rapid decrease in the catalytic rate at higher substrate concentrations leading to no detectable activity (Figure <xref rid="yea3229-fig-0004" ref-type="fig">4</xref>e). We note that the high concentrations of substrate required to observe this effect <italic toggle="yes">in vitro</italic> are unlikely to be physiological (Fægerman and Knudsen, <xref rid="yea3229-bib-0012" ref-type="ref">1997</xref>).</p><p>Our data suggest that, in aqueous buffers <italic toggle="yes">in vitro</italic>, Atf1p is able to efficiently hydrolyse the acyl‐CoA thioester bond. To confirm this thioesterase activity of Atf1p we performed enzyme assays with the generic thioesterase substrate <italic toggle="yes">p</italic>‐nitrophenylthioacetate (<italic toggle="yes">p</italic>‐NPTA). We found that Atf1p was indeed active in cleaving this thioester (Figure <xref rid="yea3229-fig-0004" ref-type="fig">4</xref>f), albeit with specific activity reduced ~40‐fold vs. authentic acyl‐CoA substrates. Atf1p was not active against the equivalent hydrolase substrate <italic toggle="yes">p</italic>‐nitrophenylacetate, demonstrating the selectivity of Atf1p towards thioesters.</p></sec></sec><sec id="yea3229-sec-0015"><title>Discussion</title><p>Atf1p belongs to a large and functionally diverse group of enzymes that act as CoA‐dependent <italic toggle="yes">O</italic>‐acyltransferases. As a subset of this broader grouping, the AATs (EC 2.3.1.84) are found in fungi and plants with the plant enzymes being classified as members of the BAHD superfamily (D'Auria, <xref rid="yea3229-bib-0008" ref-type="ref">2006</xref>). Classical examples of the <italic toggle="yes">O</italic>‐acyltransferases include chloramphenicol acetyltransferase (Lewendon <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0028" ref-type="ref">1994</xref>), choline acetyltransferase (Cai <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0006" ref-type="ref">2004</xref>) and carnitine acetyltransferase (Wu <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0067" ref-type="ref">2003</xref>). One major conserved sequence feature across the <italic toggle="yes">O</italic>‐acyltransferases, which otherwise can have rather low sequence homology, is the active site HXXXD(G) motif where H and D are absolutely conserved. This conserved motif is present in the plant and fungal AATs, being HXXXDG in Atf1p. Otherwise, Atf1p lacks the BAHD superfamily signature motif DFGWG that is found in plant AATs (D'Auria, <xref rid="yea3229-bib-0008" ref-type="ref">2006</xref>). Despite the disparate range of reactions that are catalysed by the <italic toggle="yes">O</italic>‐acyltransferases, structural studies suggest that these enzymes adopt a common architecture that positions the HXXXD(G) active site residues at the interface of two connected, structurally related, domains. Although within this overall fold there are differences in the number and the arrangement of secondary structure elements, the domains generally feature a central β‐sheet region surrounded by α‐helices. Molecular modeling has strongly suggested that plant AATs share this fold (Morales‐Quintana <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0041" ref-type="ref">2011</xref>, <xref rid="yea3229-bib-0042" ref-type="ref">2012</xref>, <xref rid="yea3229-bib-0043" ref-type="ref">2013</xref>; Navarro‐Retamal <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0044" ref-type="ref">2016</xref>; Galaz <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0014" ref-type="ref">2013</xref>). Substrate access to the buried active site from either face of the enzyme is provided via two linked solvent channels that extend to the protein surface, and in many cases it appears that each of the tunnels is dedicated to one of the individual cosubstrates (Cai <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0006" ref-type="ref">2004</xref>). We anticipate that Atf1p will adopt a similar fold, which is supported by the data presented here (Figure <xref rid="yea3229-fig-0002" ref-type="fig">2</xref> and Figure <xref rid="yea3229-supitem-0001" ref-type="supplementary-material">S3</xref> in the Supporting Information). We note that this overall fold is not expected to be disrupted by active site mutation H191A (Morales‐Quintana <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0043" ref-type="ref">2013</xref>) and this is consistent with the experimental data in Figure <xref rid="yea3229-fig-0002" ref-type="fig">2</xref>(c).</p><p>Modelling and experiments with plant AATs have provided support for a non‐covalent ternary complex mechanism similar to that found in chloramphenicol acetyltransferase (Morales‐Quintana <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0043" ref-type="ref">2013</xref>; Navarro‐Retamal <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0044" ref-type="ref">2016</xref>; Galaz <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0014" ref-type="ref">2013</xref>). This posits that the active‐site histidine acts as a general base by forming a hydrogen bond between the imidazole NE2 and the alcohol hydroxyl. This facilitates nucleophilic attack by the deprotonated hydroxyl at the carbonyl of the acyl‐CoA thioester (Kleanthous and Shaw, <xref rid="yea3229-bib-0022" ref-type="ref">1984</xref>; Lewendon <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0028" ref-type="ref">1994</xref>). It follows from this model that the active site histidine is expected to be essential for catalysis by the AATs, and indeed this is confirmed by experimental and computational studies of the plant enzymes (Morales‐Quintana <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0043" ref-type="ref">2013</xref>; Navarro‐Retamal <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0044" ref-type="ref">2016</xref>; Galaz <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0014" ref-type="ref">2013</xref>). These models also suggest that the active site aspartic acid is not directly involved in catalysis and does not interact with the histidine in a catalytic dyad, but rather makes other contacts that maintain the structure of the active site (Morales‐Quintana <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0043" ref-type="ref">2013</xref>). This important structural role may explain why Atf1p mutant D195N could not be expressed.</p><p>In this context the data in Figure <xref rid="yea3229-fig-0004" ref-type="fig">4</xref> are unexpected, since they show that mutating the supposedly essential active site residue H191 in Atf1p has only a modest effect in reducing <italic toggle="yes">k</italic>
+<sub>cat</sub> by half (Figure <xref rid="yea3229-fig-0004" ref-type="fig">4</xref>c). This suggests that the conserved active‐site histidine is not absolutely required for substrate hydrolysis; we did not assess ester production by H191A, and it may be that the alcohol acyltransferase reaction is abolished in this mutant. The H191A mutation leaves <italic toggle="yes">K</italic>
+<sub>M</sub> essentially unchanged, and this was anticipated since results with other acyltransferases suggest that the catalytic histidine can play only a minor role in determining substrate binding affinity (Lewendon <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0028" ref-type="ref">1994</xref>; Suzuki <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0054" ref-type="ref">2003</xref>; Niu <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0045" ref-type="ref">1990</xref>; Hsiao <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0018" ref-type="ref">2006</xref>). The exception to this general trend is at C14 chain lengths, where the <italic toggle="yes">K</italic>
+<sub>M</sub> of H191A is ~20 times larger than that of wild‐type protein. We speculate that H191A may be more sensitive to the onset of the product inhibition that is observed with longer acyl chains (Figure <xref rid="yea3229-fig-0004" ref-type="fig">4</xref>e).</p><p>There are a very limited number of examples in which an equivalent mutation showed similar effects to that seen here for H191A in Atf1p. Mutating the catalytic histidine in dihydrolipoamide acyltransferase (E2p) from yeast pyruvate dehydrogenase (Niu <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0045" ref-type="ref">1990</xref>) had only a marginal effect on <italic toggle="yes">k</italic>
+<sub>cat</sub> and no effect on <italic toggle="yes">K</italic>
+<sub>M</sub>; this stands in contrast to the clear importance of the catalytic His in other E2p proteins (Hendle <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0017" ref-type="ref">1995</xref>). Another example is found in VibH, a non‐ribosomal peptide synthetase condensation domain that uses the HXXXD motif to catalyse amide bond formation through a mechanism analogous to acyltransfer. In this case, mutating the catalytic histidine reduced <italic toggle="yes">k</italic>
+<sub>cat</sub> by half but did not influence <italic toggle="yes">K</italic>
+<sub>M</sub> for one substrate and slightly increased it for the other (Keating <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0020" ref-type="ref">2002</xref>). Clearly, further insight into how H191 contributes to catalysis by Atf1p could be obtained through structural biology and we are now actively pursuing this.</p><p>We show here that, although Atf1p can only use acetyl‐CoA as a donor for acyltransfer, this enzyme can effectively hydrolyse various acyl‐CoA substrates <italic toggle="yes">in vitro</italic> (Figure <xref rid="yea3229-fig-0004" ref-type="fig">4</xref>). It is well established that acyltransferases can be versatile, particularly with regard to the acceptor substrate (Eudes <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0011" ref-type="ref">2016</xref>; Landmann <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0025" ref-type="ref">2011</xref>; D'Auria, <xref rid="yea3229-bib-0008" ref-type="ref">2006</xref>). Medium‐chain acyl‐CoAs can be substrates for some plant AATs and, as observed here, the <italic toggle="yes">K</italic>
+<sub>M</sub> for these substrates decreases as the acyl chain length increases (Balbontín <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0003" ref-type="ref">2010</xref>; Morales‐Quintana <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0043" ref-type="ref">2013</xref>). The unexpected hydrolase activity of Atf1p may have previously been undetected since it does not produce a volatile product and so is not observed by GC–MS experiments on cell cultures. If this activity is relevant <italic toggle="yes">in vivo</italic>, we speculate that it may help to modulate the levels of medium chain length acyl‐CoAs that are released from the stalled fatty acid synthase complex (FAS) in yeast. The products of the yeast FAS are long‐chain fatty acyl‐CoAs, primarily saturated C16 and C18. These have myriad physiological roles (Fægerman and Knudsen, <xref rid="yea3229-bib-0012" ref-type="ref">1997</xref>). In particular, these fatty acyl‐CoAs need to be desaturated to C16:1 and C18:1 for lipid synthesis. During fermentation, the reduced activity of the oxygen‐dependent Δ<sup>9</sup>‐fatty acyl‐CoA desaturase Ole1p causes the accumulation of saturated acyl‐CoAs in the cytosol. These bind to, and inhibit, acetyl‐CoA carboxylase and so prevent the formation of malonyl‐CoA, which is the primary substrate of FAS (Sumper, <xref rid="yea3229-bib-0053" ref-type="ref">1974</xref>). In the absence of malonyl‐CoA, FAS is arrested, causing the release of partially elongated medium‐chain‐length fatty acyl‐CoAs to the cytosol (Sumper, <xref rid="yea3229-bib-0053" ref-type="ref">1974</xref>). It may be that a specific medium‐chain fatty acyl hydrolase activity, such as observed here for Atf1p, is advantageous in controlling the abundance of these medium‐chain‐length acyl‐CoAs. Such an activity would convert medium‐chain acyl‐CoAs to medium‐chain fatty acids that can be removed from the cell and would regenerate free cytosolic CoA (Mason and Dufour, <xref rid="yea3229-bib-0036" ref-type="ref">2000</xref>; Bardi <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0004" ref-type="ref">1999</xref>; Saerens <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0050" ref-type="ref">2010</xref>).</p><p>There have been recent efforts to use Atf1p as a component for synthetic biology applications. For example, Tashiro and colleagues used Atf1p as the final step in a metabolic pathway designed to produce the industrial solvent and food additive isobutyl acetate in <styled-content style="fixed-case"><styled-content style="italic-in-any-context">E. coli</styled-content></styled-content> (Tashiro <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0056" ref-type="ref">2015</xref>). Rodriguez and colleagues also used recombinant Atf1p to turn <styled-content style="fixed-case"><styled-content style="italic-in-any-context">E. coli</styled-content></styled-content> into a whole‐cell biocatalyst that can synthesize a range of industrially relevant volatile esters (Rodriguez <italic toggle="yes">et al.,</italic>
+<xref rid="yea3229-bib-0048" ref-type="ref">2014</xref>)<italic toggle="yes">.</italic> Clearly, acyl‐CoA hydrolysis would reduce ester production in such engineered cells. Our results here suggest that engineering Atf1p to favour alcohol acetyltransferase activity over hydrolysis could be an effective means of increasing ester yields in synthetic cell factories.</p><sec id="yea3229-sec-0016"><title>Funding and support</title><p>There are no competing financial interests. This study was supported by the European Research Council through Starting Grant no. 282101, under the European Union's Seventh Framework Programme, FP7/2007–2013, to P.C. R.S. is supported by EPSRC doctoral training grant EP/L016648/1. Data necessary to support the conclusions are included in the paper and supplement. V.D. is supported by BrisSynBio, a BBSRC/EPSRC Synthetic Biology Research Centre (BB/L01386X/1). The authors thank the UK Natural Environment Research Council for partial funding of the mass spectrometry facilities at Bristol (Contract no. R8/H10/63; <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://www.lmsf.co.uk">http://www.lmsf.co.uk</ext-link>).</p></sec></sec><sec sec-type="supplementary-material"><title>Supporting information</title><supplementary-material content-type="local-data" id="yea3229-supitem-0001" position="float" orientation="portrait"><caption><p>
+<bold>Supplementary Figure 1.</bold> DNA sequences of recombinant Atf1p and Atf2p</p><p>
+<bold>Supplementary Figure 2.</bold> Mass spectrometry of purified Atf1p</p><p>
+<bold>Supplementary Figure 3.</bold> PSIPRED prediction of the secondary structure of Atf1p</p><p>
+<bold>Supplementary Figure 4.</bold> GC–MS confirming acetate ester synthesis (lower MW volatiles)</p><p>
+<bold>Supplementary Figure 5.</bold> GC–MS confirming acetate ester synthesis (higher MW volatiles)</p><p>
+<bold>Supplementary Figure 6.</bold> GC–MS shows Atf1p is specific to acetyl‐CoA for ester synthesis</p><p>
+<bold>Supplementary Figure 7.</bold> Thin‐layer chromatography confirms acyl‐CoA hydrolysis by Atf1p</p><p>
+<bold>Supplementary Table 1.</bold> Enzyme kinetics</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="YEA-34-239-s001.docx" position="float" orientation="portrait"><caption><p>Click here for additional data file.</p></caption></media></supplementary-material></sec></body><back><ack id="yea3229-sec-0018"><title>Acknowledgements</title><p>We thank D. Denton for kindly providing <italic toggle="yes">α</italic>‐ketoglutarate dehydrogenase and P. Race for helpful discussions.</p></ack><ref-list id="yea3229-bibl-0001" content-type="cited-references"><title>References</title><ref id="yea3229-bib-0001"><mixed-citation publication-type="journal" id="yea3229-cit-0002">
+<string-name name-style="western">
+<surname>Abdul‐Gader</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Miles</surname>
+<given-names>AJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wallace</surname>
+<given-names>BA</given-names>
+</string-name>. <year>2011</year>
+<article-title>A reference dataset for the analyses of membrane protein secondary structures and transmembrane residues using circular dichroism spectroscopy</article-title>. <source>Bioinformatics</source>
+<volume>27</volume>: <fpage>1630</fpage>–<lpage>1636</lpage>.<pub-id pub-id-type="pmid">21505036</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1093/bioinformatics/btr234</pub-id></mixed-citation></ref><ref id="yea3229-bib-0002"><mixed-citation publication-type="journal" id="yea3229-cit-0003">
+<string-name name-style="western">
+<surname>Akita</surname>
+<given-names>O</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Suzuki</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Obata</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hara</surname>
+<given-names>S</given-names>
+</string-name>. <year>1990</year>
+<article-title>Purification and some properties of alcohol acetyltransferase from sake yeast</article-title>. <source>Agric Biol Chem</source>
+<volume>54</volume>: <fpage>1485</fpage>–<lpage>1490</lpage>.</mixed-citation></ref><ref id="yea3229-bib-0003"><mixed-citation publication-type="journal" id="yea3229-cit-0004">
+<string-name name-style="western">
+<surname>Balbontín</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gaete‐Eastman</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fuentes</surname>
+<given-names>L</given-names>
+</string-name>, <italic toggle="yes">et al.</italic>
+<year>2010</year>
+<article-title>VpAAT1, a gene encoding an alcohol acyltransferase, is involved in ester biosynthesis during ripening of mountain papaya fruit</article-title>. <source>J Agric Food Chem</source>
+<volume>58</volume>: <fpage>5114</fpage>–<lpage>5121</lpage>.<pub-id pub-id-type="pmid">20369803</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1021/jf904296c</pub-id></mixed-citation></ref><ref id="yea3229-bib-0004"><mixed-citation publication-type="journal" id="yea3229-cit-0005">
+<string-name name-style="western">
+<surname>Bardi</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cocito</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Marzona</surname>
+<given-names>M</given-names>
+</string-name>. <year>1999</year>
+<article-title>
+<styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content> cell fatty acid composition and release during fermentation without aeration and in absence of exogenous lipids</article-title>. <source>Int J Food Microbiol</source>
+<volume>47</volume>: <fpage>133</fpage>–<lpage>140</lpage>.<pub-id pub-id-type="pmid">10357281</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/s0168-1605(98)00203-7</pub-id></mixed-citation></ref><ref id="yea3229-bib-0005"><mixed-citation publication-type="journal" id="yea3229-cit-0006">
+<string-name name-style="western">
+<surname>Buchan</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Minneci</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nugent</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bryson</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jones</surname>
+<given-names>DT</given-names>
+</string-name>. <year>2013</year>
+<article-title>Scalable web services for the PSIPRED protein analysis workbench</article-title>. <source>Nucleic Acids Res</source>
+<volume>41</volume>: <fpage>W430</fpage>–<lpage>W438</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1093/nar/gkt381</pub-id><pub-id pub-id-type="pmcid">PMC3692098</pub-id><pub-id pub-id-type="pmid">23748958</pub-id></mixed-citation></ref><ref id="yea3229-bib-0006"><mixed-citation publication-type="journal" id="yea3229-cit-0007">
+<string-name name-style="western">
+<surname>Cai</surname>
+<given-names>Y</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cronin</surname>
+<given-names>CN</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Engel</surname>
+<given-names>AG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ohno</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hersh</surname>
+<given-names>LB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rodgers</surname>
+<given-names>DW</given-names>
+</string-name>. <year>2004</year>
+<article-title>Crystal structure of rat choline acetyltransferase</article-title>. <source>EMBO J</source>
+<volume>23</volume>: <fpage>2047</fpage>–<lpage>2058</lpage>.<pub-id pub-id-type="pmid">15131697</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/sj.emboj.7600221</pub-id><pub-id pub-id-type="pmcid">PMC424412</pub-id></mixed-citation></ref><ref id="yea3229-bib-0007"><mixed-citation publication-type="miscellaneous" id="yea3229-cit-0008">
+<string-name name-style="western">
+<surname>Christie</surname>
+<given-names>BW</given-names>
+</string-name>. <year>2014</year>
+<article-title>The AOCS Lipid Library</article-title>. Available from: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://lipidlibrary.aocs.org">http://lipidlibrary.aocs.org</ext-link>.</mixed-citation></ref><ref id="yea3229-bib-0008"><mixed-citation publication-type="journal" id="yea3229-cit-0009">
+<string-name name-style="western">
+<surname>D'Auria</surname>
+<given-names>JC</given-names>
+</string-name>. <year>2006</year>
+<article-title>Acyltransferases in plants: a good time to be BAHD</article-title>. <source>Curr Opin Plant Biol</source>
+<volume>9</volume>: <fpage>331</fpage>–<lpage>340</lpage>.<pub-id pub-id-type="pmid">16616872</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.pbi.2006.03.016</pub-id></mixed-citation></ref><ref id="yea3229-bib-0009"><mixed-citation publication-type="journal" id="yea3229-cit-0010">
+<string-name name-style="western">
+<surname>Dunn</surname>
+<given-names>BJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cane</surname>
+<given-names>DE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Khosla</surname>
+<given-names>C</given-names>
+</string-name>. <year>2013</year>
+<article-title>Mechanism and specificity of an acyltransferase domain from a modular polyketide synthase</article-title>. <source>Biochemistry</source>
+<volume>52</volume>: <fpage>1839</fpage>–<lpage>1841</lpage>.<pub-id pub-id-type="pmid">23452124</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1021/bi400185v</pub-id><pub-id pub-id-type="pmcid">PMC3612939</pub-id></mixed-citation></ref><ref id="yea3229-bib-0010"><mixed-citation publication-type="journal" id="yea3229-cit-0011">
+<string-name name-style="western">
+<surname>El Hadi</surname>
+<given-names>MAM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zhang</surname>
+<given-names>F‐J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wu</surname>
+<given-names>F‐F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zhou</surname>
+<given-names>C‐H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tao</surname>
+<given-names>J</given-names>
+</string-name>. <year>2013</year>
+<article-title>Advances in fruit aroma volatile research</article-title>. <source>Molecules</source>
+<volume>18</volume>: <fpage>8200</fpage>–<lpage>8229</lpage>.<pub-id pub-id-type="pmid">23852166</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/molecules18078200</pub-id><pub-id pub-id-type="pmcid">PMC6270112</pub-id></mixed-citation></ref><ref id="yea3229-bib-0011"><mixed-citation publication-type="journal" id="yea3229-cit-0012">
+<string-name name-style="western">
+<surname>Eudes</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pereira</surname>
+<given-names>JH</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yogiswara</surname>
+<given-names>S</given-names>
+</string-name>, <italic toggle="yes">et al.</italic>
+<year>2016</year>
+<article-title>Exploiting the substrate promiscuity of hydroxycinnamoyl‐CoA‐shikimate hydroxycinnamoyl transferase to reduce lignin</article-title>. <source>Plant Cell Physiol</source>
+<volume>57</volume>: <fpage>568</fpage>–<lpage>579</lpage>.<pub-id pub-id-type="pmid">26858288</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1093/pcp/pcw016</pub-id><pub-id pub-id-type="pmcid">PMC4790474</pub-id></mixed-citation></ref><ref id="yea3229-bib-0012"><mixed-citation publication-type="journal" id="yea3229-cit-0013">
+<string-name name-style="western">
+<surname>Fægerman</surname>
+<given-names>NJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Knudsen</surname>
+<given-names>J</given-names>
+</string-name>. <year>1997</year>
+<article-title>Role of long‐chain fatty acyl‐CoA esters in the regulation of metabolism and in cell signalling</article-title>. <source>Biochem J</source>
+<volume>323</volume>: <fpage>1</fpage>–<lpage>12</lpage>.<pub-id pub-id-type="pmid">9173866</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1042/bj3230001</pub-id><pub-id pub-id-type="pmcid">PMC1218279</pub-id></mixed-citation></ref><ref id="yea3229-bib-0013"><mixed-citation publication-type="journal" id="yea3229-cit-0014">
+<string-name name-style="western">
+<surname>Fujii</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yoshimoto</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tamai</surname>
+<given-names>Y</given-names>
+</string-name>. <year>1996</year>
+<article-title>Acetate ester production by <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content> lacking the <italic toggle="yes">ATF1</italic> gene encoding the alcohol acetyltransferase</article-title>. <source>J Ferment Bioeng</source>
+<volume>81</volume>: <fpage>538</fpage>–<lpage>542</lpage>.</mixed-citation></ref><ref id="yea3229-bib-0014"><mixed-citation publication-type="journal" id="yea3229-cit-0015">
+<string-name name-style="western">
+<surname>Galaz</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Morales‐Quintana</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Alejandra Moya‐León</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Herrera</surname>
+<given-names>R</given-names>
+</string-name>. <year>2013</year>
+<article-title>Structural analysis of the alcohol acyltransferase protein family from <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Cucumis melo</styled-content></styled-content> shows that the enzyme activity depends upon an essential solvent channel</article-title>. <source>FEBS J</source>
+<volume>280</volume>: <fpage>1344</fpage>–<lpage>1357</lpage>.<pub-id pub-id-type="pmid">23311868</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/febs.12127</pub-id></mixed-citation></ref><ref id="yea3229-bib-0015"><mixed-citation publication-type="journal" id="yea3229-cit-0016">
+<string-name name-style="western">
+<surname>Gietz</surname>
+<given-names>RD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Schiestl</surname>
+<given-names>RH</given-names>
+</string-name>. <year>2007</year>
+<article-title>High‐efficiency yeast transformation using the LiAc/SS carrier DNA/PEG method</article-title>. <source>Nat Protoc</source>
+<volume>2</volume>: <fpage>31</fpage>–<lpage>34</lpage>.<pub-id pub-id-type="pmid">17401334</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/nprot.2007.13</pub-id></mixed-citation></ref><ref id="yea3229-bib-0016"><mixed-citation publication-type="journal" id="yea3229-cit-0017">
+<string-name name-style="western">
+<surname>Govindasamy</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pederson</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lian</surname>
+<given-names>W</given-names>
+</string-name>, <italic toggle="yes">et al.</italic>
+<year>2004</year>
+<article-title>Structural insights and functional implications of choline acetyltransferase</article-title>. <source>J Struct Biol</source>
+<volume>148</volume>: <fpage>226</fpage>–<lpage>235</lpage>.<pub-id pub-id-type="pmid">15477102</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jsb.2004.06.005</pub-id></mixed-citation></ref><ref id="yea3229-bib-0017"><mixed-citation publication-type="journal" id="yea3229-cit-0018">
+<string-name name-style="western">
+<surname>Hendle</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mattevi</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Westphal</surname>
+<given-names>AH</given-names>
+</string-name>, <italic toggle="yes">et al.</italic>
+<year>1995</year>
+<article-title>Crystallographic and enzymatic investigations on the role of Ser558, His610, and Asn614 in the catalytic mechanism of <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Azotobacter vinelandii</styled-content></styled-content> dihydrolipoamide acetyltransferase (E2p)</article-title>. <source>Biochemistry</source>
+<volume>34</volume>: <fpage>4287</fpage>–<lpage>4298</lpage>.<pub-id pub-id-type="pmid">7703242</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1021/bi00013a018</pub-id></mixed-citation></ref><ref id="yea3229-bib-0018"><mixed-citation publication-type="journal" id="yea3229-cit-0019">
+<string-name name-style="western">
+<surname>Hsiao</surname>
+<given-names>Y‐S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jogl</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tong</surname>
+<given-names>L</given-names>
+</string-name>. <year>2006</year>
+<article-title>Crystal structures of murine carnitine acetyltransferase in ternary complexes with its substrates</article-title>. <source>J Biol Chem</source>
+<volume>281</volume>: <fpage>28480</fpage>–<lpage>28487</lpage>.<pub-id pub-id-type="pmid">16870616</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1074/jbc.M602622200</pub-id><pub-id pub-id-type="pmcid">PMC2940834</pub-id></mixed-citation></ref><ref id="yea3229-bib-0019"><mixed-citation publication-type="journal" id="yea3229-cit-0020">
+<string-name name-style="western">
+<surname>Jones</surname>
+<given-names>DT</given-names>
+</string-name>. <year>1999</year>
+<article-title>Protein secondary structure prediction based on position‐specific scoring matrices</article-title>. <source>J Mol Biol</source>
+<volume>292</volume>: <fpage>195</fpage>–<lpage>202</lpage>.<pub-id pub-id-type="pmid">10493868</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1006/jmbi.1999.3091</pub-id></mixed-citation></ref><ref id="yea3229-bib-0020"><mixed-citation publication-type="journal" id="yea3229-cit-0021">
+<string-name name-style="western">
+<surname>Keating</surname>
+<given-names>TA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Marshall</surname>
+<given-names>CG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Walsh</surname>
+<given-names>CT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Keating</surname>
+<given-names>AE</given-names>
+</string-name>. <year>2002</year>
+<article-title>The structure of VibH represents nonribosomal peptide synthetase condensation, cyclization and epimerization domains</article-title>. <source>Nat Struct Biol</source>
+<volume>9</volume>: <fpage>522</fpage>–<lpage>526</lpage>.<pub-id pub-id-type="pmid">12055621</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/nsb810</pub-id></mixed-citation></ref><ref id="yea3229-bib-0021"><mixed-citation publication-type="journal" id="yea3229-cit-0022">
+<string-name name-style="western">
+<surname>Kelly</surname>
+<given-names>SM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jess</surname>
+<given-names>TJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Price</surname>
+<given-names>NC</given-names>
+</string-name>. <year>2005</year>
+<article-title>How to study proteins by circular dichroism</article-title>. <source>Biochim Biophys Acta</source>
+<volume>1751</volume>: <fpage>119</fpage>–<lpage>139</lpage>.<pub-id pub-id-type="pmid">16027053</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.bbapap.2005.06.005</pub-id></mixed-citation></ref><ref id="yea3229-bib-0022"><mixed-citation publication-type="journal" id="yea3229-cit-0023">
+<string-name name-style="western">
+<surname>Kleanthous</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shaw</surname>
+<given-names>WV</given-names>
+</string-name>. <year>1984</year>
+<article-title>Analysis of the mechanism of chloramphenicol acetyltransferase by steady‐state kinetics</article-title>. <source>Biochem J</source>
+<volume>223</volume>: <fpage>211</fpage>–<lpage>220</lpage>.<pub-id pub-id-type="pmid">6594136</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1042/bj2230211</pub-id><pub-id pub-id-type="pmcid">PMC1144282</pub-id></mixed-citation></ref><ref id="yea3229-bib-0023"><mixed-citation publication-type="journal" id="yea3229-cit-0024">
+<string-name name-style="western">
+<surname>Knight</surname>
+<given-names>MJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bull</surname>
+<given-names>ID</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Curnow</surname>
+<given-names>P</given-names>
+</string-name>. <year>2014</year>
+<article-title>The yeast enzyme Eht1 is an octanoyl‐CoA:ethanol acyltransferase that also functions as a thioesterase</article-title>. <source>Yeast</source>
+<volume>31</volume>: <fpage>463</fpage>–<lpage>474</lpage>.<pub-id pub-id-type="pmid">25308280</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/yea.3046</pub-id><pub-id pub-id-type="pmcid">PMC4282330</pub-id></mixed-citation></ref><ref id="yea3229-bib-0024"><mixed-citation publication-type="journal" id="yea3229-cit-0025">
+<string-name name-style="western">
+<surname>Kota</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gilstring</surname>
+<given-names>CF</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ljungdahl</surname>
+<given-names>PO</given-names>
+</string-name>. <year>2007</year>
+<article-title>Membrane chaperone Shr3 assists in folding amino acid permeases preventing precocious ERAD</article-title>. <source>J Cell Biol</source>
+<volume>176</volume>: <fpage>617</fpage>–<lpage>628</lpage>.<pub-id pub-id-type="pmid">17325204</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1083/jcb.200612100</pub-id><pub-id pub-id-type="pmcid">PMC2064020</pub-id></mixed-citation></ref><ref id="yea3229-bib-0025"><mixed-citation publication-type="journal" id="yea3229-cit-0026">
+<string-name name-style="western">
+<surname>Landmann</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hücherig</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fink</surname>
+<given-names>B</given-names>
+</string-name>, <italic toggle="yes">et al.</italic>
+<year>2011</year>
+<article-title>Substrate promiscuity of a rosmarinic acid synthase from lavender (<styled-content style="fixed-case"><styled-content style="italic-in-any-context">Lavandula angustifolia</styled-content></styled-content> L)</article-title>. <source>Planta</source>
+<volume>234</volume>: <fpage>305</fpage>–<lpage>320</lpage>.<pub-id pub-id-type="pmid">21424826</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s00425-011-1400-5</pub-id></mixed-citation></ref><ref id="yea3229-bib-0026"><mixed-citation publication-type="journal" id="yea3229-cit-0027">
+<string-name name-style="western">
+<surname>Layton</surname>
+<given-names>DS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Trinh</surname>
+<given-names>CT</given-names>
+</string-name>. <year>2014</year>
+<article-title>Engineering modular ester fermentative pathways in <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Escherichia coli</styled-content></styled-content>
+</article-title>. <source>Metab Eng</source>
+<volume>26</volume>: <fpage>77</fpage>–<lpage>88</lpage>.<pub-id pub-id-type="pmid">25281839</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.ymben.2014.09.006</pub-id></mixed-citation></ref><ref id="yea3229-bib-0027"><mixed-citation publication-type="journal" id="yea3229-cit-0028">
+<string-name name-style="western">
+<surname>Leslie</surname>
+<given-names>AGW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Moody</surname>
+<given-names>PCE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shaw</surname>
+<given-names>WV</given-names>
+</string-name>. <year>1988</year>
+<article-title>Structure of chloramphenicol acetyltransferase at 1.75‐Å resolution</article-title>. <source>Proc Natl Acad Sci USA</source>
+<volume>85</volume>: <fpage>4133</fpage>–<lpage>4137</lpage>.<pub-id pub-id-type="pmid">3288984</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1073/pnas.85.12.4133</pub-id><pub-id pub-id-type="pmcid">PMC280380</pub-id></mixed-citation></ref><ref id="yea3229-bib-0028"><mixed-citation publication-type="journal" id="yea3229-cit-0029">
+<string-name name-style="western">
+<surname>Lewendon</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Murray</surname>
+<given-names>IA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shaw</surname>
+<given-names>WV</given-names>
+</string-name>. <year>1994</year>
+<article-title>Replacement of catalytic histidine‐195 of chloramphenicol acetyltransferase: evidence for a general base role for glutamate</article-title>. <source>Biochemistry</source>
+<volume>33</volume>: <fpage>1944</fpage>–<lpage>1950</lpage>.<pub-id pub-id-type="pmid">7906544</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1021/bi00173a043</pub-id></mixed-citation></ref><ref id="yea3229-bib-0029"><mixed-citation publication-type="journal" id="yea3229-cit-0030">
+<string-name name-style="western">
+<surname>Lilly</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lambrechts</surname>
+<given-names>MG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pretorius</surname>
+<given-names>IS</given-names>
+</string-name>. <year>2000</year>
+<article-title>Effect of increased yeast alcohol acetyltransferase activity on flavour profiles of wine and distillates</article-title>. <source>Appl Environ Microbiol</source>
+<volume>66</volume>: <fpage>744</fpage>–<lpage>753</lpage>.<pub-id pub-id-type="pmid">10653746</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1128/aem.66.2.744-753.2000</pub-id><pub-id pub-id-type="pmcid">PMC91891</pub-id></mixed-citation></ref><ref id="yea3229-bib-0030"><mixed-citation publication-type="journal" id="yea3229-cit-0031">
+<string-name name-style="western">
+<surname>Lilly</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bauer</surname>
+<given-names>FF</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lambrechts</surname>
+<given-names>MG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Swiegers</surname>
+<given-names>JH</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cozzolino</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pretorius</surname>
+<given-names>IS</given-names>
+</string-name>. <year>2006</year>
+<article-title>The effect of increased yeast alcohol acetyltransferase and esterase activity on the flavour profiles of wine and distillates</article-title>. <source>Yeast</source>
+<volume>23</volume>: <fpage>641</fpage>–<lpage>659</lpage>.<pub-id pub-id-type="pmid">16845703</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/yea.1382</pub-id></mixed-citation></ref><ref id="yea3229-bib-0031"><mixed-citation publication-type="journal" id="yea3229-cit-0032">
+<string-name name-style="western">
+<surname>Lin</surname>
+<given-names>J‐L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wheeldon</surname>
+<given-names>I</given-names>
+</string-name>. <year>2014</year>
+<article-title>Dual N‐ and C‐terminal helices are required for endoplasmic reticulum and lipid dropet association of alcohol acetyltransferases in <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content>
+</article-title>. <source>PLoS One</source>
+<volume>9</volume>: e104141.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1371/journal.pone.0104141</pub-id><pub-id pub-id-type="pmcid">PMC4122449</pub-id><pub-id pub-id-type="pmid">25093817</pub-id></mixed-citation></ref><ref id="yea3229-bib-0032"><mixed-citation publication-type="journal" id="yea3229-cit-0033">
+<string-name name-style="western">
+<surname>Lin</surname>
+<given-names>J‐L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zhu</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wheeldon</surname>
+<given-names>I</given-names>
+</string-name>. <year>2016</year>
+<article-title>Rapid ester biosynthesis screening reveals a high activity alcohol‐<italic toggle="yes">O</italic>‐acyltransferase (AATase) from tomato fruit</article-title>. <source>Biotechnol J</source>
+<volume>11</volume>: <fpage>700</fpage>–<lpage>707</lpage>.<pub-id pub-id-type="pmid">26814045</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/biot.201500406</pub-id></mixed-citation></ref><ref id="yea3229-bib-0033"><mixed-citation publication-type="journal" id="yea3229-cit-0034">
+<string-name name-style="western">
+<surname>Lobley</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Whitmore</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wallace</surname>
+<given-names>BA</given-names>
+</string-name>. <year>2002</year>
+<article-title>DICHROWEB: an interactive website for the analysis of protein secondary structure from circular dichroism spectra</article-title>. <source>Bioinformatics</source>
+<volume>18</volume>: <fpage>211</fpage>–<lpage>212</lpage>.<pub-id pub-id-type="pmid">11836237</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1093/bioinformatics/18.1.211</pub-id></mixed-citation></ref><ref id="yea3229-bib-0034"><mixed-citation publication-type="journal" id="yea3229-cit-0035">
+<string-name name-style="western">
+<surname>Ma</surname>
+<given-names>X</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Koepke</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Panjikar</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fritzsch</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Stöckigt</surname>
+<given-names>J</given-names>
+</string-name>. <year>2005</year>
+<article-title>Crystal structure of vinorine synthase, the first representative of the BAHD superfamily</article-title>. <source>J Biol Chem</source>
+<volume>280</volume>: <fpage>13576</fpage>–<lpage>13583</lpage>.<pub-id pub-id-type="pmid">15665331</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1074/jbc.M414508200</pub-id></mixed-citation></ref><ref id="yea3229-bib-0035"><mixed-citation publication-type="journal" id="yea3229-cit-0036">
+<string-name name-style="western">
+<surname>Malcorps</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dufour</surname>
+<given-names>J‐P</given-names>
+</string-name>. <year>1992</year>
+<article-title>Short‐chain and medium‐chain aliphatic‐ester synthesis in <italic toggle="yes">Saccahromyces cerevisiae</italic>
+</article-title>. <source>Eur J Biochem</source>
+<volume>210</volume>: <fpage>1015</fpage>–<lpage>1022</lpage>.<pub-id pub-id-type="pmid">1483449</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/j.1432-1033.1992.tb17507.x</pub-id></mixed-citation></ref><ref id="yea3229-bib-0036"><mixed-citation publication-type="journal" id="yea3229-cit-0037">
+<string-name name-style="western">
+<surname>Mason</surname>
+<given-names>AB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dufour</surname>
+<given-names>J‐P</given-names>
+</string-name>. <year>2000</year>
+<article-title>Alcohol acetyltransferases and the significance of ester synthesis in yeast</article-title>. <source>Yeast</source>
+<volume>16</volume>: <fpage>1287</fpage>–<lpage>1298</lpage>.<pub-id pub-id-type="pmid">11015726</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/1097-0061(200010)16:14&lt;1287::AID-YEA613&gt;3.0.CO;2-I</pub-id></mixed-citation></ref><ref id="yea3229-bib-0037"><mixed-citation publication-type="journal" id="yea3229-cit-0038">
+<string-name name-style="western">
+<surname>McCormack</surname>
+<given-names>JG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Denton</surname>
+<given-names>RM</given-names>
+</string-name>. <year>1979</year>
+<article-title>The effects of calcium ions and adenine nucleotides on the activity of pig heart 2‐oxoglutarate dehydrogenase complex</article-title>. <source>Biochem J</source>
+<volume>180</volume>: <fpage>533</fpage>–<lpage>544</lpage>.<pub-id pub-id-type="pmid">39549</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1042/bj1800533</pub-id><pub-id pub-id-type="pmcid">PMC1161091</pub-id></mixed-citation></ref><ref id="yea3229-bib-0038"><mixed-citation publication-type="journal" id="yea3229-cit-0039">
+<string-name name-style="western">
+<surname>McGoran</surname>
+<given-names>EC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Melton</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Taitch</surname>
+<given-names>D</given-names>
+</string-name>. <year>1996</year>
+<article-title>GC/MS of unknown esters for teaching MS fragmentation patterns</article-title>. <source>J Chem Ed</source>
+<volume>73</volume>: <fpage>88</fpage>–<lpage>92</lpage>.</mixed-citation></ref><ref id="yea3229-bib-0039"><mixed-citation publication-type="book" id="yea3229-cit-0040">
+<string-name name-style="western">
+<surname>McLafferty</surname>
+<given-names>FW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tureček</surname>
+<given-names>F</given-names>
+</string-name>. <year>1993</year>
+<source>Interpretation of mass spectra</source>. <publisher-name>University Science Books</publisher-name>: <publisher-loc>Mill Valley, CA</publisher-loc>.</mixed-citation></ref><ref id="yea3229-bib-0040"><mixed-citation publication-type="journal" id="yea3229-cit-0041">
+<string-name name-style="western">
+<surname>Minetoki</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bogaki</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Iwamatsu</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fujii</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hamachi</surname>
+<given-names>M</given-names>
+</string-name>. <year>1993</year>
+<article-title>The purification, properties and internal peptide sequences of alcohol acetyltransferase isolated from <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content> Kyokai No. 7</article-title>. <source>Biosci Biotechnol Biochem</source>
+<volume>57</volume>: <fpage>2094</fpage>–<lpage>2098</lpage>.<pub-id pub-id-type="pmid">7764365</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1271/bbb.57.2094</pub-id></mixed-citation></ref><ref id="yea3229-bib-0041"><mixed-citation publication-type="journal" id="yea3229-cit-0042">
+<string-name name-style="western">
+<surname>Morales‐Quintana</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fuentes</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gaete‐Eastman</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Herrera</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Moya‐León</surname>
+<given-names>MA</given-names>
+</string-name>. <year>2011</year>
+<article-title>Structural characterization and substrate specificity of VpAAT1 protein related to ester synthesis in mountain papaya fruit</article-title>. <source>J Mol Graph Model</source>
+<volume>29</volume>: <fpage>635</fpage>–<lpage>642</lpage>.<pub-id pub-id-type="pmid">21146433</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jmgm.2010.11.011</pub-id></mixed-citation></ref><ref id="yea3229-bib-0042"><mixed-citation publication-type="journal" id="yea3229-cit-0043">
+<string-name name-style="western">
+<surname>Morales‐Quintana</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Moya‐León</surname>
+<given-names>MA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Herrera</surname>
+<given-names>R</given-names>
+</string-name>. <year>2012</year>
+<article-title>Molecular docking simulation analysis of alcohol acyltransferases from two related fruit species explains their different substrate specificities</article-title>. <source>Mol Simul</source>
+<volume>38</volume>: <fpage>912</fpage>–<lpage>921</lpage>.</mixed-citation></ref><ref id="yea3229-bib-0043"><mixed-citation publication-type="journal" id="yea3229-cit-0044">
+<string-name name-style="western">
+<surname>Morales‐Quintana</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nuñez‐Tobar</surname>
+<given-names>MX</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Moya‐León</surname>
+<given-names>MA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Herrera</surname>
+<given-names>R</given-names>
+</string-name>. <year>2013</year>
+<article-title>Molecular dynamics simulation and site‐directed mutagenesis of alcohol acyltransferase: a proposed mechanism of catalysis</article-title>. <source>J Chem Inf Model</source>
+<volume>53</volume>: <fpage>2689</fpage>–<lpage>2700</lpage>.<pub-id pub-id-type="pmid">24032548</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1021/ci400409s</pub-id></mixed-citation></ref><ref id="yea3229-bib-0044"><mixed-citation publication-type="journal" id="yea3229-cit-0045">
+<string-name name-style="western">
+<surname>Navarro‐Retamal</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gaete‐Eastman</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Herrera</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Caballero</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Alzate‐Morales</surname>
+<given-names>JH</given-names>
+</string-name>. <year>2016</year>
+<article-title>Structural and affinity determinants in the interaction between alcohol acetyltransferase from <italic toggle="yes">F. × ananassa</italic> and several alcohol substrates: a computational study</article-title>. <source>PLoS One</source>
+<volume>11</volume>: e1053057.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1371/journal.pone.0153057</pub-id><pub-id pub-id-type="pmcid">PMC4831670</pub-id><pub-id pub-id-type="pmid">27078149</pub-id></mixed-citation></ref><ref id="yea3229-bib-0045"><mixed-citation publication-type="journal" id="yea3229-cit-0046">
+<string-name name-style="western">
+<surname>Niu</surname>
+<given-names>X‐D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Stoops</surname>
+<given-names>JK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Reed</surname>
+<given-names>LJ</given-names>
+</string-name>. <year>1990</year>
+<article-title>Overexpression and mutagenesis of the catalytic domain of dihydrolipoamide acetyltransferase from <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content>
+</article-title>. <source>Biochemistry</source>
+<volume>29</volume>: <fpage>8614</fpage>–<lpage>8619</lpage>.<pub-id pub-id-type="pmid">2271545</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1021/bi00489a017</pub-id></mixed-citation></ref><ref id="yea3229-bib-0046"><mixed-citation publication-type="journal" id="yea3229-cit-0047">
+<string-name name-style="western">
+<surname>Plutowska</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wardencki</surname>
+<given-names>W</given-names>
+</string-name>. <year>2008</year>
+<article-title>Determination of volatile fatty acid ethyl esters in raw spirits using solid phase microextraction and gas chromatography</article-title>. <source>Anal Chim Acta</source>
+<volume>613</volume>: <fpage>64</fpage>–<lpage>73</lpage>.<pub-id pub-id-type="pmid">18374703</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.aca.2008.02.054</pub-id></mixed-citation></ref><ref id="yea3229-bib-0047"><mixed-citation publication-type="journal" id="yea3229-cit-0048">
+<string-name name-style="western">
+<surname>Robinson</surname>
+<given-names>AL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Boss</surname>
+<given-names>PK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Solomon</surname>
+<given-names>PS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Trengove</surname>
+<given-names>RD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Heymann</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ebeler</surname>
+<given-names>SE</given-names>
+</string-name>. <year>2014</year>
+<article-title>Origins of grape and wine aroma. Part 1. Chemical components and viticultural impacts</article-title>. <source>Am J Enol Vitic</source>
+<volume>65</volume>: <fpage>1</fpage>–<lpage>24</lpage>.</mixed-citation></ref><ref id="yea3229-bib-0048"><mixed-citation publication-type="journal" id="yea3229-cit-0049">
+<string-name name-style="western">
+<surname>Rodriguez</surname>
+<given-names>GM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tashiro</surname>
+<given-names>Y</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Atsumi</surname>
+<given-names>S</given-names>
+</string-name>. <year>2014</year>
+<article-title>Expanding ester synthesis in <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Escherichia coli</styled-content></styled-content>
+</article-title>. <source>Nat Chem Biol</source>
+<volume>10</volume>: <fpage>259</fpage>–<lpage>265</lpage>.<pub-id pub-id-type="pmid">24609358</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/nchembio.1476</pub-id><pub-id pub-id-type="pmcid">PMC4411949</pub-id></mixed-citation></ref><ref id="yea3229-bib-0049"><mixed-citation publication-type="journal" id="yea3229-cit-0050">
+<string-name name-style="western">
+<surname>Saerens</surname>
+<given-names>SMG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Verstrepen</surname>
+<given-names>KJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Van Laere</surname>
+<given-names>SDM</given-names>
+</string-name>, <italic toggle="yes">et al.</italic>
+<year>2006</year>
+<article-title>The <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content>
+<italic toggle="yes">EHT1</italic> and <italic toggle="yes">EEB1</italic> genes encode novel enzymes with medium‐chain fatty acid ethyl ester synthesis and hydrolysis capacity</article-title>. <source>J Biol Chem</source>
+<volume>281</volume>: <fpage>4446</fpage>–<lpage>4456</lpage>.<pub-id pub-id-type="pmid">16361250</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1074/jbc.M512028200</pub-id></mixed-citation></ref><ref id="yea3229-bib-0050"><mixed-citation publication-type="journal" id="yea3229-cit-0051">
+<string-name name-style="western">
+<surname>Saerens</surname>
+<given-names>SMG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Delvaux</surname>
+<given-names>FR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Verstrepen</surname>
+<given-names>KJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Thevelein</surname>
+<given-names>JM</given-names>
+</string-name>. <year>2010</year>
+<article-title>Production and biological function of volatile esters in <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content>
+</article-title>. <source>J Microbial Biotechnol</source>
+<volume>3</volume>: <fpage>165</fpage>–<lpage>177</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/j.1751-7915.2009.00106.x</pub-id><pub-id pub-id-type="pmcid">PMC3836583</pub-id><pub-id pub-id-type="pmid">21255318</pub-id></mixed-citation></ref><ref id="yea3229-bib-0051"><mixed-citation publication-type="journal" id="yea3229-cit-0052">
+<string-name name-style="western">
+<surname>Sharkey</surname>
+<given-names>AG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shultz</surname>
+<given-names>JL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Friedel</surname>
+<given-names>RA</given-names>
+</string-name>. <year>1959</year>
+<article-title>Mass spectra of esters: formation of rearrangement ions</article-title>. <source>Anal Chem</source>
+<volume>31</volume>: <fpage>87</fpage>–<lpage>94</lpage>.</mixed-citation></ref><ref id="yea3229-bib-0052"><mixed-citation publication-type="journal" id="yea3229-cit-0053">
+<string-name name-style="western">
+<surname>Strop</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Brunger</surname>
+<given-names>AT</given-names>
+</string-name>. <year>2005</year>
+<article-title>Refractive index‐based determination of detergent concentration and its application to the study of membrane proteins</article-title>. <source>Protein Sci</source>
+<volume>14</volume>: <fpage>2207</fpage>–<lpage>2211</lpage>.<pub-id pub-id-type="pmid">16046633</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1110/ps.051543805</pub-id><pub-id pub-id-type="pmcid">PMC2279333</pub-id></mixed-citation></ref><ref id="yea3229-bib-0053"><mixed-citation publication-type="journal" id="yea3229-cit-0054">
+<string-name name-style="western">
+<surname>Sumper</surname>
+<given-names>M</given-names>
+</string-name>. <year>1974</year>
+<article-title>Control of fatty‐acid biosynthesis by long‐chain acyl‐CoAs and by lipid membranes</article-title>. <source>Eur J Biochem</source>
+<volume>49</volume>: <fpage>469</fpage>–<lpage>475</lpage>.<pub-id pub-id-type="pmid">4155363</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/j.1432-1033.1974.tb03851.x</pub-id></mixed-citation></ref><ref id="yea3229-bib-0054"><mixed-citation publication-type="journal" id="yea3229-cit-0055">
+<string-name name-style="western">
+<surname>Suzuki</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nakayama</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nishino</surname>
+<given-names>T</given-names>
+</string-name>. <year>2003</year>
+<article-title>Proposed mechanism and functional amino acid residues of malonyl‐CoA:anthocyanin 5‐<italic toggle="yes">O</italic>‐glucoside‐6′′′‐<italic toggle="yes">O</italic>‐malonyltransferase from flowers of <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Salvia splendens</styled-content></styled-content>
+<italic toggle="yes">,</italic> a member of the versatile plant acyltransferase family</article-title>. <source>Biochemistry</source>
+<volume>41</volume>: <fpage>1764</fpage>–<lpage>1771</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1021/bi020618g</pub-id><pub-id pub-id-type="pmid">12578391</pub-id></mixed-citation></ref><ref id="yea3229-bib-0055"><mixed-citation publication-type="journal" id="yea3229-cit-0056">
+<string-name name-style="western">
+<surname>Tai</surname>
+<given-names>Y‐S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Xiong</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zhang</surname>
+<given-names>K</given-names>
+</string-name>. <year>2015</year>
+<article-title>Engineered biosynthesis of medium‐chain esters in <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Escherichia coli</styled-content></styled-content>
+</article-title>. <source>Metab Eng</source>
+<volume>27</volume>: <fpage>20</fpage>–<lpage>28</lpage>.<pub-id pub-id-type="pmid">25447641</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.ymben.2014.10.004</pub-id></mixed-citation></ref><ref id="yea3229-bib-0056"><mixed-citation publication-type="journal" id="yea3229-cit-0057">
+<string-name name-style="western">
+<surname>Tashiro</surname>
+<given-names>Y</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Desai</surname>
+<given-names>SH</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Atsumi</surname>
+<given-names>S</given-names>
+</string-name>. <year>2015</year>
+<article-title>Two‐dimensional isobutyl acetate production pathways to improve carbon yield</article-title>. <source>Nat Commun</source>
+<volume>6</volume>: <fpage>7488</fpage>. doi: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="doi" xlink:href="10.1038/ncomms8488">10.1038/ncomms8488</ext-link>
+<pub-id pub-id-type="pmid">26108471</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/ncomms8488</pub-id><pub-id pub-id-type="pmcid">PMC4491173</pub-id></mixed-citation></ref><ref id="yea3229-bib-0057"><mixed-citation publication-type="journal" id="yea3229-cit-0058">
+<string-name name-style="western">
+<surname>Tiwari</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Köffel</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Schneiter</surname>
+<given-names>R</given-names>
+</string-name>. <year>2007</year>
+<article-title>An acetylation/deacetylation cycle controls the export of sterols and steroids from <italic toggle="yes">S cerevisiae</italic>
+</article-title>. <source>EMBO J</source>
+<volume>26</volume>: <fpage>5109</fpage>–<lpage>5119</lpage>.<pub-id pub-id-type="pmid">18034159</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/sj.emboj.7601924</pub-id><pub-id pub-id-type="pmcid">PMC2140111</pub-id></mixed-citation></ref><ref id="yea3229-bib-0058"><mixed-citation publication-type="journal" id="yea3229-cit-0059">
+<string-name name-style="western">
+<surname>Unno</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ichimaida</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Suzuki</surname>
+<given-names>H</given-names>
+</string-name>, <italic toggle="yes">et al.</italic>
+<year>2007</year>
+<article-title>Structural and mutational studies of anthocyanin malonyltransferases establish the features of BAHD enzyme catalysis</article-title>. <source>J Biol Chem</source>
+<volume>282</volume>: <fpage>15812</fpage>–<lpage>15822</lpage>.<pub-id pub-id-type="pmid">17383962</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1074/jbc.M700638200</pub-id></mixed-citation></ref><ref id="yea3229-bib-0059"><mixed-citation publication-type="journal" id="yea3229-cit-0060">
+<string-name name-style="western">
+<surname>van Laere</surname>
+<given-names>SDM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Saerens</surname>
+<given-names>SMG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Verstrepen</surname>
+<given-names>KJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>van Dijck</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Thevelein</surname>
+<given-names>JM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Delvaux</surname>
+<given-names>FR</given-names>
+</string-name>. <year>2008</year>
+<article-title>Flavour formation in fungi: characterisation of KlAtf, the <italic toggle="yes">Kluyveromyces lactis</italic> orthologue of the <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content> alcohol acetyltransferases Atf1 and Atf2</article-title>. <source>Appl Microbiol Biotechnol</source>
+<volume>78</volume>: <fpage>783</fpage>–<lpage>792</lpage>.<pub-id pub-id-type="pmid">18309479</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s00253-008-1366-9</pub-id></mixed-citation></ref><ref id="yea3229-bib-0060"><mixed-citation publication-type="journal" id="yea3229-cit-0061">
+<string-name name-style="western">
+<surname>van Stokkum</surname>
+<given-names>IHM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Spoelder</surname>
+<given-names>HJW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bloemendal</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>van Grondelle</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Groen</surname>
+<given-names>FCA</given-names>
+</string-name>. <year>1990</year>
+<article-title>Estimation of protein secondary structure and error analysis from CD spectra</article-title>. <source>Anal Biochem</source>
+<volume>191</volume>: <fpage>110</fpage>–<lpage>118</lpage>.<pub-id pub-id-type="pmid">2077933</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/0003-2697(90)90396-q</pub-id></mixed-citation></ref><ref id="yea3229-bib-0061"><mixed-citation publication-type="journal" id="yea3229-cit-0062">
+<string-name name-style="western">
+<surname>Verstrepen</surname>
+<given-names>KJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Derdelinckx</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dufour</surname>
+<given-names>J‐P</given-names>
+</string-name>, <italic toggle="yes">et al.</italic>
+<year>2003a</year>
+<article-title>The <italic toggle="yes">Saccharomyces cerevisiae</italic> alcohol acetyl transferase gene <italic toggle="yes">ATF1</italic> is a target of the cAMP/PKA and FGM nutrient‐signalling pathways</article-title>. <source>FEMS Yeast Res</source>
+<volume>4</volume>: <fpage>285</fpage>–<lpage>296</lpage>.<pub-id pub-id-type="pmid">14654433</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/S1567-1356(03)00166-1</pub-id></mixed-citation></ref><ref id="yea3229-bib-0062"><mixed-citation publication-type="journal" id="yea3229-cit-0063">
+<string-name name-style="western">
+<surname>Verstrepen</surname>
+<given-names>KJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>van Laere</surname>
+<given-names>SDM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Vanderhaegen</surname>
+<given-names>BMP</given-names>
+</string-name>, <italic toggle="yes">et al.</italic>
+<year>2003b</year>
+<article-title>Expression levels of the yeast alcohol acetyltransferase genes <italic toggle="yes">ATF1</italic>, <italic toggle="yes">Lg‐ATF1</italic> and <italic toggle="yes">ATF2</italic> control the formation of a broad range of volatile esters</article-title>. <source>Appl Environ Microbiol</source>
+<volume>69</volume>: <fpage>5228</fpage>–<lpage>5237</lpage>.<pub-id pub-id-type="pmid">12957907</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1128/AEM.69.9.5228-5237.2003</pub-id><pub-id pub-id-type="pmcid">PMC194970</pub-id></mixed-citation></ref><ref id="yea3229-bib-0063"><mixed-citation publication-type="journal" id="yea3229-cit-0064">
+<string-name name-style="western">
+<surname>Verstrepen</surname>
+<given-names>KJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>van Laere</surname>
+<given-names>SDM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Vercammen</surname>
+<given-names>J</given-names>
+</string-name>, <italic toggle="yes">et al.</italic>
+<year>2004</year>
+<article-title>The <styled-content style="fixed-case"><styled-content style="italic-in-any-context">Saccharomyces cerevisiae</styled-content></styled-content> alcohol acetyl transferase Aft1p is localized in lipid particles</article-title>. <source>Yeast</source>
+<volume>21</volume>: <fpage>367</fpage>–<lpage>377</lpage>.<pub-id pub-id-type="pmid">15042596</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/yea.1100</pub-id></mixed-citation></ref><ref id="yea3229-bib-0064"><mixed-citation publication-type="journal" id="yea3229-cit-0065">
+<string-name name-style="western">
+<surname>Walker</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hayes</surname>
+<given-names>RP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Youn</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Vermerris</surname>
+<given-names>W</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sattler</surname>
+<given-names>SE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kang</surname>
+<given-names>C</given-names>
+</string-name>. <year>2013</year>
+<article-title>Elucidation of the structure and reaction mechanism of sorghum hydroxycinnamoyltransferase and its structural relationship to other coenzyme‐A‐dependent transferases and synthases</article-title>. <source>Plant Physiol</source>
+<volume>162</volume>: <fpage>640</fpage>–<lpage>651</lpage>.<pub-id pub-id-type="pmid">23624856</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1104/pp.113.217836</pub-id><pub-id pub-id-type="pmcid">PMC3668059</pub-id></mixed-citation></ref><ref id="yea3229-bib-0065"><mixed-citation publication-type="journal" id="yea3229-cit-0066">
+<string-name name-style="western">
+<surname>Whitmore</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wallace</surname>
+<given-names>BA</given-names>
+</string-name>. <year>2004</year>
+<article-title>DICHROWEB: an online server for protein secondary structure analyses from circular dichroism spectroscopic data</article-title>. <source>Nucleic Acids Res</source>
+<volume>32</volume>: <fpage>W668</fpage>–<lpage>W673</lpage>.<pub-id pub-id-type="pmid">15215473</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1093/nar/gkh371</pub-id><pub-id pub-id-type="pmcid">PMC441509</pub-id></mixed-citation></ref><ref id="yea3229-bib-0066"><mixed-citation publication-type="journal" id="yea3229-cit-0067">
+<string-name name-style="western">
+<surname>Whitmore</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wallace</surname>
+<given-names>BA</given-names>
+</string-name>. <year>2008</year>
+<article-title>Protein secondary structure analyses from circular dichroism spectroscopy: methods and reference databases</article-title>. <source>Biopolymers</source>
+<volume>89</volume>: <fpage>392</fpage>–<lpage>400</lpage>.<pub-id pub-id-type="pmid">17896349</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/bip.20853</pub-id></mixed-citation></ref><ref id="yea3229-bib-0067"><mixed-citation publication-type="journal" id="yea3229-cit-0068">
+<string-name name-style="western">
+<surname>Wu</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Govindasamy</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lian</surname>
+<given-names>W</given-names>
+</string-name>, <italic toggle="yes">et al.</italic>
+<year>2003</year>
+<article-title>Structure of human carnitine acetyltransferase. Molecular basis for fatty acyl transfer</article-title>. <source>J Biol Chem</source>
+<volume>278</volume>: <fpage>13159</fpage>–<lpage>13165</lpage>.<pub-id pub-id-type="pmid">12562770</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1074/jbc.M212356200</pub-id></mixed-citation></ref><ref id="yea3229-bib-0068"><mixed-citation publication-type="journal" id="yea3229-cit-0069">
+<string-name name-style="western">
+<surname>Yoshioka</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hashimoto</surname>
+<given-names>N</given-names>
+</string-name>. <year>1981</year>
+<article-title>Ester formation by alcohol acetyltransferase from brewer's yeast</article-title>. <source>Agric Biol Chem</source>
+<volume>45</volume>: <fpage>2183</fpage>–<lpage>2190</lpage>.</mixed-citation></ref><ref id="yea3229-bib-0069"><mixed-citation publication-type="journal" id="yea3229-cit-0070">
+<string-name name-style="western">
+<surname>Zhu</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lin</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Palomec</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wheeldon</surname>
+<given-names>I</given-names>
+</string-name>. <year>2015</year>
+<article-title>Microbial host selection affects intracellular localization and activity of alcohol‐<italic toggle="yes">O</italic>‐acetyltransferases</article-title>. <source>Microb Cell Fact</source>
+<volume>14</volume>: <fpage>35</fpage>.<pub-id pub-id-type="pmid">25880435</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s12934-015-0221-9</pub-id><pub-id pub-id-type="pmcid">PMC4367896</pub-id></mixed-citation></ref></ref-list></back></article>
