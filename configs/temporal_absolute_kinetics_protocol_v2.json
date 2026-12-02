@@ -1,0 +1,158 @@
+{
+  "protocol_version": 2,
+  "frozen_on": "2026-12-02",
+  "purpose": "Prospective temporal and homology-cold absolute enzyme kinetics benchmark",
+  "development_corpus": {
+    "name": "UniKP/DLKcat kcat development corpus",
+    "sha256": "13643b0b36374f8d3f64d8b014882cf1b3b58946eeaae2b9dcd59e8b2c2d6719",
+    "size_bytes": 12132719,
+    "rows": 17010,
+    "record_level_citations_available": false
+  },
+  "temporal_gate": {
+    "primary_measurement_article_published_on_or_after": "2023-01-01",
+    "deposit_date_alone_is_not_sufficient": true,
+    "preprints_require_a_stable_doi_and_explicit_dataset_license": true
+  },
+  "license_gate": {
+    "accepted": [
+      "CC0-1.0",
+      "CC-BY-4.0"
+    ],
+    "deposit_license_must_cover_the_measurement_table": true,
+    "third_party_database_compilations_require_source_level_redistribution_rights": true
+  },
+  "record_inclusion": {
+    "direct_experimental_measurement": true,
+    "accepted_endpoints": [
+      "kcat_s-1",
+      "km_molar",
+      "kcat_per_km_M-1_s-1"
+    ],
+    "primary_endpoint": "log10_kcat_s-1",
+    "full_protein_sequence_or_unambiguous_accession_and_variant": true,
+    "single_defined_substrate_with_structure_identifier": true,
+    "required_provenance": [
+      "measurement_article_doi",
+      "dataset_doi_or_stable_record_url",
+      "source_file",
+      "source_row_or_table_cell",
+      "organism",
+      "enzyme_identity",
+      "substrate_name",
+      "endpoint",
+      "value",
+      "unit",
+      "assay_temperature_if_reported",
+      "assay_pH_if_reported"
+    ],
+    "derived_kcat_requires_enzyme_concentration_and_documented_formula": true,
+    "model_predictions_pseudolabels_and_relative_activity_are_excluded": true,
+    "bulk_environmental_or_community_apparent_kinetics_are_excluded": true
+  },
+  "leakage_gates": {
+    "exact_sequence_substrate_overlap_with_development": 0,
+    "mmseqs_min_identity": 0.3,
+    "mmseqs_coverage": 0.8,
+    "mmseqs_coverage_mode": 0,
+    "exclude_all_sequences_with_development_hit": true,
+    "publication_overlap": "exclude_when_known; report unavailable when development citations are absent",
+    "substrate_exact_and_murcko_scaffold_overlap": "report_and_stratify"
+  },
+  "diversity_and_size_gate": {
+    "minimum_records": 200,
+    "minimum_mmseqs_families": 30,
+    "minimum_unique_substrates": 50,
+    "maximum_records_per_family": 20,
+    "minimum_records_per_reported_family_metric": 3,
+    "minimum_reportable_families": 30,
+    "maximum_top5_family_record_share": 0.35
+  },
+  "freeze_policy": {
+    "candidate_metadata_and_homology_may_be_audited_before_freeze": true,
+    "model_predictions_are_prohibited_before_final_selection_freeze": true,
+    "labels_may_not_drive_record_caps_or_family_selection": true,
+    "primary_model_checkpoint_and_metrics_must_be_frozen_before_evaluation": true,
+    "one_final_evaluation_only": true,
+    "failed_readiness_gate_means_no_model_evaluation": true
+  },
+  "planned_comparators": [
+    "train_mean",
+    "morgan_mlp",
+    "late_concat",
+    "task_query",
+    "DLKcat_when_training_overlap_is_reported_as_unavailable"
+  ],
+  "claim_boundary": "Until every readiness gate passes, collected records are a curation pool and not an external benchmark. No model may be selected or tuned from this pool.",
+  "status": "ADOPTED_AND_FROZEN_PENDING_PROSPECTIVE_COHORT",
+  "draft_created_on": "2026-12-01",
+  "supersedes_protocol_version": 1,
+  "prospective_only": true,
+  "frozen_v1_reference": {
+    "path": "configs/temporal_absolute_kinetics_protocol.json",
+    "protocol_version": 1,
+    "frozen_on": "2026-07-20",
+    "sha256": "a9ebdc022d77925ebdf32abd016e4ab09fae6a1ab4421dde7bb675107742e36f"
+  },
+  "non_rescue": {
+    "v1_failed_readiness_gate_stands": true,
+    "current_147_records_remain_curation_pool_under_v1": true,
+    "v2_does_not_retroactively_relax_v1_for_the_current_pool": true,
+    "v2_evaluation_requires_a_new_prospectively_frozen_cohort_meeting_all_v2_gates": true,
+    "no_re_evaluation_of_the_same_pool_under_a_relaxed_gate": true,
+    "one_final_evaluation_per_protocol_version": true
+  },
+  "v2_revision_rationale": {
+    "binding_constraint": "homology-cold generalization unit is the reportable family (>=3 records), not raw record count",
+    "power_reference": "artifacts/external/public-database-pilot-20261118/benchmark-size-power-analysis-20261201/power-analysis.json",
+    "decision_reference": "artifacts/external/public-database-pilot-20261118/benchmark-size-power-analysis-20261201/DECISION-size-200-vs-300-CN.md",
+    "balanced_200_vs_concentrated_300": "balanced 200 (30 reportable -> 9 test families at 0.30 holdout) family-level detectable delta 0.280 < concentrated 300 (18 -> 5.4) 0.362",
+    "honest_limits": "SD_d assumed [0.2,0.5]; 9 test families still modest; cannot guarantee detecting the internal ~1.3% RMSE difference; parameters need owner confirmation before freezing"
+  },
+  "changed_fields_vs_v1": [
+    {
+      "field": "diversity_and_size_gate.minimum_records",
+      "v1": 300,
+      "v2": 200
+    },
+    {
+      "field": "diversity_and_size_gate.minimum_reportable_families",
+      "v1": null,
+      "v2": 30,
+      "note": "NEW balance gate: >=30 families each with >=3 records"
+    },
+    {
+      "field": "diversity_and_size_gate.maximum_top5_family_record_share",
+      "v1": null,
+      "v2": 0.35,
+      "note": "NEW concentration guard (proposed design parameter; current top5 share 0.47)"
+    }
+  ],
+  "unchanged_gates": [
+    "temporal_gate",
+    "license_gate",
+    "record_inclusion",
+    "leakage_gates",
+    "freeze_policy",
+    "planned_comparators",
+    "claim_boundary",
+    "development_corpus"
+  ],
+  "no_predictions": true,
+  "adoption": {
+    "authorized_by": "owner (user)",
+    "authorized_on": "2026-12-02",
+    "channel": "AskUserQuestion multi-select: 推进v2授权+冻结",
+    "decision_points_confirmed": {
+      "1_minimum_records": "B: 200, bundled with decision points 2 and 3 as one inseparable package; fallback C (honest reframe) if +53 balanced completion cannot close; bare reduction (D) explicitly excluded",
+      "2_minimum_reportable_families": "30 as the gate; 35 is an optional over-achievement target, NOT a gate; 25 rejected",
+      "3_maximum_top5_family_record_share": "0.35 adopted unchanged; post-cap records, global MMseqs families, top5 by record count desc (ties: family ID lexicographic, deterministic, no labels)",
+      "4_registration_and_prospective_freeze": "Process 甲: eight-step fully prospective, four-role separation (owner / wet-lab lead / computation lead / independent data custodian); freeze_policy six clauses carried over verbatim from v1",
+      "5_inherited_audit_precondition": "85-identity whole-protocol final review COMPLETED 2026-12-01 (36 passed / 49 pending / 0 removed), formally recorded 2026-12-02 in configs/public_kinetics_quality_reviews_20261202_inherited_final85.json; prerequisite satisfied; lift list to be finalized against actual post-audit distribution"
+    },
+    "design_parameter_confirmation": "Owner adoption confirms the proposed design parameters (200 / 30 / 0.35) and accepts the stated honest limits: SD_d in [0.2, 0.5] is an ASSUMED interval, not measured; 9 test families remain modest; delta=0.280 (SD_d=0.3) cannot guarantee detecting the internal ~1.3% RMSE difference; true SD_d measurable only after the primary model checkpoint is frozen.",
+    "decision_reference": "artifacts/external/public-database-pilot-20261118/protocol-v2-draft-20261201/V2-DECISION-POINTS-REFINED-CN.md",
+    "draft_source": "artifacts/external/public-database-pilot-20261118/protocol-v2-draft-20261201/temporal_absolute_kinetics_protocol_v2_DRAFT.json",
+    "draft_source_sha256": "2170d63a28167c109e4b038464b0c9e3b166d33d56ffd8f7d64412f7269abadc"
+  }
+}

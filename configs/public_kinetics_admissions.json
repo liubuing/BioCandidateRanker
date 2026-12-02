@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-23",
+  "updated_on": "2026-12-02",
   "global_readiness_audit": "artifacts/external/temporal-global-family-audit-20261123-batch56-ddr1/readiness-audit.json",
   "global_readiness_audit_sha256": "a751846daa36439c9c375c963baa00e3422d6a8a0ebed8ea343d4b420b8024f0",
   "predictions_permitted": false,
@@ -631,17 +631,19 @@
     "global_families": 46,
     "unique_substrates": 57
   },
-  "previous_journal_snapshot": "artifacts/external/public-database-pilot-20261118/admission-journal-snapshots/81b7e04b938f1997b319ffbf88997e843c0449b89f2459dd4e4d566a4f7397e6.json",
+  "previous_journal_snapshot": "artifacts/external/public-database-pilot-20261118/admission-journal-snapshots/5d2b91cdd308375eff70c0b41fe8e29c33905065147e30e0b0f5321fa068580a.json",
   "quality_review_journals": [
     "configs/public_kinetics_quality_reviews.json",
     "configs/public_kinetics_quality_reviews_20261121_ranges.json",
     "configs/public_kinetics_quality_reviews_20261121_requalification.json",
-    "configs/public_kinetics_quality_reviews_20261121_final_inherited.json"
+    "configs/public_kinetics_quality_reviews_20261121_final_inherited.json",
+    "configs/public_kinetics_quality_reviews_20261202_inherited_final85.json"
   ],
   "quality_review_journal_sha256": {
     "configs/public_kinetics_quality_reviews.json": "281ee5c53072feead0ca3ccb14f119d9a6ab522fc183d201a0a08b22707d2958",
     "configs/public_kinetics_quality_reviews_20261121_ranges.json": "6f136a2c4ebc920f58d2d031df277c34d8a0b4d1bb06ea031d0b24106941d689",
     "configs/public_kinetics_quality_reviews_20261121_requalification.json": "f55ba85ed1f4db625a5281a7d20f3c4002c07443334510c63aaf724270f2952d",
-    "configs/public_kinetics_quality_reviews_20261121_final_inherited.json": "c7c4c64ebfde2cd3e1fa649888910cce6eba2826ebb6c17ecbe070899622c2bb"
+    "configs/public_kinetics_quality_reviews_20261121_final_inherited.json": "c7c4c64ebfde2cd3e1fa649888910cce6eba2826ebb6c17ecbe070899622c2bb",
+    "configs/public_kinetics_quality_reviews_20261202_inherited_final85.json": "613cf083f7e83d6fb50936ca2f32b07aabfe5a2b5ecc36ed410093c27faea90e"
   }
 }
