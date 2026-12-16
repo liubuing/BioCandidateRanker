@@ -1,0 +1,420 @@
+{
+  "task": "evidence_tier_stratification_from_blind_features",
+  "claim_boundary": "Grouped-CV diagnostic only; evidence tiers are not biochemical truth. The four-class task is partly circular because network membership correlates with evidence tier; use the within-stratum sub-benchmarks for the substantive reliability question.",
+  "split": "StratifiedGroupKFold by exact metabolite-set signature; blind features only",
+  "class_counts": {
+    "external_crossref": 1959,
+    "model_only": 2172,
+    "prediction_provenance": 3330,
+    "review_required": 51
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train": 6009,
+      "test": 1503,
+      "train_groups": 5941,
+      "test_groups": 1486
+    },
+    {
+      "fold": 2,
+      "train": 6010,
+      "test": 1502,
+      "train_groups": 5943,
+      "test_groups": 1484
+    },
+    {
+      "fold": 3,
+      "train": 6010,
+      "test": 1502,
+      "train_groups": 5942,
+      "test_groups": 1485
+    },
+    {
+      "fold": 4,
+      "train": 6009,
+      "test": 1503,
+      "train_groups": 5941,
+      "test_groups": 1486
+    },
+    {
+      "fold": 5,
+      "train": 6010,
+      "test": 1502,
+      "train_groups": 5941,
+      "test_groups": 1486
+    }
+  ],
+  "blind_baseline": {
+    "accuracy": 0.9358359957401491,
+    "balanced_accuracy": 0.9440497268820436,
+    "f1_macro": 0.9337192562337393,
+    "confusion_matrix_labels": [
+      "external_crossref",
+      "model_only",
+      "prediction_provenance",
+      "review_required"
+    ],
+    "confusion_matrix": [
+      [
+        1787,
+        165,
+        7,
+        0
+      ],
+      [
+        267,
+        1904,
+        1,
+        0
+      ],
+      [
+        37,
+        1,
+        3288,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        51
+      ]
+    ],
+    "classification_report": {
+      "external_crossref": {
+        "precision": 0.8546150167384027,
+        "recall": 0.9122001020929046,
+        "f1-score": 0.8824691358024691,
+        "support": 1959.0
+      },
+      "model_only": {
+        "precision": 0.9198067632850242,
+        "recall": 0.8766114180478821,
+        "f1-score": 0.8976897689768977,
+        "support": 2172.0
+      },
+      "prediction_provenance": {
+        "precision": 0.9975728155339806,
+        "recall": 0.9873873873873874,
+        "f1-score": 0.9924539692121944,
+        "support": 3330.0
+      },
+      "review_required": {
+        "precision": 0.9272727272727272,
+        "recall": 1.0,
+        "f1-score": 0.9622641509433962,
+        "support": 51.0
+      },
+      "accuracy": 0.9358359957401491,
+      "macro avg": {
+        "precision": 0.9248168307075337,
+        "recall": 0.9440497268820436,
+        "f1-score": 0.9337192562337393,
+        "support": 7512.0
+      },
+      "weighted avg": {
+        "precision": 0.9373295384005148,
+        "recall": 0.9358359957401491,
+        "f1-score": 0.9361669867451515,
+        "support": 7512.0
+      }
+    }
+  },
+  "majority_baseline": {
+    "predicted_class": "prediction_provenance",
+    "accuracy": 0.44329073482428116,
+    "balanced_accuracy": 0.25,
+    "f1_macro": 0.15356945213060322
+  },
+  "sub_benchmarks": [
+    {
+      "task": "known_crossref",
+      "status": "completed",
+      "positive_class": "external_crossref",
+      "negative_class": "model_only",
+      "class_counts": {
+        "model_only": 2172,
+        "external_crossref": 1959
+      },
+      "split": "StratifiedGroupKFold by exact metabolite-set signature; blind features only",
+      "folds": [
+        {
+          "fold": 1,
+          "train": 3305,
+          "test": 826,
+          "train_groups": 3298,
+          "test_groups": 824
+        },
+        {
+          "fold": 2,
+          "train": 3305,
+          "test": 826,
+          "train_groups": 3297,
+          "test_groups": 825
+        },
+        {
+          "fold": 3,
+          "train": 3305,
+          "test": 826,
+          "train_groups": 3298,
+          "test_groups": 824
+        },
+        {
+          "fold": 4,
+          "train": 3304,
+          "test": 827,
+          "train_groups": 3297,
+          "test_groups": 825
+        },
+        {
+          "fold": 5,
+          "train": 3305,
+          "test": 826,
+          "train_groups": 3298,
+          "test_groups": 824
+        }
+      ],
+      "metrics": {
+        "accuracy": 0.8944565480513192,
+        "balanced_accuracy": 0.8953516000665578,
+        "f1_macro": 0.8943688933200399,
+        "roc_auc": 0.9551939295145323,
+        "average_precision": 0.9323226589689299,
+        "confusion_matrix_labels": [
+          "model_only",
+          "external_crossref"
+        ],
+        "confusion_matrix": [
+          [
+            1907,
+            265
+          ],
+          [
+            171,
+            1788
+          ]
+        ],
+        "classification_report": {
+          "model_only": {
+            "precision": 0.9177093358999038,
+            "recall": 0.8779926335174953,
+            "f1-score": 0.8974117647058824,
+            "support": 2172.0
+          },
+          "external_crossref": {
+            "precision": 0.8709206039941549,
+            "recall": 0.9127105666156202,
+            "f1-score": 0.8913260219341974,
+            "support": 1959.0
+          },
+          "accuracy": 0.8944565480513192,
+          "macro avg": {
+            "precision": 0.8943149699470294,
+            "recall": 0.8953516000665578,
+            "f1-score": 0.8943688933200399,
+            "support": 4131.0
+          },
+          "weighted avg": {
+            "precision": 0.8955212153955798,
+            "recall": 0.8944565480513192,
+            "f1-score": 0.8945257879230862,
+            "support": 4131.0
+          }
+        }
+      }
+    },
+    {
+      "task": "underground_provenance",
+      "status": "completed",
+      "positive_class": "prediction_provenance",
+      "negative_class": "review_required",
+      "class_counts": {
+        "review_required": 51,
+        "prediction_provenance": 3330
+      },
+      "split": "StratifiedGroupKFold by exact metabolite-set signature; blind features only",
+      "folds": [
+        {
+          "fold": 1,
+          "train": 2704,
+          "test": 677,
+          "train_groups": 2652,
+          "test_groups": 663
+        },
+        {
+          "fold": 2,
+          "train": 2705,
+          "test": 676,
+          "train_groups": 2652,
+          "test_groups": 663
+        },
+        {
+          "fold": 3,
+          "train": 2705,
+          "test": 676,
+          "train_groups": 2652,
+          "test_groups": 663
+        },
+        {
+          "fold": 4,
+          "train": 2705,
+          "test": 676,
+          "train_groups": 2652,
+          "test_groups": 663
+        },
+        {
+          "fold": 5,
+          "train": 2705,
+          "test": 676,
+          "train_groups": 2652,
+          "test_groups": 663
+        }
+      ],
+      "metrics": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "confusion_matrix_labels": [
+          "review_required",
+          "prediction_provenance"
+        ],
+        "confusion_matrix": [
+          [
+            51,
+            0
+          ],
+          [
+            0,
+            3330
+          ]
+        ],
+        "classification_report": {
+          "review_required": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 51.0
+          },
+          "prediction_provenance": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3330.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3381.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3381.0
+          }
+        }
+      }
+    },
+    {
+      "task": "underground_rule_quality",
+      "status": "completed",
+      "positive_class": "high_similarity",
+      "negative_class": "lower_similarity",
+      "class_counts": {
+        "lower_similarity": 842,
+        "high_similarity": 2488
+      },
+      "split": "StratifiedGroupKFold by exact metabolite-set signature; blind features only",
+      "folds": [
+        {
+          "fold": 1,
+          "train": 2664,
+          "test": 666,
+          "train_groups": 2611,
+          "test_groups": 653
+        },
+        {
+          "fold": 2,
+          "train": 2663,
+          "test": 667,
+          "train_groups": 2611,
+          "test_groups": 653
+        },
+        {
+          "fold": 3,
+          "train": 2665,
+          "test": 665,
+          "train_groups": 2612,
+          "test_groups": 652
+        },
+        {
+          "fold": 4,
+          "train": 2663,
+          "test": 667,
+          "train_groups": 2611,
+          "test_groups": 653
+        },
+        {
+          "fold": 5,
+          "train": 2665,
+          "test": 665,
+          "train_groups": 2611,
+          "test_groups": 653
+        }
+      ],
+      "metrics": {
+        "accuracy": 0.6990990990990991,
+        "balanced_accuracy": 0.6505253721425789,
+        "f1_macro": 0.6347187628085884,
+        "roc_auc": 0.7140757822822708,
+        "average_precision": 0.8679924870225009,
+        "confusion_matrix_labels": [
+          "lower_similarity",
+          "high_similarity"
+        ],
+        "confusion_matrix": [
+          [
+            465,
+            377
+          ],
+          [
+            625,
+            1863
+          ]
+        ],
+        "classification_report": {
+          "lower_similarity": {
+            "precision": 0.42660550458715596,
+            "recall": 0.5522565320665083,
+            "f1-score": 0.4813664596273292,
+            "support": 842.0
+          },
+          "high_similarity": {
+            "precision": 0.8316964285714286,
+            "recall": 0.7487942122186495,
+            "f1-score": 0.7880710659898477,
+            "support": 2488.0
+          },
+          "accuracy": 0.6990990990990991,
+          "macro avg": {
+            "precision": 0.6291509665792923,
+            "recall": 0.6505253721425789,
+            "f1-score": 0.6347187628085884,
+            "support": 3330.0
+          },
+          "weighted avg": {
+            "precision": 0.729268032777207,
+            "recall": 0.6990990990990991,
+            "f1-score": 0.7105199312879736,
+            "support": 3330.0
+          }
+        }
+      }
+    }
+  ]
+}

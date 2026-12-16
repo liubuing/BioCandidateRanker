@@ -1,0 +1,67 @@
+{
+  "counts": {
+    "reactions": 7512,
+    "known_model_reactions": 4131,
+    "underground_candidates": 3381,
+    "candidate_extension_10h2da": 4
+  },
+  "evidence_tiers": {
+    "external_crossref": 1959,
+    "model_only": 2172,
+    "prediction_provenance": 3330,
+    "review_required": 51
+  },
+  "training_roles": {
+    "preferred_reference_label": 1959,
+    "supporting_model_context": 2172,
+    "candidate_label_with_ec_and_review": 2560,
+    "candidate_label_with_review": 770,
+    "exclude_until_provenance_resolved": 51
+  },
+  "by_evidence_tier": {
+    "external_crossref": {
+      "n": 1959,
+      "formula_coverage_mean": 0.997905880065145,
+      "element_balance_known_fraction": 0.9933639612046963,
+      "element_balanced_fraction_among_known": 0.8751284686536485,
+      "charge_balanced_fraction_among_known": 0.929959100204499,
+      "has_gpr_fraction": 0.6314446145992854,
+      "known_metabolite_fraction_mean": 1.0
+    },
+    "model_only": {
+      "n": 2172,
+      "formula_coverage_mean": 0.9950227983747725,
+      "element_balance_known_fraction": 0.9880294659300184,
+      "element_balanced_fraction_among_known": 0.8918918918918919,
+      "charge_balanced_fraction_among_known": 0.9872514023457419,
+      "has_gpr_fraction": 0.6777163904235728,
+      "known_metabolite_fraction_mean": 1.0
+    },
+    "prediction_provenance": {
+      "n": 3330,
+      "formula_coverage_mean": 0.8729854854854856,
+      "element_balance_known_fraction": 0.5282282282282282,
+      "element_balanced_fraction_among_known": 0.7322342239909039,
+      "charge_balanced_fraction_among_known": 0.7413303013075612,
+      "has_gpr_fraction": 1.0,
+      "known_metabolite_fraction_mean": 0.8729854854854856
+    },
+    "review_required": {
+      "n": 51,
+      "formula_coverage_mean": 0.0,
+      "element_balance_known_fraction": 0.0,
+      "element_balanced_fraction_among_known": null,
+      "charge_balanced_fraction_among_known": null,
+      "has_gpr_fraction": 0.0,
+      "known_metabolite_fraction_mean": 0.0
+    }
+  },
+  "claim_boundary": "Evidence tiers are annotation strata, not truth labels. Underground reactions are candidates, not negatives. Balance unknown is not imbalance.",
+  "candidate_extension_10h2da": {
+    "reactions": 4,
+    "all_element_balanced": true,
+    "all_charge_balanced": true,
+    "with_gpr": 0,
+    "interpretation": "Stoichiometrically balanced candidates with no GPR: chemistry is feasible, enzyme assignment remains unvalidated."
+  }
+}

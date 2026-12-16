@@ -1,0 +1,173 @@
+{
+  "benchmark": "yeast_metatwin_reaction_reliability",
+  "date": "2026-12-16",
+  "inputs": {
+    "known_model": {
+      "path": "D:\\biological\\Metabolic model prediction\\Yeast-MetaTwin\\Data\\model\\yeast-GEM.yml",
+      "sha256": "f56e23ef0dbca10795ab4f3f9643396af970e0cc43b45a39f2fe66290eb601eb",
+      "size_bytes": 3599306
+    },
+    "metatwin_model": {
+      "path": "D:\\biological\\Metabolic model prediction\\Yeast-MetaTwin\\Data\\model\\Yeast-MetaTwin.yml",
+      "sha256": "7b2576232bd093001c2f173e07fb9d29c0ae565b5fc3d4be0d88a4b7d444deec",
+      "size_bytes": 5435712
+    },
+    "reaction_confidence": {
+      "path": "D:\\biological\\Metabolic model prediction\\Integrated_Yeast_MetaTwin_Deployment\\02_id_mapping\\model_reaction_confidence_flags.csv",
+      "sha256": "f850b0588074a79040eb35df279df1901a136d97f97079c91e1828e1977a1d1d",
+      "size_bytes": 1913447
+    },
+    "underground_provenance": {
+      "path": "D:\\biological\\Metabolic model prediction\\Integrated_Yeast_MetaTwin_Deployment\\02_id_mapping\\model_underground_rxn_provenance.csv",
+      "sha256": "9f54ff2aa7334ededcb02a90d62f893dc789f3af4971de0b04362c17f69508ba",
+      "size_bytes": 3640441
+    },
+    "enzyme_evidence": {
+      "path": "D:\\biological\\Metabolic model prediction\\Integrated_Yeast_MetaTwin_Deployment\\02_id_mapping\\model_enzyme_evidence_seed_enriched.csv",
+      "sha256": "34ac79be410a5b10c45d01bc56ef5034c3a50ccf9a85393ee3c2f949a1d8236a",
+      "size_bytes": 56430791
+    },
+    "compound_mapping": {
+      "path": "D:\\biological\\Metabolic model prediction\\Integrated_Yeast_MetaTwin_Deployment\\02_id_mapping\\model_compound_seed_enriched_v2.csv",
+      "sha256": "be26663b3b443453b92bb5e1215c25c75e8b35b9234ea3df3ba30d0db3a4b4df",
+      "size_bytes": 939871
+    },
+    "target_config": {
+      "path": "D:\\biological\\Metabolic model prediction\\Integrated_Yeast_MetaTwin_Deployment\\10_generic_target_workflow\\examples\\target_workflow_10h2da_reference.json",
+      "sha256": "02e87de04f0fed7ae56dba52569ca17f644b08835cd3030b85e4b6c563cab78c",
+      "size_bytes": 8587
+    }
+  },
+  "models": {
+    "known": {
+      "reactions": 4131,
+      "metabolites": 2806
+    },
+    "metatwin": {
+      "reactions": 7512,
+      "metabolites": 3301
+    }
+  },
+  "feature_contract": {
+    "blind": [
+      "n_reactants",
+      "n_products",
+      "n_metabolites",
+      "n_genes",
+      "has_gpr",
+      "gpr_and_count",
+      "gpr_or_count",
+      "n_compartments",
+      "is_transport",
+      "has_peroxisome",
+      "has_mitochondrion",
+      "has_er",
+      "formula_coverage",
+      "charge_coverage",
+      "element_balance_known",
+      "element_balanced",
+      "max_element_imbalance",
+      "charge_balance_known",
+      "charge_balanced",
+      "charge_imbalance",
+      "carbon_delta",
+      "n_known_metabolites",
+      "n_underground_metabolites",
+      "known_metabolite_fraction",
+      "connects_known_and_underground",
+      "known_neighbor_count",
+      "underground_neighbor_count",
+      "known_neighbor_fraction",
+      "reversible",
+      "lower_bound",
+      "upper_bound",
+      "has_atp",
+      "has_nad",
+      "has_nadp",
+      "has_fad",
+      "has_fmn",
+      "has_coa",
+      "has_o2",
+      "has_heme",
+      "has_quinone"
+    ],
+    "evidence": [
+      "rxndb_direct_match",
+      "rxndb_similarity",
+      "has_external_crossref",
+      "has_kegg_reaction",
+      "has_metanetx_reaction",
+      "has_ec",
+      "n_enzyme_evidence",
+      "n_unique_proteins",
+      "n_unique_ec",
+      "protein_mapping_fraction"
+    ],
+    "labels": [
+      "evidence_tier",
+      "confidence_status",
+      "training_role",
+      "is_underground",
+      "reference_positive",
+      "unresolved"
+    ],
+    "grouping": "sha1 of sorted metabolite-id set; exact metabolite-set groups stay in one fold"
+  },
+  "label_semantics": {
+    "external_crossref": "curated/database-crossreferenced reference stratum",
+    "model_only": "known model reaction without external cross-reference",
+    "prediction_provenance": "underground candidate with selected RXNdb provenance",
+    "review_required": "underground candidate without selected RXNdb match",
+    "rule_quality_proxy": "within prediction_provenance, rxndb_similarity >= 0.95 is high_similarity; a rule-match-quality proxy, not biochemical truth",
+    "warning": "these are evidence strata, not biochemical true/false labels"
+  },
+  "build_script": {
+    "path": "D:\\biological\\BioCandidateRanker\\scripts\\build_reaction_reliability_benchmark.py",
+    "sha256": "85becd213561fb749edeac4406058221f7858b7f22814e36cf5df0cf06e704fa"
+  },
+  "environment": {
+    "python": "3.14.5",
+    "cobra": "0.31.1",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.0"
+  },
+  "outputs": {
+    "baseline_metrics.json": {
+      "sha256": "6ed3b5fa9d1cd903944532a619e3a1d82bff498cde53cdf89d4ecf6c26f0f35f",
+      "size_bytes": 10905
+    },
+    "benchmark.csv": {
+      "sha256": "5a946883ac06743362e53747a274fe34bb7720d570fb4f87662d280f071054b0",
+      "size_bytes": 3175934
+    },
+    "candidate_extension_10h2da.csv": {
+      "sha256": "03223eb07bd46515eb426d4e7e12b88ea5a83caeb5801b33f915da802364d74e",
+      "size_bytes": 3012
+    },
+    "manifest.json": {
+      "sha256": "77e44c7fdc049f448ae2f6209aa489e310466a2bd01f450b4bf252f21becc7ea",
+      "size_bytes": 6063
+    },
+    "oof_known_crossref.csv": {
+      "sha256": "077b7dd907884a78ae7e5a91fed458607d31b77b2c607d345b8b615e0bff202b",
+      "size_bytes": 478930
+    },
+    "oof_predictions.csv": {
+      "sha256": "0c561ab2b4a123082d90b1edc40954033549dcb5c2ca4869cc738305fa484eca",
+      "size_bytes": 637422
+    },
+    "oof_underground_provenance.csv": {
+      "sha256": "e70b7f54af826094ef7d4c119b7ab089c948fae427c8ca882902016a6c6e572c",
+      "size_bytes": 409496
+    },
+    "oof_underground_rule_quality.csv": {
+      "sha256": "40d0af035c93371b7cc6207ea1f91ab551b663699d82eba16624373f161452e0",
+      "size_bytes": 419612
+    },
+    "summary.json": {
+      "sha256": "17de0d921907b9696b68dbdb01caf7481faa24a557416c24cb6222197c11d2e2",
+      "size_bytes": 2533
+    }
+  },
+  "claim_boundary": "Benchmark construction and blind-feature diagnostic only. No underground reaction is validated; no kinetic or pathway-performance claim is made."
+}
