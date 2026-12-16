@@ -1,0 +1,37 @@
+{
+  "build": "10h2da_pathway_reliability_propagation",
+  "date": "2026-12-16",
+  "inputs": {
+    "scored_candidates": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\reaction-reliability\\models\\candidate_extension_scored.csv",
+      "sha256": "46b3e42e214d4d041ed78d3d2389f347327ca34b772257f2909d10033f0bb156"
+    },
+    "kcat_predictions": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\10h2da-yeast-prediction\\task1_10h2da_pathway-predictions.json",
+      "sha256": "5526a524c2e961ffa7d02c14724c474b425db312867a08d1827d30068f9502e6"
+    },
+    "pilot": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\fusion-yeast-pilot\\pilot_results.json",
+      "sha256": "0bffa96f67e09d14283613d5428a0f44c5d4eab1571580767d23046ac1858dec"
+    },
+    "reliability_metrics": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\reaction-reliability\\models\\metrics.json",
+      "sha256": "97c23e9b8adcdcd9fdc1066f528a11dce0d5e3bc8080aa805c5d9d9998de2e51"
+    }
+  },
+  "outputs": {
+    "10h2da_pathway_reliability.csv": {
+      "sha256": "f1693de783396c0f53fc43e031df17e761e06f1f62242fdf9a8134d3b1fe6c08",
+      "size_bytes": 2378
+    },
+    "10h2da_pathway_reliability.json": {
+      "sha256": "0141c4c8c1b122bfeb7458db4b4169e4f7d749e3f2b411081447e6f01522c81b",
+      "size_bytes": 39887
+    },
+    "manifest.json": {
+      "sha256": "16a6942a49b3b0e05f17b31412378eeef7cb6788802f94bf4f200736b95fc234",
+      "size_bytes": 1614
+    }
+  },
+  "claim_boundary": "Decision-support proxy under independence and assumed enzyme budgets. Both pathways contain OOD reactions and are unresolved; no biochemical validation, titer, yield, or industrial-performance claim is made."
+}

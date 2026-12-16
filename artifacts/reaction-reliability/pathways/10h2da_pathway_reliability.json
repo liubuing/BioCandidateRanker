@@ -1,0 +1,994 @@
+{
+  "build": "10h2da_pathway_reliability_propagation",
+  "date": "2026-12-16",
+  "inputs": {
+    "scored_candidates": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\reaction-reliability\\models\\candidate_extension_scored.csv",
+      "sha256": "46b3e42e214d4d041ed78d3d2389f347327ca34b772257f2909d10033f0bb156"
+    },
+    "kcat_predictions": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\10h2da-yeast-prediction\\task1_10h2da_pathway-predictions.json",
+      "sha256": "5526a524c2e961ffa7d02c14724c474b425db312867a08d1827d30068f9502e6"
+    },
+    "pilot": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\fusion-yeast-pilot\\pilot_results.json",
+      "sha256": "0bffa96f67e09d14283613d5428a0f44c5d4eab1571580767d23046ac1858dec"
+    },
+    "reliability_metrics": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\reaction-reliability\\models\\metrics.json",
+      "sha256": "97c23e9b8adcdcd9fdc1066f528a11dce0d5e3bc8080aa805c5d9d9998de2e51"
+    }
+  },
+  "flux_requirement_mmol_gdw_h": 0.2740112052121937,
+  "ood_prior_mean": 0.7471471471471471,
+  "enzyme_budgets_mg_gdw": [
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0
+  ],
+  "reports": [
+    {
+      "pathway_id": "route_A_free_acid__enzyme_budget_0.5mg_gdw",
+      "evidence_support": {
+        "mean": 0.5582636790823945,
+        "p05": 0.09810194356999728,
+        "p50": 0.5776371289676968,
+        "p95": 0.9582841257718829,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.690906376713516,
+            "abstain_ood": true
+          },
+          {
+            "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.6917567938204288,
+            "abstain_ood": true
+          }
+        ]
+      },
+      "kinetic_feasibility": {
+        "mean": 0.1594,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 1.0,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+            "enzyme_mmol_gdw": 1.3024225058609013e-05,
+            "required_kcat_s_inv": 5.844050093386731,
+            "log10_required_kcat": 0.7667139299159548,
+            "kinetic_success_probability": 0.5139291576966822,
+            "min_enzyme_mg_gdw_point_estimate": 0.449
+          },
+          {
+            "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+            "enzyme_mmol_gdw": 8.448800270361608e-06,
+            "required_kcat_s_inv": 9.008879513587567,
+            "log10_required_kcat": 0.954670778623164,
+            "kinetic_success_probability": 0.31408124792104813,
+            "min_enzyme_mg_gdw_point_estimate": 2.242
+          }
+        ]
+      },
+      "combined_success_proxy": {
+        "mean": 0.0896101528040055,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.7437836117614042,
+        "warning": "proxy under independence and assumed enzyme budgets; not validated success probability"
+      },
+      "reactions": [
+        {
+          "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+          "enzyme": "TES1/PTE1",
+          "evidence_probability": 0.690906376713516,
+          "evidence_abstain": true,
+          "ood_distance": 8.618939242729803,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 0.5
+        },
+        {
+          "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+          "enzyme": "CYP52M1",
+          "evidence_probability": 0.6917567938204288,
+          "evidence_abstain": true,
+          "ood_distance": 10.12723694867336,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 0.5
+        }
+      ],
+      "next_experiment": {
+        "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+        "enzyme": "CYP52M1",
+        "priority_score": 3.4068016047109726,
+        "evidence_gap": 0.25285285285285286,
+        "ood_excess": 2.468029999779168,
+        "kinetic_risk": 0.6859187520789518,
+        "reason": "OOD evidence and/or kinetic feasibility is the dominant pathway decision risk"
+      },
+      "unresolved_due_to_ood": true,
+      "assumptions": {
+        "evidence_model": "calibrated reaction-reliability probability; weak Beta prior for OOD",
+        "kinetic_model": "normal distribution on log10(kcat) from the frozen prior",
+        "enzyme_budget": "user-specified mg/gDW per enzyme; not measured abundance",
+        "independence": "reactions and evidence/kinetic layers are sampled independently",
+        "stoichiometry": "one unit of required flux through every listed reaction",
+        "claim_boundary": "decision-support proxy; no biochemical validation or yield claim"
+      }
+    },
+    {
+      "pathway_id": "route_A_free_acid__enzyme_budget_1mg_gdw",
+      "evidence_support": {
+        "mean": 0.5582636790823945,
+        "p05": 0.09810194356999728,
+        "p50": 0.5776371289676968,
+        "p95": 0.9582841257718829,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.690906376713516,
+            "abstain_ood": true
+          },
+          {
+            "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.6917567938204288,
+            "abstain_ood": true
+          }
+        ]
+      },
+      "kinetic_feasibility": {
+        "mean": 0.23815,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 1.0,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+            "enzyme_mmol_gdw": 2.6048450117218026e-05,
+            "required_kcat_s_inv": 2.9220250466933657,
+            "log10_required_kcat": 0.4656839342519736,
+            "kinetic_success_probability": 0.6016741468031379,
+            "min_enzyme_mg_gdw_point_estimate": 0.449
+          },
+          {
+            "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+            "enzyme_mmol_gdw": 1.6897600540723217e-05,
+            "required_kcat_s_inv": 4.504439756793784,
+            "log10_required_kcat": 0.6536407829591828,
+            "kinetic_success_probability": 0.3972124002586933,
+            "min_enzyme_mg_gdw_point_estimate": 2.242
+          }
+        ]
+      },
+      "combined_success_proxy": {
+        "mean": 0.13340904067732265,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.8291369808238659,
+        "warning": "proxy under independence and assumed enzyme budgets; not validated success probability"
+      },
+      "reactions": [
+        {
+          "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+          "enzyme": "TES1/PTE1",
+          "evidence_probability": 0.690906376713516,
+          "evidence_abstain": true,
+          "ood_distance": 8.618939242729803,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 1.0
+        },
+        {
+          "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+          "enzyme": "CYP52M1",
+          "evidence_probability": 0.6917567938204288,
+          "evidence_abstain": true,
+          "ood_distance": 10.12723694867336,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 1.0
+        }
+      ],
+      "next_experiment": {
+        "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+        "enzyme": "CYP52M1",
+        "priority_score": 3.323670452373327,
+        "evidence_gap": 0.25285285285285286,
+        "ood_excess": 2.468029999779168,
+        "kinetic_risk": 0.6027875997413067,
+        "reason": "OOD evidence and/or kinetic feasibility is the dominant pathway decision risk"
+      },
+      "unresolved_due_to_ood": true,
+      "assumptions": {
+        "evidence_model": "calibrated reaction-reliability probability; weak Beta prior for OOD",
+        "kinetic_model": "normal distribution on log10(kcat) from the frozen prior",
+        "enzyme_budget": "user-specified mg/gDW per enzyme; not measured abundance",
+        "independence": "reactions and evidence/kinetic layers are sampled independently",
+        "stoichiometry": "one unit of required flux through every listed reaction",
+        "claim_boundary": "decision-support proxy; no biochemical validation or yield claim"
+      }
+    },
+    {
+      "pathway_id": "route_A_free_acid__enzyme_budget_2mg_gdw",
+      "evidence_support": {
+        "mean": 0.5582636790823945,
+        "p05": 0.09810194356999728,
+        "p50": 0.5776371289676968,
+        "p95": 0.9582841257718829,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.690906376713516,
+            "abstain_ood": true
+          },
+          {
+            "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.6917567938204288,
+            "abstain_ood": true
+          }
+        ]
+      },
+      "kinetic_feasibility": {
+        "mean": 0.33125,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 1.0,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+            "enzyme_mmol_gdw": 5.209690023443605e-05,
+            "required_kcat_s_inv": 1.4610125233466829,
+            "log10_required_kcat": 0.1646539385879924,
+            "kinetic_success_probability": 0.6845439019847375,
+            "min_enzyme_mg_gdw_point_estimate": 0.449
+          },
+          {
+            "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+            "enzyme_mmol_gdw": 3.3795201081446433e-05,
+            "required_kcat_s_inv": 2.252219878396892,
+            "log10_required_kcat": 0.3526107872952016,
+            "kinetic_success_probability": 0.4853128743666933,
+            "min_enzyme_mg_gdw_point_estimate": 2.242
+          }
+        ]
+      },
+      "combined_success_proxy": {
+        "mean": 0.18529593768286212,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.875037482686475,
+        "warning": "proxy under independence and assumed enzyme budgets; not validated success probability"
+      },
+      "reactions": [
+        {
+          "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+          "enzyme": "TES1/PTE1",
+          "evidence_probability": 0.690906376713516,
+          "evidence_abstain": true,
+          "ood_distance": 8.618939242729803,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 2.0
+        },
+        {
+          "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+          "enzyme": "CYP52M1",
+          "evidence_probability": 0.6917567938204288,
+          "evidence_abstain": true,
+          "ood_distance": 10.12723694867336,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 2.0
+        }
+      ],
+      "next_experiment": {
+        "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+        "enzyme": "CYP52M1",
+        "priority_score": 3.2355699782653273,
+        "evidence_gap": 0.25285285285285286,
+        "ood_excess": 2.468029999779168,
+        "kinetic_risk": 0.5146871256333068,
+        "reason": "OOD evidence and/or kinetic feasibility is the dominant pathway decision risk"
+      },
+      "unresolved_due_to_ood": true,
+      "assumptions": {
+        "evidence_model": "calibrated reaction-reliability probability; weak Beta prior for OOD",
+        "kinetic_model": "normal distribution on log10(kcat) from the frozen prior",
+        "enzyme_budget": "user-specified mg/gDW per enzyme; not measured abundance",
+        "independence": "reactions and evidence/kinetic layers are sampled independently",
+        "stoichiometry": "one unit of required flux through every listed reaction",
+        "claim_boundary": "decision-support proxy; no biochemical validation or yield claim"
+      }
+    },
+    {
+      "pathway_id": "route_A_free_acid__enzyme_budget_5mg_gdw",
+      "evidence_support": {
+        "mean": 0.5582636790823945,
+        "p05": 0.09810194356999728,
+        "p50": 0.5776371289676968,
+        "p95": 0.9582841257718829,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.690906376713516,
+            "abstain_ood": true
+          },
+          {
+            "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.6917567938204288,
+            "abstain_ood": true
+          }
+        ]
+      },
+      "kinetic_feasibility": {
+        "mean": 0.47215,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 1.0,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+            "enzyme_mmol_gdw": 0.00013024225058609013,
+            "required_kcat_s_inv": 0.5844050093386731,
+            "log10_required_kcat": -0.23328607008404523,
+            "kinetic_success_probability": 0.780805554694953,
+            "min_enzyme_mg_gdw_point_estimate": 0.449
+          },
+          {
+            "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+            "enzyme_mmol_gdw": 8.448800270361608e-05,
+            "required_kcat_s_inv": 0.9008879513587569,
+            "log10_required_kcat": -0.04532922137683593,
+            "kinetic_success_probability": 0.6021639261026065,
+            "min_enzyme_mg_gdw_point_estimate": 2.242
+          }
+        ]
+      },
+      "combined_success_proxy": {
+        "mean": 0.26361324772117317,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.9105454441720261,
+        "warning": "proxy under independence and assumed enzyme budgets; not validated success probability"
+      },
+      "reactions": [
+        {
+          "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+          "enzyme": "TES1/PTE1",
+          "evidence_probability": 0.690906376713516,
+          "evidence_abstain": true,
+          "ood_distance": 8.618939242729803,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 5.0
+        },
+        {
+          "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+          "enzyme": "CYP52M1",
+          "evidence_probability": 0.6917567938204288,
+          "evidence_abstain": true,
+          "ood_distance": 10.12723694867336,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 5.0
+        }
+      ],
+      "next_experiment": {
+        "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+        "enzyme": "CYP52M1",
+        "priority_score": 3.118718926529414,
+        "evidence_gap": 0.25285285285285286,
+        "ood_excess": 2.468029999779168,
+        "kinetic_risk": 0.3978360738973935,
+        "reason": "OOD evidence and/or kinetic feasibility is the dominant pathway decision risk"
+      },
+      "unresolved_due_to_ood": true,
+      "assumptions": {
+        "evidence_model": "calibrated reaction-reliability probability; weak Beta prior for OOD",
+        "kinetic_model": "normal distribution on log10(kcat) from the frozen prior",
+        "enzyme_budget": "user-specified mg/gDW per enzyme; not measured abundance",
+        "independence": "reactions and evidence/kinetic layers are sampled independently",
+        "stoichiometry": "one unit of required flux through every listed reaction",
+        "claim_boundary": "decision-support proxy; no biochemical validation or yield claim"
+      }
+    },
+    {
+      "pathway_id": "route_A_free_acid__enzyme_budget_10mg_gdw",
+      "evidence_support": {
+        "mean": 0.5582636790823945,
+        "p05": 0.09810194356999728,
+        "p50": 0.5776371289676968,
+        "p95": 0.9582841257718829,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.690906376713516,
+            "abstain_ood": true
+          },
+          {
+            "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.6917567938204288,
+            "abstain_ood": true
+          }
+        ]
+      },
+      "kinetic_feasibility": {
+        "mean": 0.57905,
+        "p05": 0.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+            "enzyme_mmol_gdw": 0.00026048450117218026,
+            "required_kcat_s_inv": 0.29220250466933656,
+            "log10_required_kcat": -0.5343160657480264,
+            "kinetic_success_probability": 0.8407820412313467,
+            "min_enzyme_mg_gdw_point_estimate": 0.449
+          },
+          {
+            "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+            "enzyme_mmol_gdw": 0.00016897600540723216,
+            "required_kcat_s_inv": 0.45044397567937844,
+            "log10_required_kcat": -0.3463592170408171,
+            "kinetic_success_probability": 0.6853448401986854,
+            "min_enzyme_mg_gdw_point_estimate": 2.242
+          }
+        ]
+      },
+      "combined_success_proxy": {
+        "mean": 0.3226713553160652,
+        "p05": 0.0,
+        "p50": 0.20961467778303391,
+        "p95": 0.9266981674513458,
+        "warning": "proxy under independence and assumed enzyme budgets; not validated success probability"
+      },
+      "reactions": [
+        {
+          "reaction_id": "CAND_T2DEC_THIOESTERASE_P",
+          "enzyme": "TES1/PTE1",
+          "evidence_probability": 0.690906376713516,
+          "evidence_abstain": true,
+          "ood_distance": 8.618939242729803,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 10.0
+        },
+        {
+          "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+          "enzyme": "CYP52M1",
+          "evidence_probability": 0.6917567938204288,
+          "evidence_abstain": true,
+          "ood_distance": 10.12723694867336,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 10.0
+        }
+      ],
+      "next_experiment": {
+        "reaction_id": "CAND_T2DEC_OMEGA_HYDROXYLASE_P",
+        "enzyme": "CYP52M1",
+        "priority_score": 3.035538012433335,
+        "evidence_gap": 0.25285285285285286,
+        "ood_excess": 2.468029999779168,
+        "kinetic_risk": 0.31465515980131464,
+        "reason": "OOD evidence and/or kinetic feasibility is the dominant pathway decision risk"
+      },
+      "unresolved_due_to_ood": true,
+      "assumptions": {
+        "evidence_model": "calibrated reaction-reliability probability; weak Beta prior for OOD",
+        "kinetic_model": "normal distribution on log10(kcat) from the frozen prior",
+        "enzyme_budget": "user-specified mg/gDW per enzyme; not measured abundance",
+        "independence": "reactions and evidence/kinetic layers are sampled independently",
+        "stoichiometry": "one unit of required flux through every listed reaction",
+        "claim_boundary": "decision-support proxy; no biochemical validation or yield claim"
+      }
+    },
+    {
+      "pathway_id": "route_B_coa_bound__enzyme_budget_0.5mg_gdw",
+      "evidence_support": {
+        "mean": 0.5582636790823945,
+        "p05": 0.09810194356999728,
+        "p50": 0.5776371289676968,
+        "p95": 0.9582841257718829,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.7179152444567698,
+            "abstain_ood": true
+          },
+          {
+            "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.7049166148663016,
+            "abstain_ood": true
+          }
+        ]
+      },
+      "kinetic_feasibility": {
+        "mean": 0.2055,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 1.0,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+            "enzyme_mmol_gdw": 8.448800270361608e-06,
+            "required_kcat_s_inv": 9.008879513587567,
+            "log10_required_kcat": 0.954670778623164,
+            "kinetic_success_probability": 0.38559422899763884,
+            "min_enzyme_mg_gdw_point_estimate": 1.212
+          },
+          {
+            "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+            "enzyme_mmol_gdw": 1.3024225058609013e-05,
+            "required_kcat_s_inv": 5.844050093386731,
+            "log10_required_kcat": 0.7667139299159548,
+            "kinetic_success_probability": 0.5352771661840705,
+            "min_enzyme_mg_gdw_point_estimate": 0.381
+          }
+        ]
+      },
+      "combined_success_proxy": {
+        "mean": 0.11508633295329473,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.7977208340343614,
+        "warning": "proxy under independence and assumed enzyme budgets; not validated success probability"
+      },
+      "reactions": [
+        {
+          "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+          "enzyme": "CYP52M1",
+          "evidence_probability": 0.7179152444567698,
+          "evidence_abstain": true,
+          "ood_distance": 9.814056381729923,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 0.5
+        },
+        {
+          "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+          "enzyme": "TES1/PTE1",
+          "evidence_probability": 0.7049166148663016,
+          "evidence_abstain": true,
+          "ood_distance": 9.063235010705654,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 0.5
+        }
+      ],
+      "next_experiment": {
+        "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+        "enzyme": "CYP52M1",
+        "priority_score": 3.228041246387031,
+        "evidence_gap": 0.25285285285285286,
+        "ood_excess": 2.3607826225318167,
+        "kinetic_risk": 0.6144057710023612,
+        "reason": "OOD evidence and/or kinetic feasibility is the dominant pathway decision risk"
+      },
+      "unresolved_due_to_ood": true,
+      "assumptions": {
+        "evidence_model": "calibrated reaction-reliability probability; weak Beta prior for OOD",
+        "kinetic_model": "normal distribution on log10(kcat) from the frozen prior",
+        "enzyme_budget": "user-specified mg/gDW per enzyme; not measured abundance",
+        "independence": "reactions and evidence/kinetic layers are sampled independently",
+        "stoichiometry": "one unit of required flux through every listed reaction",
+        "claim_boundary": "decision-support proxy; no biochemical validation or yield claim"
+      }
+    },
+    {
+      "pathway_id": "route_B_coa_bound__enzyme_budget_1mg_gdw",
+      "evidence_support": {
+        "mean": 0.5582636790823945,
+        "p05": 0.09810194356999728,
+        "p50": 0.5776371289676968,
+        "p95": 0.9582841257718829,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.7179152444567698,
+            "abstain_ood": true
+          },
+          {
+            "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.7049166148663016,
+            "abstain_ood": true
+          }
+        ]
+      },
+      "kinetic_feasibility": {
+        "mean": 0.2971,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 1.0,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+            "enzyme_mmol_gdw": 1.6897600540723217e-05,
+            "required_kcat_s_inv": 4.504439756793784,
+            "log10_required_kcat": 0.6536407829591828,
+            "kinetic_success_probability": 0.47486106310312437,
+            "min_enzyme_mg_gdw_point_estimate": 1.212
+          },
+          {
+            "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+            "enzyme_mmol_gdw": 2.6048450117218026e-05,
+            "required_kcat_s_inv": 2.9220250466933657,
+            "log10_required_kcat": 0.4656839342519736,
+            "kinetic_success_probability": 0.6237729008021075,
+            "min_enzyme_mg_gdw_point_estimate": 0.381
+          }
+        ]
+      },
+      "combined_success_proxy": {
+        "mean": 0.16528046433773735,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.8590689273258237,
+        "warning": "proxy under independence and assumed enzyme budgets; not validated success probability"
+      },
+      "reactions": [
+        {
+          "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+          "enzyme": "CYP52M1",
+          "evidence_probability": 0.7179152444567698,
+          "evidence_abstain": true,
+          "ood_distance": 9.814056381729923,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 1.0
+        },
+        {
+          "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+          "enzyme": "TES1/PTE1",
+          "evidence_probability": 0.7049166148663016,
+          "evidence_abstain": true,
+          "ood_distance": 9.063235010705654,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 1.0
+        }
+      ],
+      "next_experiment": {
+        "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+        "enzyme": "CYP52M1",
+        "priority_score": 3.1387744122815455,
+        "evidence_gap": 0.25285285285285286,
+        "ood_excess": 2.3607826225318167,
+        "kinetic_risk": 0.5251389368968756,
+        "reason": "OOD evidence and/or kinetic feasibility is the dominant pathway decision risk"
+      },
+      "unresolved_due_to_ood": true,
+      "assumptions": {
+        "evidence_model": "calibrated reaction-reliability probability; weak Beta prior for OOD",
+        "kinetic_model": "normal distribution on log10(kcat) from the frozen prior",
+        "enzyme_budget": "user-specified mg/gDW per enzyme; not measured abundance",
+        "independence": "reactions and evidence/kinetic layers are sampled independently",
+        "stoichiometry": "one unit of required flux through every listed reaction",
+        "claim_boundary": "decision-support proxy; no biochemical validation or yield claim"
+      }
+    },
+    {
+      "pathway_id": "route_B_coa_bound__enzyme_budget_2mg_gdw",
+      "evidence_support": {
+        "mean": 0.5582636790823945,
+        "p05": 0.09810194356999728,
+        "p50": 0.5776371289676968,
+        "p95": 0.9582841257718829,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.7179152444567698,
+            "abstain_ood": true
+          },
+          {
+            "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.7049166148663016,
+            "abstain_ood": true
+          }
+        ]
+      },
+      "kinetic_feasibility": {
+        "mean": 0.40185,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 1.0,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+            "enzyme_mmol_gdw": 3.3795201081446433e-05,
+            "required_kcat_s_inv": 2.252219878396892,
+            "log10_required_kcat": 0.3526107872952016,
+            "kinetic_success_probability": 0.5654135752464854,
+            "min_enzyme_mg_gdw_point_estimate": 1.212
+          },
+          {
+            "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+            "enzyme_mmol_gdw": 5.209690023443605e-05,
+            "required_kcat_s_inv": 1.4610125233466829,
+            "log10_required_kcat": 0.1646539385879924,
+            "kinetic_success_probability": 0.7061829242517732,
+            "min_enzyme_mg_gdw_point_estimate": 0.381
+          }
+        ]
+      },
+      "combined_success_proxy": {
+        "mean": 0.22392303015889023,
+        "p05": 0.0,
+        "p50": 0.0,
+        "p95": 0.8932667484064734,
+        "warning": "proxy under independence and assumed enzyme budgets; not validated success probability"
+      },
+      "reactions": [
+        {
+          "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+          "enzyme": "CYP52M1",
+          "evidence_probability": 0.7179152444567698,
+          "evidence_abstain": true,
+          "ood_distance": 9.814056381729923,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 2.0
+        },
+        {
+          "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+          "enzyme": "TES1/PTE1",
+          "evidence_probability": 0.7049166148663016,
+          "evidence_abstain": true,
+          "ood_distance": 9.063235010705654,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 2.0
+        }
+      ],
+      "next_experiment": {
+        "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+        "enzyme": "CYP52M1",
+        "priority_score": 3.0482219001381843,
+        "evidence_gap": 0.25285285285285286,
+        "ood_excess": 2.3607826225318167,
+        "kinetic_risk": 0.4345864247535146,
+        "reason": "OOD evidence and/or kinetic feasibility is the dominant pathway decision risk"
+      },
+      "unresolved_due_to_ood": true,
+      "assumptions": {
+        "evidence_model": "calibrated reaction-reliability probability; weak Beta prior for OOD",
+        "kinetic_model": "normal distribution on log10(kcat) from the frozen prior",
+        "enzyme_budget": "user-specified mg/gDW per enzyme; not measured abundance",
+        "independence": "reactions and evidence/kinetic layers are sampled independently",
+        "stoichiometry": "one unit of required flux through every listed reaction",
+        "claim_boundary": "decision-support proxy; no biochemical validation or yield claim"
+      }
+    },
+    {
+      "pathway_id": "route_B_coa_bound__enzyme_budget_5mg_gdw",
+      "evidence_support": {
+        "mean": 0.5582636790823945,
+        "p05": 0.09810194356999728,
+        "p50": 0.5776371289676968,
+        "p95": 0.9582841257718829,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.7179152444567698,
+            "abstain_ood": true
+          },
+          {
+            "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.7049166148663016,
+            "abstain_ood": true
+          }
+        ]
+      },
+      "kinetic_feasibility": {
+        "mean": 0.5423,
+        "p05": 0.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+            "enzyme_mmol_gdw": 8.448800270361608e-05,
+            "required_kcat_s_inv": 0.9008879513587569,
+            "log10_required_kcat": -0.04532922137683593,
+            "kinetic_success_probability": 0.6793200004866577,
+            "min_enzyme_mg_gdw_point_estimate": 1.212
+          },
+          {
+            "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+            "enzyme_mmol_gdw": 0.00013024225058609013,
+            "required_kcat_s_inv": 0.5844050093386731,
+            "log10_required_kcat": -0.23328607008404523,
+            "kinetic_success_probability": 0.8001518526888054,
+            "min_enzyme_mg_gdw_point_estimate": 0.381
+          }
+        ]
+      },
+      "combined_success_proxy": {
+        "mean": 0.3025385340344026,
+        "p05": 0.0,
+        "p50": 0.13761351799372673,
+        "p95": 0.921179725827224,
+        "warning": "proxy under independence and assumed enzyme budgets; not validated success probability"
+      },
+      "reactions": [
+        {
+          "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+          "enzyme": "CYP52M1",
+          "evidence_probability": 0.7179152444567698,
+          "evidence_abstain": true,
+          "ood_distance": 9.814056381729923,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 5.0
+        },
+        {
+          "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+          "enzyme": "TES1/PTE1",
+          "evidence_probability": 0.7049166148663016,
+          "evidence_abstain": true,
+          "ood_distance": 9.063235010705654,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 5.0
+        }
+      ],
+      "next_experiment": {
+        "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+        "enzyme": "CYP52M1",
+        "priority_score": 2.9343154748980123,
+        "evidence_gap": 0.25285285285285286,
+        "ood_excess": 2.3607826225318167,
+        "kinetic_risk": 0.32067999951334225,
+        "reason": "OOD evidence and/or kinetic feasibility is the dominant pathway decision risk"
+      },
+      "unresolved_due_to_ood": true,
+      "assumptions": {
+        "evidence_model": "calibrated reaction-reliability probability; weak Beta prior for OOD",
+        "kinetic_model": "normal distribution on log10(kcat) from the frozen prior",
+        "enzyme_budget": "user-specified mg/gDW per enzyme; not measured abundance",
+        "independence": "reactions and evidence/kinetic layers are sampled independently",
+        "stoichiometry": "one unit of required flux through every listed reaction",
+        "claim_boundary": "decision-support proxy; no biochemical validation or yield claim"
+      }
+    },
+    {
+      "pathway_id": "route_B_coa_bound__enzyme_budget_10mg_gdw",
+      "evidence_support": {
+        "mean": 0.5582636790823945,
+        "p05": 0.09810194356999728,
+        "p50": 0.5776371289676968,
+        "p95": 0.9582841257718829,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.7179152444567698,
+            "abstain_ood": true
+          },
+          {
+            "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+            "evidence_mean_used": 0.7471471471471471,
+            "prior_strength": 2.0,
+            "source": "weak_ood_prior",
+            "reported_probability": 0.7049166148663016,
+            "abstain_ood": true
+          }
+        ]
+      },
+      "kinetic_feasibility": {
+        "mean": 0.651,
+        "p05": 0.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "reactions": [
+          {
+            "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+            "enzyme_mmol_gdw": 0.00016897600540723216,
+            "required_kcat_s_inv": 0.45044397567937844,
+            "log10_required_kcat": -0.3463592170408171,
+            "kinetic_success_probability": 0.7560218792208799,
+            "min_enzyme_mg_gdw_point_estimate": 1.212
+          },
+          {
+            "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+            "enzyme_mmol_gdw": 0.00026048450117218026,
+            "required_kcat_s_inv": 0.29220250466933656,
+            "log10_required_kcat": -0.5343160657480264,
+            "kinetic_success_probability": 0.8574711195605927,
+            "min_enzyme_mg_gdw_point_estimate": 0.381
+          }
+        ]
+      },
+      "combined_success_proxy": {
+        "mean": 0.36276144992728393,
+        "p05": 0.0,
+        "p50": 0.3197869966010753,
+        "p95": 0.933502561517765,
+        "warning": "proxy under independence and assumed enzyme budgets; not validated success probability"
+      },
+      "reactions": [
+        {
+          "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+          "enzyme": "CYP52M1",
+          "evidence_probability": 0.7179152444567698,
+          "evidence_abstain": true,
+          "ood_distance": 9.814056381729923,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 10.0
+        },
+        {
+          "reaction_id": "CAND_10H2DA_COA_THIOESTERASE_P",
+          "enzyme": "TES1/PTE1",
+          "evidence_probability": 0.7049166148663016,
+          "evidence_abstain": true,
+          "ood_distance": 9.063235010705654,
+          "ood_threshold": 2.920169937779727,
+          "enzyme_budget_mg_gdw": 10.0
+        }
+      ],
+      "next_experiment": {
+        "reaction_id": "CAND_T2DEC_COA_OMEGA_HYDROXYLASE_P",
+        "enzyme": "CYP52M1",
+        "priority_score": 2.85761359616379,
+        "evidence_gap": 0.25285285285285286,
+        "ood_excess": 2.3607826225318167,
+        "kinetic_risk": 0.24397812077912007,
+        "reason": "OOD evidence and/or kinetic feasibility is the dominant pathway decision risk"
+      },
+      "unresolved_due_to_ood": true,
+      "assumptions": {
+        "evidence_model": "calibrated reaction-reliability probability; weak Beta prior for OOD",
+        "kinetic_model": "normal distribution on log10(kcat) from the frozen prior",
+        "enzyme_budget": "user-specified mg/gDW per enzyme; not measured abundance",
+        "independence": "reactions and evidence/kinetic layers are sampled independently",
+        "stoichiometry": "one unit of required flux through every listed reaction",
+        "claim_boundary": "decision-support proxy; no biochemical validation or yield claim"
+      }
+    }
+  ],
+  "claim_boundary": "Decision-support proxy under independence and assumed enzyme budgets. Both pathways contain OOD reactions and are unresolved; no biochemical validation, titer, yield, or industrial-performance claim is made."
+}
