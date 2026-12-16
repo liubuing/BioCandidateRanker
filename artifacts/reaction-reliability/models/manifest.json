@@ -1,0 +1,104 @@
+{
+  "build": "calibrated_reaction_reliability_models",
+  "date": "2026-12-16",
+  "inputs": {
+    "benchmark": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\reaction-reliability\\benchmark.csv",
+      "sha256": "5a946883ac06743362e53747a274fe34bb7720d570fb4f87662d280f071054b0"
+    },
+    "candidate_extension": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\reaction-reliability\\candidate_extension_10h2da.csv",
+      "sha256": "03223eb07bd46515eb426d4e7e12b88ea5a83caeb5801b33f915da802364d74e"
+    }
+  },
+  "feature_contract": [
+    "n_reactants",
+    "n_products",
+    "n_metabolites",
+    "n_genes",
+    "has_gpr",
+    "gpr_and_count",
+    "gpr_or_count",
+    "n_compartments",
+    "is_transport",
+    "has_peroxisome",
+    "has_mitochondrion",
+    "has_er",
+    "formula_coverage",
+    "charge_coverage",
+    "element_balance_known",
+    "element_balanced",
+    "max_element_imbalance",
+    "charge_balance_known",
+    "charge_balanced",
+    "charge_imbalance",
+    "carbon_delta",
+    "n_known_metabolites",
+    "n_underground_metabolites",
+    "known_metabolite_fraction",
+    "connects_known_and_underground",
+    "known_neighbor_count",
+    "underground_neighbor_count",
+    "known_neighbor_fraction",
+    "reversible",
+    "lower_bound",
+    "upper_bound",
+    "has_atp",
+    "has_nad",
+    "has_nadp",
+    "has_fad",
+    "has_fmn",
+    "has_coa",
+    "has_o2",
+    "has_heme",
+    "has_quinone"
+  ],
+  "calibration": "inner grouped cross-fitted Platt scaling; outer grouped CV",
+  "ood": "kNN distance; abstain above training 95th percentile",
+  "prequential": "one frozen scoring record per outer fold; predictions hashed before any update",
+  "models": {
+    "known_crossref": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\reaction-reliability\\models\\known_crossref.joblib",
+      "sha256": "db9370905745161a1db0384f3875d5642fca237eee81df052a28ea48e5770416"
+    },
+    "underground_rule_quality": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\reaction-reliability\\models\\underground_rule_quality.joblib",
+      "sha256": "fe546826307e62e58b45b0c176b652c4c6cbfff16fba00a55468d9796fccdfbc"
+    }
+  },
+  "outputs": {
+    "candidate_extension_scored.csv": {
+      "sha256": "46b3e42e214d4d041ed78d3d2389f347327ca34b772257f2909d10033f0bb156",
+      "size_bytes": 3287
+    },
+    "cv_predictions.csv": {
+      "sha256": "9a86e1003eb9775f52008375daf584be32ed48e25eac414920d1fddcacdbee12",
+      "size_bytes": 1472340
+    },
+    "known_crossref.joblib": {
+      "sha256": "db9370905745161a1db0384f3875d5642fca237eee81df052a28ea48e5770416",
+      "size_bytes": 13264636
+    },
+    "metrics.json": {
+      "sha256": "97c23e9b8adcdcd9fdc1066f528a11dce0d5e3bc8080aa805c5d9d9998de2e51",
+      "size_bytes": 1636
+    },
+    "prequential_known_crossref.jsonl": {
+      "sha256": "0d0e84f769539cb02837deac2721050e2ee4ab7a2c08268de018c465a7041aeb",
+      "size_bytes": 2142
+    },
+    "prequential_underground_rule_quality.jsonl": {
+      "sha256": "075c26d85e90394a30d998b078b6bd60fbb3ed2b64ebb3ffae0849434313c74c",
+      "size_bytes": 2190
+    },
+    "rxnu_stress_test.json": {
+      "sha256": "f35c7c5b1bf1afb2c05ad58e563b9a6b78ccd51bb15e01adc6b5571b11cf1d7c",
+      "size_bytes": 373
+    },
+    "underground_rule_quality.joblib": {
+      "sha256": "fe546826307e62e58b45b0c176b652c4c6cbfff16fba00a55468d9796fccdfbc",
+      "size_bytes": 22075812
+    }
+  },
+  "claim_boundary": "Calibrated evidence-stratification models with OOD abstention. They do not validate underground reactions, do not predict pathway yield, and do not turn evidence tiers into biochemical truth."
+}

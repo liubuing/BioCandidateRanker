@@ -1,0 +1,10 @@
+{
+  "task": "underground_rule_quality",
+  "stress_set": "review_required (rxnu; excluded from training)",
+  "rows": 51,
+  "abstention_rate": 1.0,
+  "median_ood_distance": 4.081799682877936,
+  "ood_threshold": 2.920169937779727,
+  "median_probability": 0.7083389259688518,
+  "claim_boundary": "stress test only; review_required is not an OOD ground-truth label"
+}
