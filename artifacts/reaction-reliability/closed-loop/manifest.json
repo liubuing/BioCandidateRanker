@@ -1,0 +1,46 @@
+{
+  "build": "10h2da_closed_loop_synthetic_demo",
+  "date": "2026-12-16",
+  "synthetic": true,
+  "inputs": {
+    "scored_candidates": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\reaction-reliability\\models\\candidate_extension_scored.csv",
+      "sha256": "46b3e42e214d4d041ed78d3d2389f347327ca34b772257f2909d10033f0bb156"
+    },
+    "kcat_predictions": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\10h2da-yeast-prediction\\task1_10h2da_pathway-predictions.json",
+      "sha256": "5526a524c2e961ffa7d02c14724c474b425db312867a08d1827d30068f9502e6"
+    },
+    "candidate_inputs": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\10h2da-yeast-prediction\\task1_10h2da_pathway.json",
+      "sha256": "39637dbb94a1990e7f67c2f41baed34c9c56baec4b7c7cd2aa5e1da1d63ae1e4"
+    },
+    "pilot": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\fusion-yeast-pilot\\pilot_results.json",
+      "sha256": "0bffa96f67e09d14283613d5428a0f44c5d4eab1571580767d23046ac1858dec"
+    },
+    "reliability_metrics": {
+      "path": "D:\\biological\\BioCandidateRanker\\artifacts\\reaction-reliability\\models\\metrics.json",
+      "sha256": "97c23e9b8adcdcd9fdc1066f528a11dce0d5e3bc8080aa805c5d9d9998de2e51"
+    }
+  },
+  "outputs": {
+    "closed_loop_demo.json": {
+      "sha256": "01676eb58e1e5ffb24fcce0fb0c98c3db54fabaf718fb05d4b9d99b0757d91ae",
+      "size_bytes": 23285
+    },
+    "decision_changes.csv": {
+      "sha256": "45c47bd7079e4172ab2a3e2f6c8898f6327987d055362425bd2bdea7aa4ad111",
+      "size_bytes": 551
+    },
+    "experiment_requests.csv": {
+      "sha256": "7709b8661acae6610a1e0c2ef3a84047221a0dbbff065f9a7c4bf2818266081c",
+      "size_bytes": 2132
+    },
+    "prequential_records.csv": {
+      "sha256": "fea70db0eb8f1c1204e48d8b54b20de814e0daae7c0c7c965c301ef5cb468920",
+      "size_bytes": 682
+    }
+  },
+  "claim_boundary": "ALL MEASUREMENTS ARE SYNTHETIC; demonstration only, not biological evidence."
+}
