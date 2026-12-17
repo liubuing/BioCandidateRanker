@@ -1,0 +1,79 @@
+{
+  "biocandidate_prior": {
+    "name": "biocandidate_prior",
+    "version": "full-homology-baseline",
+    "license": "project-internal",
+    "tasks": [
+      "log10_kcat"
+    ],
+    "input_contract": [
+      "sequence",
+      "substrate_smiles",
+      "organism",
+      "ec",
+      "reaction"
+    ],
+    "output_contract": [
+      "log10_kcat",
+      "standard_deviation"
+    ],
+    "status": "ready",
+    "artifact_root": "artifacts/full-homology-baseline/best.pt",
+    "notes": "Frozen project prior; predictions are uncalibrated."
+  },
+  "catapro_mode_b": {
+    "name": "catapro_mode_b",
+    "version": "catapro-mode-b-protocol-v1",
+    "license": "MIT (upstream CataPro)",
+    "tasks": [
+      "log10_kcat"
+    ],
+    "input_contract": [
+      "sequence",
+      "substrate_smiles"
+    ],
+    "output_contract": [
+      "log10_kcat"
+    ],
+    "status": "ready",
+    "artifact_root": "artifacts/catapro-mode-b/full",
+    "notes": "Three frozen seeds; ProtT5 + MolT5 + MACCS features."
+  },
+  "catpred_mode_b": {
+    "name": "catpred_mode_b",
+    "version": "catpred-internal-test-protocol-v1",
+    "license": "MIT (upstream CatPred)",
+    "tasks": [
+      "log10_kcat"
+    ],
+    "input_contract": [
+      "sequence",
+      "substrate_smiles",
+      "pdbpath"
+    ],
+    "output_contract": [
+      "log10_kcat"
+    ],
+    "status": "blocked_missing_candidate_pdb",
+    "artifact_root": "artifacts/catpred-mode-b/full-recoverable",
+    "notes": "Checkpoints exist, but the 10-HDA roster has no matched PDB structures; no structure is fabricated."
+  },
+  "unikp_mode_b": {
+    "name": "unikp_mode_b",
+    "version": "sota-homology-cold-comparison-v1",
+    "license": "upstream UniKP; local retrained ExtraTrees artifacts",
+    "tasks": [
+      "log10_kcat"
+    ],
+    "input_contract": [
+      "sequence",
+      "substrate_smiles"
+    ],
+    "output_contract": [
+      "log10_kcat"
+    ],
+    "status": "ready",
+    "artifact_root": "artifacts/external/sota-homology-cold/unikp-mode-b",
+    "notes": "Three frozen seeds; SMILES transformer + ProtT5 features."
+  }
+}

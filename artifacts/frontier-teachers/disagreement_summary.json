@@ -1,0 +1,282 @@
+{
+  "teachers": [
+    "biocandidate_prior",
+    "catapro_mode_b",
+    "unikp_mode_b"
+  ],
+  "candidates": 18,
+  "pairwise": {
+    "biocandidate_prior__catapro_mode_b": {
+      "spearman": 0.2714138286893705,
+      "p_value": 0.27595238461589006,
+      "pearson": 0.283651132715063
+    },
+    "biocandidate_prior__unikp_mode_b": {
+      "spearman": 0.7647058823529412,
+      "p_value": 0.0002187930976939265,
+      "pearson": 0.7506304927330357
+    },
+    "catapro_mode_b__unikp_mode_b": {
+      "spearman": 0.5190918472652218,
+      "p_value": 0.02727852870001697,
+      "pearson": 0.43729968107036465
+    }
+  },
+  "top_disagreement": [
+    {
+      "candidate_id": "ALD3_P54114_10oxo",
+      "biocandidate_prior": 1.3260629177093506,
+      "catapro_mode_b": -0.16713672379652658,
+      "unikp_mode_b": 0.7704632083740545,
+      "teacher_mean": 0.6431298007622929,
+      "teacher_std": 0.6162097261316352,
+      "teacher_range": 1.4931996415058773
+    },
+    {
+      "candidate_id": "ALD2_P47771_10oxo",
+      "biocandidate_prior": 1.3419208526611328,
+      "catapro_mode_b": -0.02894262472788493,
+      "unikp_mode_b": 0.6985969773804234,
+      "teacher_mean": 0.6705250684378904,
+      "teacher_std": 0.5600045788286234,
+      "teacher_range": 1.3708634773890178
+    },
+    {
+      "candidate_id": "HFD1_Q04458_10oxo",
+      "biocandidate_prior": 0.6583178639411926,
+      "catapro_mode_b": -0.5074029664198557,
+      "unikp_mode_b": 0.6021894331518224,
+      "teacher_mean": 0.2510347768910531,
+      "teacher_std": 0.5367857785278515,
+      "teacher_range": 1.1657208303610482
+    },
+    {
+      "candidate_id": "ALD6_P54115_10oxo",
+      "biocandidate_prior": 1.2313320636749268,
+      "catapro_mode_b": 0.15825629234313965,
+      "unikp_mode_b": 0.9595519293782392,
+      "teacher_mean": 0.7830467617987685,
+      "teacher_std": 0.45551323317149284,
+      "teacher_range": 1.073075771331787
+    },
+    {
+      "candidate_id": "ADH1_P00330_10HDA",
+      "biocandidate_prior": 1.2447848320007324,
+      "catapro_mode_b": 0.2813270017504692,
+      "unikp_mode_b": 1.242745695113229,
+      "teacher_mean": 0.9229525096214769,
+      "teacher_std": 0.45369851133607647,
+      "teacher_range": 0.9634578302502632
+    },
+    {
+      "candidate_id": "TES1_P41903_10HOdec2enoylCoA",
+      "biocandidate_prior": 0.8842030167579651,
+      "catapro_mode_b": -0.14531494677066803,
+      "unikp_mode_b": 0.5615060496783756,
+      "teacher_mean": 0.43346470655522423,
+      "teacher_std": 0.42994011092137113,
+      "teacher_range": 1.0295179635286331
+    },
+    {
+      "candidate_id": "ADH2_P00331_10HDA",
+      "biocandidate_prior": 1.2065043449401855,
+      "catapro_mode_b": 0.33123739063739777,
+      "unikp_mode_b": 1.2654087688477424,
+      "teacher_mean": 0.9343835014751086,
+      "teacher_std": 0.42716613165758854,
+      "teacher_range": 0.9341713782103447
+    },
+    {
+      "candidate_id": "TES1_P41903_dec2enoylCoA",
+      "biocandidate_prior": 0.8139066100120544,
+      "catapro_mode_b": -0.09316385785738628,
+      "unikp_mode_b": 0.5484961981161341,
+      "teacher_mean": 0.42307965009026743,
+      "teacher_std": 0.3807809442967307,
+      "teacher_range": 0.9070704678694407
+    },
+    {
+      "candidate_id": "CYP505_Q9Y8G7_dec2enoicAcid_control",
+      "biocandidate_prior": 0.4536736011505127,
+      "catapro_mode_b": 1.2580756942431133,
+      "unikp_mode_b": 0.7609997242410621,
+      "teacher_mean": 0.8242496732115626,
+      "teacher_std": 0.33142731619116467,
+      "teacher_range": 0.8044020930926006
+    },
+    {
+      "candidate_id": "SFA1_P32771_10HDA",
+      "biocandidate_prior": 1.3611555099487305,
+      "catapro_mode_b": 0.6296176314353943,
+      "unikp_mode_b": 1.1039714798294422,
+      "teacher_mean": 1.0315815404045223,
+      "teacher_std": 0.3030040092390482,
+      "teacher_range": 0.7315378785133362
+    }
+  ],
+  "per_candidate": [
+    {
+      "candidate_id": "ADH1_P00330_10HDA",
+      "biocandidate_prior": 1.2447848320007324,
+      "catapro_mode_b": 0.2813270017504692,
+      "unikp_mode_b": 1.242745695113229,
+      "teacher_mean": 0.9229525096214769,
+      "teacher_std": 0.45369851133607647,
+      "teacher_range": 0.9634578302502632
+    },
+    {
+      "candidate_id": "ADH2_P00331_10HDA",
+      "biocandidate_prior": 1.2065043449401855,
+      "catapro_mode_b": 0.33123739063739777,
+      "unikp_mode_b": 1.2654087688477424,
+      "teacher_mean": 0.9343835014751086,
+      "teacher_std": 0.42716613165758854,
+      "teacher_range": 0.9341713782103447
+    },
+    {
+      "candidate_id": "ALD2_P47771_10oxo",
+      "biocandidate_prior": 1.3419208526611328,
+      "catapro_mode_b": -0.02894262472788493,
+      "unikp_mode_b": 0.6985969773804234,
+      "teacher_mean": 0.6705250684378904,
+      "teacher_std": 0.5600045788286234,
+      "teacher_range": 1.3708634773890178
+    },
+    {
+      "candidate_id": "ALD3_P54114_10oxo",
+      "biocandidate_prior": 1.3260629177093506,
+      "catapro_mode_b": -0.16713672379652658,
+      "unikp_mode_b": 0.7704632083740545,
+      "teacher_mean": 0.6431298007622929,
+      "teacher_std": 0.6162097261316352,
+      "teacher_range": 1.4931996415058773
+    },
+    {
+      "candidate_id": "ALD6_P54115_10oxo",
+      "biocandidate_prior": 1.2313320636749268,
+      "catapro_mode_b": 0.15825629234313965,
+      "unikp_mode_b": 0.9595519293782392,
+      "teacher_mean": 0.7830467617987685,
+      "teacher_std": 0.45551323317149284,
+      "teacher_range": 1.073075771331787
+    },
+    {
+      "candidate_id": "CYP505_Q9Y8G7_dec2enoicAcid_control",
+      "biocandidate_prior": 0.4536736011505127,
+      "catapro_mode_b": 1.2580756942431133,
+      "unikp_mode_b": 0.7609997242410621,
+      "teacher_mean": 0.8242496732115626,
+      "teacher_std": 0.33142731619116467,
+      "teacher_range": 0.8044020930926006
+    },
+    {
+      "candidate_id": "CYP52M1_B8QHP1_dec2enoicAcid_routeA",
+      "biocandidate_prior": 0.30306804180145264,
+      "catapro_mode_b": -0.09139927476644516,
+      "unikp_mode_b": 0.13330065623846418,
+      "teacher_mean": 0.1149898077578239,
+      "teacher_std": 0.16156027015560942,
+      "teacher_range": 0.3944673165678978
+    },
+    {
+      "candidate_id": "CYP52M1_B8QHP1_dec2enoylCoA_routeB",
+      "biocandidate_prior": 0.5703019499778748,
+      "catapro_mode_b": -0.13128556062777838,
+      "unikp_mode_b": 0.2944707393671577,
+      "teacher_mean": 0.24449570957241798,
+      "teacher_std": 0.2885935855855638,
+      "teacher_range": 0.7015875106056532
+    },
+    {
+      "candidate_id": "CYP52M1_B8QHP1_decanoicAcid_anchor",
+      "biocandidate_prior": -0.025482751429080963,
+      "catapro_mode_b": -0.33671316504478455,
+      "unikp_mode_b": 0.1384791839207891,
+      "teacher_mean": -0.0745722441843588,
+      "teacher_std": 0.19707743969158034,
+      "teacher_range": 0.4751923489655736
+    },
+    {
+      "candidate_id": "FAA2_P39518_10H2DA",
+      "biocandidate_prior": 0.4329751133918762,
+      "catapro_mode_b": 0.37116319437821704,
+      "unikp_mode_b": 0.5756416212235352,
+      "teacher_mean": 0.4599266429978761,
+      "teacher_std": 0.08562571838087493,
+      "teacher_range": 0.2044784268453182
+    },
+    {
+      "candidate_id": "FAA2_P39518_decanoicAcid",
+      "biocandidate_prior": 0.30933043360710144,
+      "catapro_mode_b": 0.29906271149714786,
+      "unikp_mode_b": 0.6304834622446485,
+      "teacher_mean": 0.41295886911629925,
+      "teacher_std": 0.15387022235436418,
+      "teacher_range": 0.3314207507475006
+    },
+    {
+      "candidate_id": "FOX2_Q02207_10HOdec2enoylCoA",
+      "biocandidate_prior": 1.4570467472076416,
+      "catapro_mode_b": 0.9684329032897949,
+      "unikp_mode_b": 0.8456923236915704,
+      "teacher_mean": 1.0903906580630023,
+      "teacher_std": 0.26406290696241086,
+      "teacher_range": 0.6113544235160712
+    },
+    {
+      "candidate_id": "HFD1_Q04458_10oxo",
+      "biocandidate_prior": 0.6583178639411926,
+      "catapro_mode_b": -0.5074029664198557,
+      "unikp_mode_b": 0.6021894331518224,
+      "teacher_mean": 0.2510347768910531,
+      "teacher_std": 0.5367857785278515,
+      "teacher_range": 1.1657208303610482
+    },
+    {
+      "candidate_id": "POT1_P27796_3oxodecanoylCoA",
+      "biocandidate_prior": 1.176283836364746,
+      "catapro_mode_b": 1.0473423798878987,
+      "unikp_mode_b": 0.7163358082003333,
+      "teacher_mean": 0.979987341484326,
+      "teacher_std": 0.1937189941673986,
+      "teacher_range": 0.4599480281644128
+    },
+    {
+      "candidate_id": "POX1_P13711_decanoylCoA",
+      "biocandidate_prior": 0.9717349410057068,
+      "catapro_mode_b": 0.45034660895665485,
+      "unikp_mode_b": 0.6431367733688467,
+      "teacher_mean": 0.6884061077770695,
+      "teacher_std": 0.21524936341763512,
+      "teacher_range": 0.521388332049052
+    },
+    {
+      "candidate_id": "SFA1_P32771_10HDA",
+      "biocandidate_prior": 1.3611555099487305,
+      "catapro_mode_b": 0.6296176314353943,
+      "unikp_mode_b": 1.1039714798294422,
+      "teacher_mean": 1.0315815404045223,
+      "teacher_std": 0.3030040092390482,
+      "teacher_range": 0.7315378785133362
+    },
+    {
+      "candidate_id": "TES1_P41903_10HOdec2enoylCoA",
+      "biocandidate_prior": 0.8842030167579651,
+      "catapro_mode_b": -0.14531494677066803,
+      "unikp_mode_b": 0.5615060496783756,
+      "teacher_mean": 0.43346470655522423,
+      "teacher_std": 0.42994011092137113,
+      "teacher_range": 1.0295179635286331
+    },
+    {
+      "candidate_id": "TES1_P41903_dec2enoylCoA",
+      "biocandidate_prior": 0.8139066100120544,
+      "catapro_mode_b": -0.09316385785738628,
+      "unikp_mode_b": 0.5484961981161341,
+      "teacher_mean": 0.42307965009026743,
+      "teacher_std": 0.3807809442967307,
+      "teacher_range": 0.9070704678694407
+    }
+  ],
+  "claim_boundary": "No ground-truth labels for these candidates. Disagreement identifies where teacher reliability is uncertain; it does not identify the correct teacher."
+}
