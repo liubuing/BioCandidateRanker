@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · BioCandidateRanker 实验数据录入</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #fff; --ink: #14181f; --muted: #5c6675;
+  --line: #e2e6ec; --accent: #2c6fbb; --bad: #b3261e; --bad-bg: #fdecea;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); min-height: 100vh;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  font: 14px/1.55 -apple-system, "Segoe UI", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 22px 24px; width: 100%; max-width: 460px; }
+h1 { margin: 0 0 8px; font-size: 18px; }
+p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+label { display: block; font-size: 12px; color: var(--muted); margin: 14px 0 4px; }
+input { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px;
+  font: 13px ui-monospace, Menlo, Consolas, monospace; background: #fbfcfe; }
+button.primary { background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+  padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; margin-top: 12px; width: 100%; }
+button.primary:disabled { opacity: .55; cursor: wait; }
+.error { background: var(--bad-bg); color: var(--bad); border-radius: 8px;
+  padding: 10px 14px; margin: 12px 0 0; font-size: 13px; white-space: pre-wrap; }
+.note { font-size: 12px; margin-top: 14px; }
+a { color: var(--accent); }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main class="panel">
+  <h1>实验数据录入 · 登录</h1>
+  <p>这台服务器在局域网内开放。请用负责人发给你的<b>登录链接</b>打开本页（钥匙随链接自动填写），
+     或把钥匙粘贴到下面。实验员钥匙只能上传和查看；负责人钥匙还能新建 campaign、更改数据流。</p>
+  <div id="error" class="error" hidden></div>
+  <label for="key">钥匙</label>
+  <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴负责人给的钥匙">
+  <button class="primary" id="btn-login">登录</button>
+  <p class="note" id="status">正在检查登录状态…</p>
+  <p class="note">钥匙只出现在服务器启动时打印的登录链接里；服务器重启后需要重新登录。</p>
+</main>
+
+<script>
+'use strict';
+
+// A "next" parameter may only name a path on this site: never another host.
+function safeNext(value) {
+  return value && value.startsWith('/') && !value.startsWith('//') ? value : '/';
+}
+
+async function post(path, body) {
+  const response = await fetch(path, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || response.statusText);
+  return payload;
+}
+
+function showError(message) {
+  const box = document.getElementById('error');
+  box.textContent = message;
+  box.hidden = !message;
+}
+
+async function login(key) {
+  const button = document.getElementById('btn-login');
+  const next = safeNext(new URLSearchParams(location.search).get('next'));
+  showError('');
+  button.disabled = true;
+  try {
+    await post('/api/auth/login', { key });
+    location.replace(next);
+  } catch (error) {
+    button.disabled = false;
+    showError(error.message || String(error));
+    document.getElementById('key').select();
+  }
+}
+
+// The key travels in the URL fragment, which a browser never sends to the
+// server. Take it out of the address bar before doing anything else.
+function takeKey() {
+  const key = (new URLSearchParams(location.hash.slice(1)).get('k') || '').trim();
+  if (key) history.replaceState(null, '', location.pathname + location.search);
+  return key;
+}
+
+async function autoLogin() {
+  const key = takeKey();
+  if (!key) return false;
+  document.getElementById('status').textContent = '正在登录…';
+  await login(key);
+  return true;
+}
+
+(async function init() {
+  let role = null;
+  try {
+    role = (await (await fetch('/api/auth/role', { cache: 'no-store' })).json()).role;
+  } catch (error) { /* the server will say so on the next request */ }
+  if (role) { location.replace(safeNext(new URLSearchParams(location.search).get('next'))); return; }
+  if (await autoLogin()) return;
+
+  document.getElementById('status').textContent = '尚未登录。';
+  document.getElementById('btn-login').addEventListener('click', () => {
+    login(document.getElementById('key').value.trim());
+  });
+  document.getElementById('key').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') login(event.target.value.trim());
+  });
+  // a login link pasted into a tab that already shows this page changes only
+  // the fragment, which loads nothing: react to it all the same
+  window.addEventListener('hashchange', () => { autoLogin(); });
+  document.getElementById('key').focus();
+})();
+</script>
+</body>
+</html>

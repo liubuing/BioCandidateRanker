@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验数据录入 · BioCandidateRanker</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #fff; --ink: #14181f; --muted: #5c6675;
+  --line: #e2e6ec; --accent: #2c6fbb; --ok: #1f7a4d; --bad: #b3261e; --warn: #a8620a;
+  --ok-bg: #e8f5ee; --bad-bg: #fdecea; --warn-bg: #fdf3e3; --info: #2c5f8a; --info-bg: #eaf2fa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.55 -apple-system, "Segoe UI", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif; }
+header { background: var(--panel); border-bottom: 1px solid var(--line); padding: 16px 24px;
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 18px; }
+header .meta { color: var(--muted); font-size: 12.5px; }
+header .spacer { flex: 1; }
+header a { color: var(--accent); font-size: 13px; text-decoration: none; }
+header a:hover { text-decoration: underline; }
+nav { display: flex; gap: 2px; padding: 0 24px; background: var(--panel);
+  border-bottom: 1px solid var(--line); overflow-x: auto; }
+nav button { border: 0; background: none; padding: 11px 15px; cursor: pointer;
+  font: inherit; font-weight: 500; color: var(--muted);
+  border-bottom: 2px solid transparent; white-space: nowrap; }
+nav button:hover { color: var(--ink); }
+nav button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+nav .count { display: inline-block; min-width: 18px; padding: 0 6px; margin-left: 6px;
+  border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; text-align: center; }
+main { padding: 20px 24px 60px; max-width: 1280px; }
+section[hidden] { display: none; }
+h2 { font-size: 15.5px; margin: 0 0 12px; }
+h3 { font-size: 12.5px; margin: 16px 0 8px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .05em; }
+.grid { display: grid; grid-template-columns: 390px 1fr; gap: 16px; align-items: start; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+@media (max-width: 980px) { .grid, .two { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+label:first-child { margin-top: 0; }
+input, select { width: 100%; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 7px; font: inherit; font-size: 13px; background: #fbfcfe; }
+button.primary { background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+  padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; margin-top: 12px; }
+button.primary:disabled { opacity: .55; cursor: not-allowed; }
+button.ghost { background: none; border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 12px; font: inherit; font-size: 12.5px; cursor: pointer; color: var(--muted); }
+button.ghost:hover { color: var(--ink); }
+button.ghost:disabled { opacity: .55; cursor: not-allowed; }
+button.link { border: 0; background: none; padding: 0; color: var(--accent); font: inherit;
+  font-size: 12px; cursor: pointer; text-decoration: underline; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px;
+  font-weight: 600; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.dim { background: #eef1f5; color: var(--muted); }
+.error, .notice { border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px;
+  white-space: pre-wrap; }
+.error { background: var(--bad-bg); color: var(--bad); }
+.notice { background: var(--ok-bg); color: var(--ok); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 14px; }
+.card-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  align-items: baseline; }
+.card-head .cid { font-weight: 650; }
+.head-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px 14px; margin: 12px 0 4px; }
+.fact .k { display: block; color: var(--muted); font-size: 11.5px; }
+.fact .v { font-size: 15px; font-variant-numeric: tabular-nums; }
+.fact .v small { color: var(--muted); font-size: 11.5px; font-weight: 400; }
+.fact .v small.ci { display: block; }
+.wells-head { margin: 10px 0 8px; font-size: 13px; }
+.wells { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.well { margin: 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.well.bad { border-color: var(--bad); }
+.well.picking { border-color: var(--accent); }
+.well svg { width: 100%; height: auto; display: block; }
+.well .cap { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+.well .cap b { color: var(--ink); }
+.bad-text { color: var(--bad); }
+.picked { color: var(--accent); }
+svg .axis { stroke: #b9c1cc; stroke-width: 1; }
+svg .gridline { stroke: #eef1f5; stroke-width: 1; }
+svg text { fill: var(--muted); font-size: 10px; }
+svg .band { fill: var(--accent); opacity: .12; }
+svg .fit { stroke: var(--accent); stroke-width: 1.6; }
+svg .curve { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+svg .pt { fill: #c3ccd8; }
+svg .pt.in { fill: var(--accent); }
+svg .err { stroke: var(--accent); stroke-width: 1; }
+svg .marker { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 2; }
+svg .band95 { fill: var(--accent); opacity: .16; }
+svg .pred { fill: var(--accent); }
+svg .meas { fill: var(--ink); stroke: #fff; stroke-width: 1.2; }
+svg .diag { stroke: #b9c1cc; stroke-width: 1; stroke-dasharray: 4 3; }
+svg .pt.scored { fill: var(--accent); opacity: .85; }
+svg .pt.outside { fill: var(--bad); opacity: .9; }
+svg .zero { stroke: #5c6675; stroke-width: 1; }
+svg .bar { fill: var(--accent); opacity: .7; }
+svg .bar.outside { fill: var(--bad); opacity: .8; }
+svg .run { stroke: var(--warn); stroke-width: 1.8; fill: none; }
+svg .limit { stroke: var(--bad); stroke-width: 1; stroke-dasharray: 3 3; }
+.score { border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 10px; }
+.score-head { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; margin-bottom: 8px; }
+.score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 14px; align-items: start; }
+.score .fact .s { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.score .strip { margin-top: 6px; }
+.score .strip svg { width: 100%; height: 58px; display: block; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;
+  margin-bottom: 14px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.kpi .k { color: var(--muted); font-size: 12px; }
+.kpi .v { font-size: 23px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.kpi .s { color: var(--muted); font-size: 12px; }
+.chart { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.chart h4 { margin: 0 0 8px; font-size: 13.5px; }
+.chart svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.toolbar select { width: auto; }
+.empty { color: var(--muted); font-size: 13px; padding: 18px 4px; }
+svg.clickable { cursor: crosshair; }
+.msg { padding: 6px 10px; border-radius: 6px; font-size: 12.5px; margin: 6px 0; white-space: pre-wrap; }
+.msg.warn { background: var(--warn-bg); color: var(--warn); }
+.msg.fail { background: var(--bad-bg); color: var(--bad); }
+.msg.info { background: var(--info-bg); color: var(--info); }
+table { width: 100%; border-collapse: collapse; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 8px 11px; border-bottom: 1px solid var(--line);
+  font-size: 12.5px; vertical-align: top; }
+th { background: #fafbfc; color: var(--muted); font-weight: 600; font-size: 12px;
+  letter-spacing: .02em; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+table.checks tr.fail td { background: var(--bad-bg); }
+table.checks tr.warn td { background: var(--warn-bg); }
+table.checks tr.pass td { color: var(--muted); }
+table.checks tr.not_run td { background: #f4f6f9; }
+table.records tbody tr { cursor: pointer; }
+table.records tbody tr:hover td { background: #f4f8fd; }
+table.records tbody tr.selected td { background: var(--info-bg); }
+.num { font-variant-numeric: tabular-nums; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
+details[open] > summary { margin-bottom: 8px; }
+.note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+.muted { color: var(--muted); }
+.small { font-size: 11.5px; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+.banner { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; display: flex;
+  justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; }
+.banner.done { border-left-color: var(--ok); }
+.banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.banner-actions button { margin-top: 0; }
+.steps { margin-top: 10px; font-size: 13px; }
+.steps ul { margin: 4px 0 0; padding-left: 20px; }
+.steps li { margin: 2px 0; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px 14px; align-items: end; }
+.seq { word-break: break-all; font-size: 11.5px; line-height: 1.6; }
+.progress { height: 7px; background: #eef1f5; border-radius: 999px; overflow: hidden; margin-top: 9px; }
+.progress > i { display: block; height: 100%; width: 0; background: var(--accent);
+  border-radius: 999px; transition: width .5s; }
+.progress.ok > i { background: var(--ok); }
+.inline { display: flex; gap: 9px 10px; align-items: center; flex-wrap: wrap; margin-top: 12px;
+  font-size: 12.5px; }
+.inline label { margin: 0; }
+.inline select, .inline input { width: auto; }
+.inline input[type="number"] { width: 86px; }
+[hidden] { display: none !important; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px;
+  background: #f4f6f9; padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+ul.tight { margin: 4px 0; padding-left: 18px; }
+ol.help li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>实验数据录入</h1>
+  <span class="meta" id="who"></span>
+  <span class="spacer"></span>
+  <a href="/" id="link-workbench">工作台</a>
+  <a href="/dashboard" target="_blank" rel="noopener">就绪度面板 ↗</a>
+  <a href="/login" id="link-logout" hidden>退出登录</a>
+</header>
+<nav id="tabs" role="tablist">
+  <button role="tab" data-id="intake" aria-selected="true">录入</button>
+  <button role="tab" data-id="feedback" aria-selected="false">反馈<span id="feedback-count" class="count" hidden></span></button>
+  <button role="tab" data-id="records" aria-selected="false">记录</button>
+  <button role="tab" data-id="ledger" aria-selected="false">误差</button>
+  <button role="tab" data-id="models" aria-selected="false">模型</button>
+</nav>
+<main>
+  <div id="notice" class="notice" hidden></div>
+  <div id="error" class="error" hidden></div>
+
+  <!-- ============ 录入 ============ -->
+  <section id="sec-intake">
+    <div class="grid">
+      <div class="panel">
+        <h2>上传测量数据</h2>
+        <label for="f-campaign">Campaign</label>
+        <select id="f-campaign"></select>
+        <div id="campaign-info" class="note"></div>
+
+        <details id="new-campaign">
+          <summary>新建 campaign（负责人）</summary>
+          <label for="nc-id">Campaign 编号</label>
+          <input id="nc-id" placeholder="ADH-C4-OH" autocomplete="off">
+          <label for="nc-program">项目线</label>
+          <select id="nc-program"></select>
+          <label for="nc-lane">数据流</label>
+          <select id="nc-lane">
+            <option value="learning">学习流（入库即打分，之后进入工作模型训练）</option>
+            <option value="locked">基准锁定（只反馈质控，不打分、不训练）</option>
+          </select>
+          <div id="nc-lane-hint" class="note"></div>
+          <label for="nc-note">备注</label>
+          <input id="nc-note" placeholder="同一底物、同一条件的一批测量" autocomplete="off">
+          <button class="ghost" id="btn-new-campaign" style="margin-top:10px">创建</button>
+        </details>
+
+        <label for="f-level">上传内容</label>
+        <select id="f-level">
+          <option value="fitted">已拟合的 kcat / Km</option>
+          <option value="rates">初速表（由系统拟合）</option>
+          <option value="raw">仪器原始时间序列（由系统选窗、拟合）</option>
+        </select>
+        <p class="note" id="level-hint"></p>
+        <a id="template-link" href="/api/lab/template?mode=fitted&download=1">下载这一类的空白模板（xlsx）</a>
+
+        <label for="f-files">文件（可多选：xlsx / csv / tsv / txt / json）</label>
+        <input id="f-files" type="file" multiple accept=".xlsx,.xlsm,.csv,.tsv,.txt,.json">
+        <div id="file-list" class="note"></div>
+
+        <details id="window-options" hidden>
+          <summary>线性窗选项（原始时间序列）</summary>
+          <label for="w-r2">线性 R² 下限（默认 0.995）</label>
+          <input id="w-r2" type="number" step="0.001" min="0" max="1" value="0.995">
+          <label for="w-noise">信噪比下限（默认 3）</label>
+          <input id="w-noise" type="number" step="0.5" min="1" value="3">
+          <label for="w-start">允许跳过的起始点数（默认 3）</label>
+          <input id="w-start" type="number" step="1" min="0" max="10" value="3">
+          <p class="note">这些选项只影响系统怎样挑窗口，不会放宽验收门槛：底物消耗 ≤ 10%、
+            窗内 ≥ 4 个时间点等仍按原阈值检查。</p>
+        </details>
+
+        <button class="primary" id="btn-preview">解析并检查（不入库）</button>
+      </div>
+
+      <div class="panel">
+        <h2>这一步做什么</h2>
+        <div id="help-body"></div>
+        <details>
+          <summary>字段说明</summary>
+          <div id="field-guide"></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 反馈 ============ -->
+  <section id="sec-feedback" hidden>
+    <div id="feedback-head"></div>
+    <div id="feedback-body"></div>
+  </section>
+
+  <!-- ============ 记录 ============ -->
+  <section id="sec-records" hidden>
+    <div class="panel" style="margin-bottom:14px">
+      <div class="filters">
+        <div>
+          <label for="r-campaign">Campaign</label>
+          <select id="r-campaign"></select>
+        </div>
+        <div>
+          <label for="r-status">现在的状态</label>
+          <select id="r-status">
+            <option value="">全部</option>
+            <option value="accepted">可用</option>
+            <option value="rejected">未通过</option>
+            <option value="attempt">尝试记录（无活性 / 失败）</option>
+          </select>
+        </div>
+        <div>
+          <label for="r-program">项目线</label>
+          <select id="r-program"></select>
+        </div>
+        <div>
+          <label for="r-lane">数据流</label>
+          <select id="r-lane"></select>
+        </div>
+        <div><button class="ghost" id="btn-refresh-records">刷新</button></div>
+        <div><button class="ghost" id="btn-homology" hidden title="用 MMseqs2 把库中序列与开发语料比对，并把实验序列归为家族">运行同源预筛</button></div>
+        <div><button class="ghost" id="btn-export" title="把合格的学习流记录整理成交给正式准入流程的暂存包：规范化动力学 JSONL、待办清单、清单文件。不会写任何账本。">导出提交包</button></div>
+      </div>
+      <p class="note">状态是<b>现在</b>的状态：后来补上的批次、同源结果都会改变一条记录是否合格。
+        点一行看详情。</p>
+      <p class="note" id="homology-note"></p>
+    </div>
+    <div id="records-table"></div>
+    <div id="record-detail"></div>
+  </section>
+
+  <!-- ============ 误差 ============ -->
+  <section id="sec-ledger" hidden>
+    <div id="ledger-head"></div>
+    <div id="ledger-body"></div>
+  </section>
+
+  <!-- ============ 模型 ============ -->
+  <section id="sec-models" hidden>
+    <div id="models-body"></div>
+  </section>
+</main>
+
+<script>
+'use strict';
+
+// ---------- state ----------
+const state = {
+  role: null,            // 'owner' | 'lab'
+  lan: false,            // the server is bound to a LAN address
+  meta: null,            // /api/lab/meta
+  campaigns: [],
+  campaignId: '',
+  mode: 'fitted',
+  files: [],             // [{name, size, b64}]
+  preview: null,         // the last preview response
+  forced: {},            // well -> [start, end] chosen by hand
+  pending: {},           // well -> start index waiting for the second click
+  dirtyWindows: false,   // hand-picked windows not yet re-checked
+  filters: { campaign_id: '', status: '', program: '', lane: '' },
+  records: [],
+  homology: null,        // /api/lab/homology: whether MMseqs2 can run here and what has been screened
+  selected: '',          // record id shown in the detail panel
+  lastStored: null,      // records of the upload just stored, as shown on the feedback tab
+  ledger: null,          // /api/lab/ledger
+  ledgerGroup: 'substrate',
+  ledgerLoaded: false,
+  models: null,          // /api/lab/models
+  modelsLoaded: false,
+  retrain: null,         // /api/lab/retrain: what the next run waits for, what runs, what has run
+  retrainSeen: null,     // ids of the runs whose outcome has already been announced
+};
+let retrainTimer = null;  // polls /api/lab/retrain while a run is in progress and the tab is open
+
+const PROGRAM_SHORT = { temporal_pool: '通用动力学池', hda_specialist: '10-HDA 专精线' };
+const LANE_SHORT = { learning: '学习流', locked: '基准锁定' };
+const STATUS_LABEL = { accepted: '可用', rejected: '未通过', attempt: '尝试记录' };
+const GROUP_LABEL = {
+  substrate: '底物', construct: '构建体', campaign: 'campaign', program: '项目线',
+  input_level: '上传粒度', organism: '物种', family: '家族', version: '模型版本',
+};
+// one colour per working-model version, in the order the versions appear
+const VERSION_COLORS = ['#2c6fbb', '#c2552b', '#5b8c3a', '#8a4fb0', '#b08a00', '#167c8f'];
+const LEVEL_TABLES = {
+  fitted: '需要一张「记录」表：一行一条测量，填已拟合的 kcat / Km / 最高底物浓度和测定条件。',
+  rates: '需要「记录」表和「初速」表：初速表每个浓度一行（measurement_id, substrate_conc, rate, replicate）。',
+  raw: '需要「记录」表、「板图」表（well, measurement_id, substrate_conc, role）和「时间序列」表'
+       + '（第一列时间，其余每孔一列）。',
+};
+const LEVEL_TEXT = {
+  fitted: '你自己拟合好了 kcat 和 Km，只填结果。系统检查门槛（分母、饱和、消耗、重复等），'
+          + '但无法复核你的拟合。',
+  rates: '填各底物浓度的初速和活性酶浓度。系统检查技术重复、拟合 Km / Vmax、算出 kcat。',
+  raw: '上传酶标仪导出的「时间 × 孔位」表和板图。系统扣空白、为每孔选线性初速窗、算初速并拟合；'
+       + '提交前可以在图上手动调整窗口。',
+};
+const WINDOW_REASONS = {
+  slope_not_positive: '斜率不为正', slope_not_significant: '斜率不显著（信号弱于噪声）',
+  not_linear: '这段曲线不线性', curvature: '窗末已经弯曲',
+  consumption_exceeded: '窗内底物消耗超过上限', too_short: '合格的窗口太短',
+};
+const ROLE_LABEL = { reaction: '反应孔', blank: '空白孔', standard: '标准孔', zero_control: '零浓度对照' };
+// The server accepts a 64 MB request; base64 makes a third again, so the
+// files themselves are capped below that.
+const MAX_UPLOAD_BYTES = 46 * 1024 * 1024;
+const WINDOW_DEFAULTS = { r2_min: 0.995, signal_noise: 3, max_start: 3 };
+const TIME_UNIT_SECONDS = { s: 1, min: 60, h: 3600 };
+// records-tab filter -> the query parameter the API reads
+const FILTER_KEYS = { 'r-campaign': 'campaign_id', 'r-status': 'status', 'r-program': 'program', 'r-lane': 'lane' };
+const WELL_VIEW = { width: 280, height: 176, left: 46, right: 12, top: 14, bottom: 40 };
+const MM_VIEW = { width: 440, height: 250, left: 56, right: 14, top: 14, bottom: 38 };
+
+// ---------- small helpers ----------
+function esc(value) {
+  return String(value === null || value === undefined ? '' : value).replace(/[&<>"']/g,
+    (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+}
+
+function fmt(value, digits = 4) {
+  if (value === null || value === undefined || value === '') return '—';
+  const number = Number(value);
+  if (!Number.isFinite(number)) return '—';
+  return String(Number(number.toPrecision(digits)));
+}
+
+function pct(value, digits = 3) {
+  return value === null || value === undefined ? '—' : `${fmt(value, digits)}%`;
+}
+
+// An interval whose bounds round to the same number is widened in precision
+// until the reader can tell them apart.
+function interval(low, high) {
+  for (let digits = 3; digits <= 5; digits += 1) {
+    if (fmt(low, digits) !== fmt(high, digits)) return `${fmt(low, digits)}–${fmt(high, digits)}`;
+  }
+  return `${fmt(low, 3)}（区间极窄）`;
+}
+
+function blank(value) { return value === null || value === undefined; }
+
+function programName(id) { return PROGRAM_SHORT[id] || id || ''; }
+function laneName(id) { return LANE_SHORT[id] || id || ''; }
+
+function statusPill(status) {
+  const tone = { accepted: 'ok', rejected: 'bad', attempt: 'warn' }[status] || 'dim';
+  return `<span class="pill ${tone}">${esc(STATUS_LABEL[status] || status || '—')}</span>`;
+}
+
+function levelPill(level) {
+  const label = { pass: '通过', warn: '警告', fail: '不通过', not_run: '未运行' }[level] || level;
+  const tone = { pass: 'ok', warn: 'warn', fail: 'bad', not_run: 'dim' }[level] || 'dim';
+  return `<span class="pill ${tone}">${esc(label)}</span>`;
+}
+
+function element(id) { return document.getElementById(id); }
+
+function showError(message) {
+  element('error').textContent = message;
+  element('error').hidden = !message;
+}
+
+function showNotice(message) {
+  element('notice').textContent = message;
+  element('notice').hidden = !message;
+}
+
+function wire(id, handler) {
+  const target = element(id);
+  if (target) target.addEventListener('click', handler);
+}
+
+async function api(path, body) {
+  let response;
+  try {
+    response = await fetch(path, body === undefined
+      ? { cache: 'no-store' }
+      : { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body) });
+  } catch (error) {
+    throw new Error(`连不上服务器（${error.message}）。服务可能已停止，或网络已断开。`);
+  }
+  // On a LAN-bound server the session may have expired or the server restarted.
+  if (response.status === 401) { location.href = '/login'; throw new Error('需要重新登录'); }
+  let payload = null;
+  try { payload = await response.json(); } catch (error) { payload = null; }
+  if (!response.ok) throw new Error((payload && payload.error) || `请求失败（HTTP ${response.status}）`);
+  return payload;
+}
+
+function showTab(id) {
+  for (const button of document.querySelectorAll('nav button')) {
+    button.setAttribute('aria-selected', String(button.dataset.id === id));
+  }
+  for (const section of document.querySelectorAll('main > section')) {
+    section.hidden = section.id !== `sec-${id}`;
+  }
+  window.scrollTo(0, 0);
+}
+
+function report(error) { showError(error.message || String(error)); }
+
+// ---------- campaigns ----------
+function campaignOptions(select, selected, withBlank) {
+  const options = state.campaigns.map((campaign) => {
+    const label = `${campaign.campaign_id}（${programName(campaign.program)} · ${laneName(campaign.lane)}）`;
+    return `<option value="${esc(campaign.campaign_id)}"${campaign.campaign_id === selected ? ' selected' : ''}>${esc(label)}</option>`;
+  }).join('');
+  select.innerHTML = (withBlank ? '<option value="">全部 campaign</option>' : '') + options;
+}
+
+function currentCampaign() {
+  return state.campaigns.find((item) => item.campaign_id === state.campaignId) || null;
+}
+
+async function reloadCampaigns() {
+  const payload = await api('/api/lab/campaigns');
+  state.campaigns = payload.campaigns || [];
+  if (!state.campaigns.some((item) => item.campaign_id === state.campaignId)) {
+    state.campaignId = state.campaigns.length ? state.campaigns[0].campaign_id : '';
+  }
+  campaignOptions(element('f-campaign'), state.campaignId, false);
+  campaignOptions(element('r-campaign'), state.filters.campaign_id, true);
+  renderCampaignInfo();
+}
+
+function renderCampaignInfo() {
+  const campaign = currentCampaign();
+  const box = element('campaign-info');
+  if (!campaign) {
+    box.innerHTML = state.campaigns.length
+      ? '请选择 campaign。'
+      : '还没有 campaign。' + (state.role === 'owner'
+        ? '请打开下方「新建 campaign」先登记这一批测量。'
+        : '请负责人先新建 campaign（实验员账号没有这个权限）。');
+    return;
+  }
+  const program = (state.meta.programs || {})[campaign.program] || {};
+  const hint = ((state.meta.lanes || {})[campaign.lane] || {}).hint || '';
+  box.innerHTML = `<span class="pill ${campaign.lane === 'locked' ? 'warn' : 'ok'}">${esc(laneName(campaign.lane))}</span>
+    ${esc(program.name || programName(campaign.program))} · 已入库 ${campaign.records} 条
+    （可用于工作模型 ${campaign.working_ready} 条）<br>
+    <span class="muted">${esc(hint)}</span>`;
+}
+
+function renderNewCampaign() {
+  element('new-campaign').hidden = state.role !== 'owner';
+  const programs = state.meta.programs || {};
+  element('nc-program').innerHTML = Object.entries(programs).map(([id, program]) =>
+    `<option value="${esc(id)}">${esc(program.name)}</option>`).join('');
+  syncNewCampaignLane();
+}
+
+function syncNewCampaignLane() {
+  const program = (state.meta.programs || {})[element('nc-program').value] || {};
+  element('nc-lane').value = program.default_lane || 'learning';
+  element('nc-lane-hint').textContent = `${programName(program.id)}默认走「${laneName(program.default_lane)}」。`
+    + (program.require_outlet
+      ? '这条线的协议在最终选型冻结前禁止对候选记录跑预测，所以默认锁定，只能在最终评测后由负责人解锁。'
+      : '');
+}
+
+async function createCampaign() {
+  showError('');
+  showNotice('');
+  const body = {
+    campaign_id: element('nc-id').value.trim(),
+    program: element('nc-program').value,
+    lane: element('nc-lane').value,
+    note: element('nc-note').value.trim(),
+  };
+  if (!body.campaign_id) { showError('请填写 campaign 编号。'); return; }
+  const button = element('btn-new-campaign');
+  button.disabled = true;
+  try {
+    const result = await api('/api/lab/campaigns', body);
+    state.campaignId = result.campaign.campaign_id;
+    await reloadCampaigns();
+    element('nc-id').value = '';
+    element('nc-note').value = '';
+    showNotice(`已创建 campaign「${result.campaign.campaign_id}」（${programName(result.campaign.program)}`
+      + ` · ${laneName(result.campaign.lane)}）。`);
+  } catch (error) {
+    report(error);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// ---------- intake ----------
+function renderHelp() {
+  const level = state.mode;
+  element('level-hint').textContent = LEVEL_TABLES[level];
+  element('template-link').href = `/api/lab/template?mode=${level}&download=1`;
+  element('window-options').hidden = level !== 'raw';
+  element('help-body').innerHTML = `
+    <p>${esc(LEVEL_TEXT[level])}</p>
+    <ol class="help">
+      <li>下载这一类的空白模板，照示例行填（示例行请删掉）。</li>
+      <li>选好 campaign，上传文件，点「解析并检查」。这一步<b>不入库</b>。</li>
+      <li>在「反馈」里看逐项检查结果；原始时间序列可以在图上调整线性窗后重新检查。</li>
+      <li>确认无误再点「确认提交入库」。入库后内容不可改；写错的行改好后可以用同一个
+        measurement_id 重传，内容没变的行不会重复入库。</li>
+    </ol>
+    <p class="note">没有活性的行（未检出、表达失败等）不要删：填上 status 和原因，系统会保留为尝试记录。</p>`;
+  loadFieldGuide(level);
+}
+
+async function loadFieldGuide(level) {
+  const box = element('field-guide');
+  try {
+    const payload = await api(`/api/lab/fields?mode=${encodeURIComponent(level)}`);
+    box.innerHTML = `<table><thead><tr><th>表头</th><th>要求</th><th>说明</th></tr></thead><tbody>${
+      payload.fields.map((field) => `<tr><td class="mono">${esc(field.header)}</td>
+        <td>${esc(field.required)}</td><td>${esc(field.meaning)}</td></tr>`).join('')}</tbody></table>`;
+  } catch (error) {
+    box.textContent = `字段说明读取失败：${error.message}`;
+  }
+}
+
+function renderFileList() {
+  element('file-list').textContent = state.files.length
+    ? state.files.map((file) => `${file.name}（${(file.size / 1024).toFixed(1)} KB）`).join('；')
+    : '尚未选择文件。';
+}
+
+function readAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error(`${file.name}：读取失败`));
+    reader.onload = () => {
+      const result = String(reader.result);
+      resolve({ name: file.name, size: file.size, b64: result.slice(result.indexOf(',') + 1) });
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function onFilesChosen(event) {
+  showError('');
+  const list = Array.from(event.target.files || []);
+  if (!list.length) return;
+  const total = list.reduce((sum, file) => sum + file.size, 0);
+  if (total > MAX_UPLOAD_BYTES) {
+    showError(`文件共 ${(total / 1048576).toFixed(1)} MB，超过单次上传上限（约 46 MB）。请分批上传。`);
+    event.target.value = '';
+    return;
+  }
+  try {
+    state.files = await Promise.all(list.map(readAsBase64));
+  } catch (error) {
+    report(error);
+    event.target.value = '';
+    return;
+  }
+  clearFeedback();
+  renderFileList();
+}
+
+function numberOr(id, fallback) {
+  const text = element(id).value;
+  const value = Number(text);
+  return text !== '' && Number.isFinite(value) ? value : fallback;
+}
+
+function intakeBody() {
+  const body = { campaign_id: state.campaignId, mode: state.mode, files: state.files };
+  if (state.mode === 'raw') {
+    body.window = {
+      r2_min: numberOr('w-r2', WINDOW_DEFAULTS.r2_min),
+      signal_noise: numberOr('w-noise', WINDOW_DEFAULTS.signal_noise),
+      max_start: numberOr('w-start', WINDOW_DEFAULTS.max_start),
+    };
+    if (Object.keys(state.forced).length) body.forced = state.forced;
+  }
+  return body;
+}
+
+async function runPreview() {
+  showError('');
+  showNotice('');
+  if (!state.campaignId) { showError('请先选择 campaign。'); return; }
+  if (!state.files.length) { showError('请先选择文件。'); return; }
+  const button = element('btn-preview');
+  button.disabled = true;
+  button.textContent = '正在解析…';
+  try {
+    state.preview = await api('/api/lab/preview', intakeBody());
+    state.dirtyWindows = false;
+    renderFeedbackHead();
+    renderFeedbackBody();
+    showTab('feedback');
+  } catch (error) {
+    report(error);
+  } finally {
+    button.disabled = false;
+    button.textContent = '解析并检查（不入库）';
+  }
+}
+
+async function runRecheck() {
+  showError('');
+  const button = element('btn-recheck');
+  if (button) button.disabled = true;
+  try {
+    state.pending = {};
+    state.preview = await api('/api/lab/preview', intakeBody());
+    state.dirtyWindows = false;
+    renderFeedbackHead();
+    renderFeedbackBody();
+  } catch (error) {
+    report(error);
+    if (button) button.disabled = false;
+  }
+}
+
+async function runSubmit() {
+  showError('');
+  if (!state.preview) return;
+  const button = element('btn-submit');
+  button.disabled = true;
+  button.textContent = '正在入库…';
+  try {
+    const result = await api('/api/lab/submit', intakeBody());
+    state.files = [];
+    element('f-files').value = '';
+    renderFileList();
+    // scores were just deposited: what the ledger and model tabs showed is stale
+    state.ledgerLoaded = false;
+    state.modelsLoaded = false;
+    await reloadCampaigns();
+    await refreshStoreInfo();
+    renderFeedbackDone(result);
+    await loadRecords();
+  } catch (error) {
+    report(error);
+    button.disabled = state.dirtyWindows;
+    button.textContent = '确认提交入库';
+  }
+}
+
+// ---------- feedback ----------
+function clearFeedback() {
+  state.preview = null;
+  state.forced = {};
+  state.pending = {};
+  state.dirtyWindows = false;
+  element('feedback-head').innerHTML = '';
+  element('feedback-body').innerHTML = '';
+  element('feedback-count').hidden = true;
+}
+
+function summarize(records) {
+  const counts = { accepted: 0, rejected: 0, attempt: 0 };
+  for (const record of records) {
+    const status = record.evaluation.status;
+    counts[status] = (counts[status] || 0) + 1;
+  }
+  return counts;
+}
+
+function renderFeedbackHead() {
+  const result = state.preview;
+  const records = result.records || [];
+  const counts = summarize(records);
+  const ready = records.filter((record) => record.evaluation.working_ready).length;
+  const stored = records.filter((record) => record.already_stored).length;
+  const campaign = result.campaign || {};
+  const hint = ((state.meta.lanes || {})[campaign.lane] || {}).hint || '';
+  const picked = Object.keys(state.forced).length + Object.keys(state.pending).length;
+  const recheck = state.mode === 'raw' && (picked || state.dirtyWindows);
+  element('feedback-head').innerHTML = `
+    <div class="banner">
+      <div>
+        <b>检查结果</b>（尚未入库） · ${esc(campaign.campaign_id || '')} ·
+        ${esc(programName(campaign.program))} ·
+        <span class="pill ${campaign.lane === 'locked' ? 'warn' : 'ok'}">${esc(laneName(campaign.lane))}</span><br>
+        共 ${records.length} 条：可用 ${counts.accepted} · 未通过 ${counts.rejected} ·
+        尝试记录 ${counts.attempt}；可用于工作模型 ${ready} 条${
+          stored ? `；其中 ${stored} 条已在库中（内容相同，不会重复入库）` : ''}
+        <br><span class="muted">${esc(hint)}</span>
+      </div>
+      <div class="banner-actions">
+        <button class="ghost" id="btn-back">返回修改</button>
+        ${recheck ? `<button class="ghost" id="btn-recheck"${state.dirtyWindows ? '' : ' disabled'}>重新检查</button>` : ''}
+        <button class="primary" id="btn-submit"${state.dirtyWindows ? ' disabled title="先点「重新检查」"' : ''}>确认提交入库（${records.length} 条）</button>
+      </div>
+    </div>
+    ${(result.upload_warnings || []).map((text) => `<div class="msg warn">${esc(text)}</div>`).join('')}`;
+  const badge = element('feedback-count');
+  badge.textContent = String(records.length);
+  badge.hidden = false;
+  wire('btn-back', () => showTab('intake'));
+  wire('btn-recheck', runRecheck);
+  wire('btn-submit', runSubmit);
+}
+
+function renderFeedbackBody() {
+  element('feedback-body').innerHTML = state.preview.records.map(
+    (record, index) => recordCard(record, index, true)).join('');
+}
+
+function renderFeedbackDone(result) {
+  const records = state.lastStored = result.records || [];
+  const counts = summarize(records);
+  const again = records.filter((record) => record.already_stored).length;
+  const scored = (result.scoring && result.scoring.scored || []).length;
+  const campaign = result.campaign || {};
+  state.preview = null;
+  state.forced = {};
+  state.pending = {};
+  state.dirtyWindows = false;
+  element('feedback-head').innerHTML = `
+    <div class="banner done">
+      <div>
+        <b>已入库</b> · ${esc(campaign.campaign_id || '')}<br>
+        可用 ${counts.accepted} · 未通过 ${counts.rejected} · 尝试记录 ${counts.attempt}${
+          again ? `；${again} 条与库中记录相同，未重复入库` : ''}${
+          scored ? `<br>其中 ${scored} 条已由当时的工作模型打分，预测与实测的对比见下方各条记录。` : ''}<br>
+        <span class="muted">未通过的记录同样保留：条件补齐后，它们的状态会随证据更新。</span>
+      </div>
+      <div class="banner-actions">
+        <button class="ghost" id="btn-see-records">查看记录</button>
+        <button class="ghost" id="btn-see-ledger">误差账本</button>
+        <button class="primary" id="btn-continue">继续上传</button>
+      </div>
+    </div>
+    ${result.scoring && result.scoring.message
+      ? `<div class="msg warn">${esc(result.scoring.message)}</div>` : ''}
+    ${retrainMessage(result.retrain)}`;
+  element('feedback-body').innerHTML = records.map((record, index) => recordCard(record, index, false)).join('');
+  wire('btn-see-records', () => {
+    state.filters.campaign_id = campaign.campaign_id || '';
+    element('r-campaign').value = state.filters.campaign_id;
+    showTab('records');
+    loadRecords().catch(report);
+  });
+  wire('btn-see-ledger', () => { showTab('ledger'); loadLedger().catch(report); });
+  wire('btn-continue', () => { clearFeedback(); showTab('intake'); });
+  wire('btn-see-retrain', () => { showTab('models'); loadModels().catch(report); });
+}
+
+// What the upload meant for retraining: a run that just began, or what the next one still waits for.
+function retrainMessage(trigger) {
+  if (!trigger) return '';
+  if (trigger.started) {
+    return `<div class="msg info">新记录已达到重训条件：正在后台训练工作模型 ${esc(trigger.version)}。
+      通过验收门它才会接管打分；进度见「模型」页签。<button class="link" id="btn-see-retrain">查看进度</button></div>`;
+  }
+  return `<p class="note">距离下次自动重训：${esc(trigger.reason || '')}</p>`;
+}
+
+// A model that was unavailable leaves records waiting; this asks for their scores.
+async function catchUp() {
+  const outcome = await api('/api/lab/score-pending', {});
+  state.ledgerLoaded = false;
+  state.modelsLoaded = false;
+  if (outcome.message) showError(outcome.message);
+  if (outcome.retrain && outcome.retrain.started) {
+    showNotice(`补打分的记录已达到重训条件：正在后台训练工作模型 ${
+      outcome.retrain.version}，进度见「模型」页签。`);
+  }
+  if (!element('sec-feedback').hidden && state.lastStored) {
+    state.lastStored = await Promise.all(
+      state.lastStored.map((view) => api(`/api/lab/records/${encodeURIComponent(view.record_id)}`)));
+    element('feedback-body').innerHTML = state.lastStored.map(
+      (record, index) => recordCard(record, index, false)).join('');
+  }
+  if (!element('sec-records').hidden) await loadRecords();
+  return outcome;
+}
+
+function qc(record, name) {
+  const fromRow = (record.record || {})[name];
+  return blank(fromRow) ? (record.computed || {})[name] : fromRow;
+}
+
+function factsHtml(record) {
+  const row = record.record || {};
+  const fit = record.fit || {};
+  const facts = [];
+  if (!blank(record.kcat)) {
+    // kcat is Vmax / [E], so its interval is the Vmax interval scaled the same way
+    const ci = fit.vmax && fit.vmax_ci95
+      ? `<small class="ci">95% CI ${interval(record.kcat * fit.vmax_ci95[0] / fit.vmax,
+        record.kcat * fit.vmax_ci95[1] / fit.vmax)}</small>` : '';
+    facts.push(['kcat', `${fmt(record.kcat)} <small>s⁻¹</small>${ci}`]);
+  }
+  if (!blank(fit.km)) {
+    const ci = fit.km_ci95 ? `<small class="ci">95% CI ${interval(fit.km_ci95[0], fit.km_ci95[1])}</small>` : '';
+    facts.push(['Km', `${fmt(fit.km)} <small>${esc(row.km_unit || 'uM')}</small>${ci}`]);
+  }
+  if (!blank(fit.s_max_over_km)) facts.push(['Smax / Km', `${fmt(fit.s_max_over_km, 3)} <small>倍，要求 ≥ 5</small>`]);
+  if (!blank(fit.vmax)) facts.push(['Vmax', `${fmt(fit.vmax)} <small>uM/min</small>`]);
+  if (!blank(qc(record, 'n_nonzero_points'))) facts.push(['非零浓度点', `${fmt(qc(record, 'n_nonzero_points'))} <small>个，要求 ≥ 8</small>`]);
+  if (!blank(qc(record, 'technical_cv_percent'))) facts.push(['技术重复 CV', `${pct(qc(record, 'technical_cv_percent'))} <small>要求 ≤ 15%</small>`]);
+  if (!blank(qc(record, 'consumption_percent'))) facts.push(['窗内底物消耗', `${pct(qc(record, 'consumption_percent'))} <small>要求 ≤ 10%</small>`]);
+  if (!blank(qc(record, 'timepoints_in_window'))) facts.push(['窗内时间点', `${fmt(qc(record, 'timepoints_in_window'))} <small>个，要求 ≥ 4</small>`]);
+  if (!blank(row.active_enzyme_conc)) facts.push(['活性酶浓度', `${fmt(row.active_enzyme_conc)} <small>${esc(row.active_enzyme_unit || 'nM')}</small>`]);
+  if (row.status && row.status !== 'active') facts.push(['行状态', esc(row.status)]);
+  return `<div class="facts">${facts.map(([name, value]) =>
+    `<div class="fact"><span class="k">${name}</span><span class="v">${value}</span></div>`).join('')}</div>`;
+}
+
+function messagesHtml(record) {
+  const errors = (record.errors || []).map((text) => `<div class="msg fail">${esc(text)}</div>`).join('');
+  const warnings = (record.warnings || []).map((text) => `<div class="msg warn">${esc(text)}</div>`).join('');
+  return errors + warnings;
+}
+
+function checksHtml(evaluation) {
+  const checks = evaluation.checks || [];
+  const counts = evaluation.counts || {};
+  const rows = checks.map((check) => {
+    const gates = Object.keys(check.gates || {})
+      .map((gate) => (gate === 'working' ? '工作模型' : '正式协议'));
+    return `<tr class="${esc(check.level)}">
+      <td>${levelPill(check.level)}</td>
+      <td class="mono">${esc(check.id)}${check.reason_code ? `<div class="muted small">${esc(check.reason_code)}</div>` : ''}</td>
+      <td>${esc(check.message)}</td>
+      <td>${gates.length ? `阻断：${gates.join('、')}` : '<span class="muted">—</span>'}</td>
+      <td>${esc(check.remedy || '')}</td></tr>`;
+  }).join('');
+  return `<details class="checks"${counts.fail ? ' open' : ''}>
+    <summary>逐项检查：通过 ${counts.pass || 0} · 警告 ${counts.warn || 0} · 不通过 ${counts.fail || 0} ·
+      未运行 ${counts.not_run || 0}</summary>
+    <table class="checks"><thead><tr><th>结果</th><th>检查项</th><th>说明</th><th>影响</th><th>怎么补</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    <p class="note">${esc(evaluation.claim_boundary || '')}</p>
+  </details>`;
+}
+
+function stepsHtml(evaluation) {
+  const steps = evaluation.next_steps || [];
+  if (!steps.length) return '';
+  return `<div class="steps"><b>还需要补的：</b><ul>${steps.map((step) => `<li>${esc(step)}</li>`).join('')}</ul></div>`;
+}
+
+function recordCard(record, index, editable) {
+  const evaluation = record.evaluation;
+  const row = record.record || {};
+  const who = [row.construct_id, row.substrate_name, row.batch_id].filter(Boolean).map(esc).join(' · ');
+  const protocolTone = evaluation.protocol_ready ? 'ok' : (evaluation.working_ready ? 'warn' : 'bad');
+  return `<article class="card" data-index="${index}">
+    <div class="card-head">
+      <div><span class="cid">#${index + 1} · ${esc(row.measurement_id || '（无编号）')}</span>
+        <span class="muted"> ${who}</span></div>
+      <div class="head-pills">
+        ${statusPill(evaluation.status)}
+        <span class="pill ${evaluation.working_ready ? 'ok' : 'bad'}">工作模型 ${evaluation.working_ready ? '✓' : '✗'}</span>
+        <span class="pill ${protocolTone}">协议门槛 ${evaluation.protocol_ready ? '✓' : '✗'}</span>
+        ${record.already_stored ? '<span class="pill dim">已在库中</span>' : ''}
+      </div>
+    </div>
+    ${record.already_stored ? `<div class="msg info">这条与库中记录 ${esc(record.already_stored)} 完全相同，不会重复入库。</div>` : ''}
+    ${factsHtml(record)}
+    ${scoringHtml(record)}
+    ${chartsHtml(record, editable)}
+    ${messagesHtml(record)}
+    ${stepsHtml(evaluation)}
+    ${checksHtml(evaluation)}
+  </article>`;
+}
+
+// ---------- predict-then-learn, one record ----------
+
+function shortHash(text) {
+  return text ? `${String(text).slice(0, 12)}…` : '—';
+}
+
+// A kcat on a log axis may be a thousandth or a thousand: keep such numbers short.
+function sci(value, digits = 4) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return '—';
+  if (number !== 0 && (Math.abs(number) < 0.01 || Math.abs(number) >= 10000)) {
+    return number.toExponential(1).replace("e+", "e");
+  }
+  return fmt(number, digits);
+}
+
+// Where the model's interval, its prediction and the measurement sit on one log axis.
+function stripHtml(scoring) {
+  const predicted = scoring.prediction_log10;
+  const measured = scoring.label_log10;
+  const sigma = scoring.sigma_log10;
+  const low = Math.min(predicted, measured, sigma ? predicted - 1.96 * sigma : predicted - 0.5);
+  const high = Math.max(predicted, measured, sigma ? predicted + 1.96 * sigma : predicted + 0.5);
+  const pad = (high - low) * 0.14 || 0.2;
+  const left = low - pad;
+  const right = high + pad;
+  const width = 560;
+  const height = 58;
+  const x0 = 12;
+  const x1 = width - 12;
+  const x = (value) => x0 + ((value - left) / (right - left)) * (x1 - x0);
+  const axisY = 29;
+  const clamp = (value) => Math.min(x1 - 34, Math.max(x0 + 34, value));
+  const band = sigma
+    ? `<rect class="band95" x="${x(predicted - 1.96 * sigma).toFixed(1)}" y="${axisY - 6}" width="${(x(predicted + 1.96 * sigma) - x(predicted - 1.96 * sigma)).toFixed(1)}" height="12"/>`
+    : '';
+  return `<div class="strip"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="预测区间与实测在 log 轴上的位置">
+    ${band}
+    <line class="axis" x1="${x0}" y1="${axisY}" x2="${x1}" y2="${axisY}"/>
+    <circle class="pred" cx="${x(predicted).toFixed(1)}" cy="${axisY}" r="5"/>
+    <circle class="meas" cx="${x(measured).toFixed(1)}" cy="${axisY}" r="5"/>
+    <text x="${clamp(x(predicted)).toFixed(1)}" y="12" text-anchor="middle" class="pred-text">预测 ${sci(10 ** predicted)} s⁻¹</text>
+    <text x="${clamp(x(measured)).toFixed(1)}" y="${height - 3}" text-anchor="middle">实测 ${sci(10 ** measured)} s⁻¹</text>
+    <text x="${x0}" y="${height - 3}">${sci(10 ** left)}</text>
+    <text x="${x1}" y="${height - 3}" text-anchor="end">${sci(10 ** right)}</text>
+  </svg></div>`;
+}
+
+function scoringHtml(record) {
+  const scoring = record.scoring;
+  // a record without a label (no activity, a failed prep) has nothing to compare
+  if (!scoring || scoring.status === 'unlabeled') return '';
+  if (scoring.status === 'scored') {
+    const inside = scoring.covered95;
+    const zText = scoring.z === null || scoring.z === undefined
+      ? '模型没有给出不确定度，无法判断偏差是否在预期范围内'
+      : `z = ${fmt(scoring.z, 3)} · ${inside ? '落在模型的 95% 区间内' : '落在模型的 95% 区间之外'}`;
+    const intervalText = scoring.interval95_log10
+      ? `模型 95% 区间 ${sci(10 ** scoring.interval95_log10[0])} – ${sci(10 ** scoring.interval95_log10[1])} s⁻¹` : '';
+    return `<div class="score">
+      <div class="score-head"><b>预测 vs 实测</b>
+        <span class="muted">工作模型 ${esc(scoring.model.version)} · 文件 ${esc(shortHash(scoring.model.sha256))} ·
+          打分于 ${esc(when(scoring.scored_at))}</span>
+        ${inside === false ? '<span class="pill bad">超出 95% 区间</span>' : ''}
+      </div>
+      <div class="score-grid">
+        <div class="fact"><span class="k">模型预测 kcat</span>
+          <span class="v">${sci(scoring.prediction_kcat)} <small>s⁻¹</small></span>
+          <span class="s">${esc(intervalText)}</span></div>
+        <div class="fact"><span class="k">实测 kcat</span>
+          <span class="v">${sci(10 ** scoring.label_log10)} <small>s⁻¹</small></span></div>
+        <div class="fact"><span class="k">实测 / 预测</span>
+          <span class="v">${fmt(scoring.measured_over_predicted, 3)} <small>倍</small></span>
+          <span class="s">${esc(zText)}</span></div>
+      </div>
+      ${stripHtml(scoring)}
+      <p class="note">${esc(scoring.note || '')}</p>
+    </div>`;
+  }
+  const tone = { locked: 'warn', pending: 'info', ineligible: 'dim' }[scoring.status] || 'info';
+  const prefix = scoring.status === 'locked' ? '基准锁定 · ' : '';
+  return `<div class="score">
+    <div class="msg ${tone}"><b>${prefix}${esc(scoring.reason)}</b></div>
+    ${scoring.status === 'pending'
+      ? '<button type="button" class="link" data-catch-up="1">尝试补打分</button>' : ''}
+  </div>`;
+}
+
+function chartsHtml(record, editable) {
+  const mode = (record.record || {}).input_level;
+  if (mode === 'raw') return wellsHtml(record, editable);
+  if (mode === 'rates') return ratesHtml(record);
+  return '';
+}
+
+function ticks(min, max, count) {
+  if (!(max > min)) return [min];
+  const raw = (max - min) / count;
+  const magnitude = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 5, 10].map((factor) => factor * magnitude).find((candidate) => candidate >= raw) || raw;
+  const out = [];
+  for (let value = Math.ceil(min / step) * step; value <= max + step * 1e-9; value += step) {
+    out.push(Math.abs(value) < step * 1e-9 ? 0 : value);
+  }
+  return out;
+}
+
+function ratesHtml(record) {
+  const points = record.points || [];
+  const fit = record.fit || {};
+  const rows = points.map((point) => `<tr>
+    <td class="num">${fmt(point.substrate_conc)}</td>
+    <td class="num">${fmt(point.rate_uM_min)}${point.sd ? ` <span class="muted">± ${fmt(point.sd, 3)}</span>` : ''}</td>
+    <td class="num">${pct(point.cv_percent)}</td>
+    <td class="num">${point.n}</td></tr>`).join('');
+  const modelName = { michaelis_menten: 'Michaelis–Menten', substrate_inhibition: '底物抑制' }[fit.model] || fit.model || '';
+  const summary = fit.vmax !== undefined && fit.vmax !== null
+    ? `<p class="note">${esc(modelName)} 拟合：Vmax ${fmt(fit.vmax)} uM/min`
+      + `${fit.vmax_se ? ` ± ${fmt(fit.vmax_se, 2)}` : ''}；Km ${fmt(fit.km)} uM`
+      + `${fit.km_se ? ` ± ${fmt(fit.km_se, 2)}` : ''}${!blank(fit.r2) ? `；R² ${fmt(fit.r2, 4)}` : ''}`
+      + `${!blank(fit.ki) ? `；抑制常数 Ki ${fmt(fit.ki)} uM` : ''}</p>`
+    : '';
+  return `<div class="two">
+    <div>${fit.curve && fit.curve.length ? mmChart(fit, points) : '<p class="note">有效浓度点不足三个，未能拟合。</p>'}${summary}</div>
+    <table><thead><tr><th>底物浓度 (uM)</th><th>初速 (uM/min)</th><th>技术重复 CV</th><th>孔数</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+  </div>`;
+}
+
+function mmChart(fit, points) {
+  const { width, height, left, right, top, bottom } = MM_VIEW;
+  const curve = fit.curve || [];
+  const xs = points.map((point) => point.substrate_conc).concat(curve.map((pair) => pair[0]));
+  if (!xs.length) return '';
+  const xMax = Math.max(...xs) * 1.05 || 1;
+  const yMax = Math.max(1e-9, ...points.map((point) => point.rate_uM_min + (point.sd || 0)),
+    ...curve.map((pair) => pair[1])) * 1.12 || 1;
+  const sx = (value) => left + (value / xMax) * (width - left - right);
+  const sy = (value) => height - bottom - (value / yMax) * (height - top - bottom);
+  const path = curve.map(([x, y], index) => `${index ? 'L' : 'M'}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join('');
+  const dots = points.map((point) => {
+    const x = sx(point.substrate_conc).toFixed(1);
+    const y = sy(point.rate_uM_min).toFixed(1);
+    const bar = point.sd
+      ? `<line class="err" x1="${x}" y1="${sy(Math.max(0, point.rate_uM_min - point.sd)).toFixed(1)}" x2="${x}" y2="${sy(point.rate_uM_min + point.sd).toFixed(1)}"/>`
+      : '';
+    return `${bar}<circle class="pt in" cx="${x}" cy="${y}" r="3"/>`;
+  }).join('');
+  const yTicks = ticks(0, yMax, 4).map((value) => {
+    const y = sy(value).toFixed(1);
+    return `<line class="gridline" x1="${left}" y1="${y}" x2="${width - right}" y2="${y}"/>
+      <text x="${left - 6}" y="${y}" text-anchor="end" dominant-baseline="middle">${esc(fmt(value, 3))}</text>`;
+  }).join('');
+  const xTicks = ticks(0, xMax, 5).map((value) => {
+    const x = sx(value).toFixed(1);
+    return `<line class="axis" x1="${x}" y1="${height - bottom}" x2="${x}" y2="${height - bottom + 4}"/>
+      <text x="${x}" y="${height - bottom + 15}" text-anchor="middle">${esc(fmt(value, 3))}</text>`;
+  }).join('');
+  // the Km marker is labelled just above the axis, clear of the y-axis title
+  const km = fit.km && fit.km <= xMax
+    ? `<line class="marker" x1="${sx(fit.km).toFixed(1)}" y1="${top}" x2="${sx(fit.km).toFixed(1)}" y2="${height - bottom}"/>`
+      + `<text x="${(sx(fit.km) + 4).toFixed(1)}" y="${height - bottom - 6}" text-anchor="start">Km</text>`
+    : '';
+  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="初速对底物浓度的拟合">
+    ${yTicks}${xTicks}
+    <line class="axis" x1="${left}" y1="${height - bottom}" x2="${width - right}" y2="${height - bottom}"/>
+    ${km}<path class="curve" d="${path}"/>${dots}
+    <text x="${width - right}" y="${height - 5}" text-anchor="end">底物浓度 (uM)</text>
+    <text x="${left}" y="${top - 2}">初速 (uM/min)</text>
+  </svg>`;
+}
+
+function timeUnitOf(record) {
+  return ((record.computed || {}).plate || {}).time_unit || 's';
+}
+
+function wellsHtml(record, editable) {
+  const wells = record.wells || [];
+  const plate = (record.computed || {}).plate || {};
+  const timeUnit = timeUnitOf(record);
+  const conversion = plate.conversion || {};
+  const notes = [];
+  if (conversion.kind === 'extinction') {
+    notes.push(`吸光度按 ε = ${fmt(conversion.epsilon_M_cm, 5)} M⁻¹cm⁻¹、光程 ${fmt(conversion.path_cm, 3)} cm 换算`);
+  } else if (conversion.kind === 'standard_curve') {
+    notes.push(`按标准曲线换算（R² ${fmt(conversion.r2, 4)}）`);
+  } else {
+    notes.push('信号直接作为浓度使用');
+  }
+  if (plate.blank) notes.push(`空白孔 ${plate.blank.wells.map(esc).join('、')} 已扣除`);
+  return `<div class="wells-head"><b>每孔进度曲线</b> <span class="muted">${
+    esc(notes.join('；'))}；浓度单位 ${esc(plate.conc_unit || 'uM')}；时间单位 ${esc(timeUnit)}</span></div>
+    <div class="wells">${wells.map((well) => wellCard(well, timeUnit, editable)).join('')}</div>
+    ${editable ? '<p class="note">在反应孔的图上点两下可以手动指定线性窗（第一下起点、第二下终点）；'
+      + '手动选的窗同样要过全部规则。改完后点上方「重新检查」。</p>' : ''}`;
+}
+
+function wellCard(data, timeUnit, editable) {
+  const window = data.window || {};
+  const valid = window.valid === true;
+  const role = ROLE_LABEL[data.role] || data.role || '';
+  const reason = valid ? '' : (WINDOW_REASONS[window.reason] || window.reason || '');
+  const classes = ['well'];
+  if (data.role === 'reaction' && !valid) classes.push('bad');
+  if (state.pending[data.well] !== undefined) classes.push('picking');
+  const picked = state.forced[data.well];
+  const info = [
+    window.n_points ? `${window.n_points} 点` : '',
+    !blank(window.r2) ? `R² ${fmt(window.r2, 4)}` : '',
+    !blank(window.consumption) ? `消耗 ${pct(window.consumption * 100)}` : '',
+    !blank(data.rate_uM_min) ? `速率 ${fmt(data.rate_uM_min)} uM/min` : '',
+  ].filter(Boolean).join(' · ');
+  const concentration = blank(data.substrate_conc) ? '' : ` · ${fmt(data.substrate_conc)} ${esc(data.conc_unit || 'uM')}`;
+  // a window picked by hand stays marked after it was re-checked or stored
+  const byHand = picked || data.chosen_by === 'user';
+  const handLabel = picked ? `手选窗 ${picked[0]}–${picked[1]}` : '手选窗';
+  const reset = editable && data.role === 'reaction' && picked
+    ? `<br><button type="button" class="link" data-reset="${esc(data.well)}">恢复自动选窗</button>` : '';
+  return `<figure class="${classes.join(' ')}" data-well="${esc(data.well)}">
+    ${wellChart(data, timeUnit)}
+    <figcaption class="cap">
+      <b>${esc(data.well)}</b> · ${esc(role)}${concentration}${byHand ? ` · <span class="picked">${handLabel}</span>` : ''}
+      <br>${esc(info)}${reason ? `<br><span class="bad-text">${esc(reason)}</span>` : ''}${reset}
+    </figcaption>
+  </figure>`;
+}
+
+function wellGeometry(data) {
+  const { width, height, left, right, top, bottom } = WELL_VIEW;
+  const times = data.times || [];
+  const product = data.product || [];
+  const xMin = times.length ? times[0] : 0;
+  const xSpan = (times.length > 1 ? times[times.length - 1] - xMin : 0) || 1;
+  const yMax = product.length ? Math.max(...product) : 1;
+  let yMin = product.length ? Math.min(...product) : 0;
+  if (yMin > 0) yMin = 0;  // a progress curve is read from its starting point
+  const ySpan = (yMax - yMin) || 1;
+  return {
+    xMin, xSpan,
+    sx: (time) => left + ((time - xMin) / xSpan) * (width - left - right),
+    sy: (value) => height - bottom - ((value - yMin) / ySpan) * (height - top - bottom),
+  };
+}
+
+function wellChart(data, timeUnit) {
+  const { width, height, left, right, top, bottom } = WELL_VIEW;
+  const times = data.times || [];
+  const product = data.product || [];
+  if (times.length < 2) return '';
+  const geometry = wellGeometry(data);
+  const window = data.window || {};
+  const hasWindow = Number.isInteger(window.start) && Number.isInteger(window.end);
+  const start = hasWindow ? window.start : -1;
+  const end = hasWindow ? window.end : -1;
+  // the fitted slope is per second, the plotted time is in the curve's unit
+  const seconds = TIME_UNIT_SECONDS[timeUnit] || 1;
+  let overlay = '';
+  if (hasWindow) {
+    const x0 = geometry.sx(times[start]);
+    const x1 = geometry.sx(times[end]);
+    const fitAt = (index) => geometry.sy(window.intercept + window.slope * times[index] * seconds).toFixed(1);
+    overlay = `<rect class="band" x="${x0.toFixed(1)}" y="${top}" width="${Math.max(0, x1 - x0).toFixed(1)}"
+      height="${height - top - bottom}"/>
+      <line class="fit" x1="${x0.toFixed(1)}" y1="${fitAt(start)}" x2="${x1.toFixed(1)}" y2="${fitAt(end)}"/>`;
+  }
+  const pending = state.pending[data.well];
+  if (pending !== undefined && times[pending] !== undefined) {
+    const x = geometry.sx(times[pending]).toFixed(1);
+    overlay += `<line class="marker" x1="${x}" y1="${top}" x2="${x}" y2="${height - bottom}"/>`;
+  }
+  const dots = product.map((value, index) => `<circle class="pt${index >= start && index <= end ? ' in' : ''}"
+    cx="${geometry.sx(times[index]).toFixed(1)}" cy="${geometry.sy(value).toFixed(1)}" r="2.6"/>`).join('');
+  const yTicks = ticks(0, Math.max(...product), 4).map((value) => {
+    const y = geometry.sy(value).toFixed(1);
+    return `<line class="gridline" x1="${left}" y1="${y}" x2="${width - right}" y2="${y}"/>
+      <text x="${left - 6}" y="${y}" text-anchor="end" dominant-baseline="middle">${esc(fmt(value, 3))}</text>`;
+  }).join('');
+  const xTicks = ticks(geometry.xMin, geometry.xMin + geometry.xSpan, 4).map((value) => {
+    const x = geometry.sx(value).toFixed(1);
+    return `<line class="axis" x1="${x}" y1="${height - bottom}" x2="${x}" y2="${height - bottom + 4}"/>
+      <text x="${x}" y="${height - bottom + 15}" text-anchor="middle">${esc(fmt(value, 3))}</text>`;
+  }).join('');
+  const clickable = data.role === 'reaction' ? ' class="clickable"' : '';
+  return `<svg${clickable} viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(data.well)} 的进度曲线">
+    ${yTicks}${xTicks}
+    <line class="axis" x1="${left}" y1="${height - bottom}" x2="${width - right}" y2="${height - bottom}"/>
+    ${overlay}${dots}
+    <text x="${left - 36}" y="${top - 2}">${esc((data.conc_unit || 'uM'))}</text>
+    <text x="${width - right}" y="${height - 5}" text-anchor="end">时间 (${esc(timeUnit)})</text>
+  </svg>`;
+}
+
+function findRecord(article) {
+  return article && state.preview ? state.preview.records[Number(article.dataset.index)] : null;
+}
+
+function findWell(article, well) {
+  const record = findRecord(article);
+  return record ? (record.wells || []).find((item) => item.well === well) : null;
+}
+
+// Redraw one well in place, so a click does not make the whole page flicker.
+function refreshWell(article, well) {
+  const data = findWell(article, well);
+  const figure = article && Array.from(article.querySelectorAll('figure.well'))
+    .find((item) => item.dataset.well === well);
+  if (data && figure) figure.outerHTML = wellCard(data, timeUnitOf(findRecord(article)), true);
+}
+
+function nearestIndex(data, event, svg) {
+  const geometry = wellGeometry(data);
+  const rect = svg.getBoundingClientRect();
+  const x = (event.clientX - rect.left) * (WELL_VIEW.width / rect.width);
+  let best = 0;
+  let bestDistance = Infinity;
+  (data.times || []).forEach((time, index) => {
+    const distance = Math.abs(geometry.sx(time) - x);
+    if (distance < bestDistance) { bestDistance = distance; best = index; }
+  });
+  return best;
+}
+
+function onFeedbackClick(event) {
+  const article = event.target.closest('article.card');
+  if (!article || !findRecord(article)) return;
+  const reset = event.target.closest('[data-reset]');
+  if (reset) {
+    delete state.forced[reset.dataset.reset];
+    delete state.pending[reset.dataset.reset];
+    state.dirtyWindows = true;
+    refreshWell(article, reset.dataset.reset);
+    renderFeedbackHead();
+    return;
+  }
+  const figure = event.target.closest('figure.well');
+  if (!figure || !event.target.closest('svg')) return;
+  const data = findWell(article, figure.dataset.well);
+  if (!data || data.role !== 'reaction') return;
+  const index = nearestIndex(data, event, figure.querySelector('svg'));
+  const start = state.pending[data.well];
+  if (start === undefined || index <= start) {
+    state.pending[data.well] = index;  // first click: where the window is to start
+  } else {
+    state.forced[data.well] = [start, index];
+    delete state.pending[data.well];
+    state.dirtyWindows = true;
+  }
+  refreshWell(article, data.well);
+  renderFeedbackHead();
+}
+
+// ---------- records ----------
+function renderFilterOptions() {
+  const programs = Object.keys(state.meta.programs || {});
+  element('r-program').innerHTML = '<option value="">全部</option>' + programs.map((id) =>
+    `<option value="${esc(id)}">${esc(programName(id))}</option>`).join('');
+  element('r-lane').innerHTML = '<option value="">全部</option>' + ['learning', 'locked'].map((id) =>
+    `<option value="${esc(id)}">${esc(laneName(id))}</option>`).join('');
+}
+
+// who is at the keyboard, and what the store holds; re-read after a submit
+async function refreshStoreInfo() {
+  state.meta = await api('/api/lab/meta');
+  const stats = state.meta.store || {};
+  const integrity = state.meta.integrity || {};
+  const role = state.role === 'owner' ? '负责人' : '实验员';
+  element('who').textContent = `${role} · ${state.lan ? '局域网访问' : '本机访问'} · 库内 ${stats.records || 0} 条记录`
+    + ` · 完整性${integrity.ok ? '正常' : '异常'}`;
+  return integrity;
+}
+
+// ---------- the homology pre-screen ----------
+
+async function loadHomology() {
+  state.homology = (await api('/api/lab/homology')).homology;
+  renderHomology();
+}
+
+function renderHomology() {
+  const status = state.homology;
+  if (!status) return;
+  const tool = status.tool || {};
+  // only the owner may attach evidence; without the tool there is nothing to press
+  element('btn-homology').hidden = !(state.role === 'owner' && tool.available && status.reference_present);
+  let text;
+  if (!tool.available) {
+    text = '同源预筛：这台机器上运行不了 MMseqs2，同源检查显示「未运行」；不影响上传、打分和重训。';
+  } else if (!status.reference_present) {
+    text = `同源预筛：找不到参考序列库 ${status.reference}，同源检查显示「未运行」。`;
+  } else {
+    text = `同源预筛（MMseqs2，一致性 ≥ ${status.thresholds.min_identity}、覆盖度 ≥ ${status.thresholds.coverage}）：可用。${
+      status.annotated ? `已有 ${status.annotated} 条记录带有结果；之后入库的记录需要再运行一次。`
+        : '尚未运行，所有记录的同源检查显示「未运行」。'}`;
+  }
+  element('homology-note').textContent = text;
+}
+
+async function runHomology() {
+  const button = element('btn-homology');
+  button.disabled = true;
+  button.textContent = '正在检索…';
+  showError('');
+  try {
+    const result = (await api('/api/lab/homology', {})).homology;
+    showNotice(`同源预筛完成：检索了 ${result.records} 条记录（${result.sequences} 条序列），${
+      result.hit_records} 条与开发语料同源；实验序列归为 ${result.families} 个家族，重训划分按家族整组同侧。`);
+  } catch (error) {
+    report(error);
+  }
+  await Promise.all([loadRecords(), loadHomology()]);
+  button.disabled = false;
+  button.textContent = '运行同源预筛';
+}
+
+async function loadRecords() {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(state.filters)) if (value) query.set(key, value);
+  const text = query.toString();
+  const payload = await api(`/api/lab/records${text ? `?${text}` : ''}`);
+  state.records = payload.records || [];
+  if (state.selected && !state.records.some((view) => view.record_id === state.selected)) state.selected = '';
+  renderRecords();
+  renderDetail(state.records.find((view) => view.record_id === state.selected) || null);
+  if (state.homology === null) loadHomology().catch(report);
+}
+
+function renderRecords() {
+  const rows = state.records.map((view) => {
+    const row = view.record || {};
+    return `<tr data-record="${esc(view.record_id)}" class="${view.record_id === state.selected ? 'selected' : ''}">
+      <td class="num">${esc(String(view.created_at || '').replace('T', ' ').slice(0, 19))} UTC</td>
+      <td>${esc(row.measurement_id || '')}</td>
+      <td>${esc(row.construct_id || '')}</td>
+      <td>${esc(view.campaign_id)}</td>
+      <td>${esc(programName(view.program))}</td>
+      <td>${esc(laneName(view.lane))}</td>
+      <td>${statusPill(view.evaluation.status)}</td>
+      <td class="num">${blank(view.kcat) ? '—' : fmt(view.kcat)}</td>
+      <td class="num">${ratioCell(view.scoring)}</td>
+      <td class="num">${view.evaluation.working_ready ? '✓' : '✗'} / ${view.evaluation.protocol_ready ? '✓' : '✗'}</td>
+    </tr>`;
+  }).join('');
+  element('records-table').innerHTML = state.records.length
+    ? `<table class="records"><thead><tr><th>入库时间</th><th>测量编号</th><th>构建体</th><th>Campaign</th>
+        <th>项目线</th><th>数据流</th><th>现在的状态</th><th>kcat (s⁻¹)</th><th>实测 / 预测</th>
+        <th>工作模型 / 协议</th></tr></thead>
+      <tbody>${rows}</tbody></table>`
+    : '<div class="panel muted">没有符合条件的记录。</div>';
+}
+
+// measured over predicted, or why there is no such number
+function ratioCell(scoring) {
+  if (!scoring || scoring.status === 'unlabeled' || scoring.status === 'ineligible') return '—';
+  if (scoring.status === 'locked') return '<span class="muted" title="基准锁定：不做预测">锁定</span>';
+  if (scoring.status === 'pending') return '<span class="muted">待打分</span>';
+  const tone = scoring.covered95 === false ? 'bad-text' : '';
+  return `<span class="${tone}" title="${scoring.covered95 === false ? '落在模型的 95% 区间之外' : ''}">${
+    fmt(scoring.measured_over_predicted, 3)}×</span>`;
+}
+
+function renderDetail(view) {
+  const box = element('record-detail');
+  if (!view) { box.innerHTML = ''; return; }
+  const upload = view.evaluation_at_upload || {};
+  const now = view.evaluation;
+  const changed = upload.status !== now.status || upload.working_ready !== now.working_ready
+    || upload.protocol_ready !== now.protocol_ready;
+  const row = view.record || {};
+  const fields = Object.entries(row).filter(([key]) => key !== 'sequence').map(([key, value]) =>
+    `<tr><td class="mono">${esc(key)}</td><td>${esc(blank(value) ? '' : value)}</td></tr>`).join('');
+  const attachments = (view.attachments || []).map((file) => `<li>
+    <a href="/api/lab/attachments/${esc(file.sha256)}" target="_blank" rel="noopener">${esc(file.name || file.sha256)}</a>
+    <span class="muted small">（${(Number(file.size_bytes || 0) / 1024).toFixed(1)} KB · ${esc(String(file.sha256).slice(0, 12))}…）</span></li>`).join('');
+  const annotations = (view.annotations || []).map((item) => `<li>
+    <span class="muted">${esc(item.ts)} · ${esc(item.actor)}</span> <b>${esc(item.kind)}</b>
+    <code>${esc(JSON.stringify(item.payload))}</code></li>`).join('');
+  box.innerHTML = `
+    ${recordCard(view, 0, false)}
+    <div class="two">
+      <div class="panel">
+        <h3 style="margin-top:0">记录字段</h3>
+        <table><tbody>${fields}</tbody></table>
+        ${row.sequence ? `<details><summary>序列（${String(row.sequence).length} aa）</summary>
+          <code class="seq">${esc(row.sequence)}</code></details>` : ''}
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">原始文件</h3>
+        <ul class="tight">${attachments || '<li class="muted">无</li>'}</ul>
+        <h3>附加证据</h3>
+        <ul class="tight">${annotations || '<li class="muted">无</li>'}</ul>
+        <h3>存证</h3>
+        <p class="note mono">record ${esc(view.record_id)}<br>
+          upload ${esc(view.upload_id)}<br>
+          content sha256 ${esc(view.content_sha256)}<br>
+          入库 ${esc(view.created_at)} · ${esc(view.created_by)} · 数据流 ${esc(laneName(view.lane))}</p>
+        ${changed ? `<div class="msg info">现在的状态与入库时不同：入库时「${esc(STATUS_LABEL[upload.status] || upload.status)}」，
+          现在「${esc(STATUS_LABEL[now.status] || now.status)}」。后来入库的批次或同源结果会改变一条记录是否合格；
+          入库时的反馈原样保留，不被改写。</div>` : ''}
+      </div>
+    </div>`;
+}
+
+// ---------- the error ledger ----------
+
+async function loadLedger() {
+  state.ledger = await api('/api/lab/ledger');
+  state.ledgerLoaded = true;
+  renderLedger();
+}
+
+function signed(value, digits = 3) {
+  if (blank(value)) return '—';
+  const number = Number(value);
+  return `${number > 0 ? '+' : ''}${fmt(number, digits)}`;
+}
+
+function when(text) {
+  return text ? `${String(text).replace('T', ' ').slice(0, 19)} UTC` : '—';
+}
+
+function coverageText(summary) {
+  const uncertainty = summary && summary.uncertainty;
+  return uncertainty ? `${pct(100 * uncertainty.coverage['95'], 1)} <span class="muted">/ 名义 95%</span>` : '—';
+}
+
+function kpi(name, value, note) {
+  return `<div class="kpi"><div class="k">${esc(name)}</div><div class="v">${value}</div>
+    <div class="s">${esc(note)}</div></div>`;
+}
+
+function versionOrder(points) {
+  const order = [];
+  for (const point of points) {
+    if (!order.includes(point.version)) order.push(point.version);
+  }
+  return order;
+}
+
+function versionColor(version, order) {
+  return VERSION_COLORS[Math.max(0, order.indexOf(version)) % VERSION_COLORS.length];
+}
+
+// outside the model's own 95 % interval: the one thing a reader should not miss
+function isOutside(point) {
+  return point.z !== null && point.z !== undefined && Math.abs(point.z) > 1.96;
+}
+
+function pointTitle(point) {
+  return `${esc(point.measurement_id || '')} · ${esc(point.substrate)} · ${esc(point.version)}\n`
+    + `预测 ${sci(10 ** point.predicted_log10)} s⁻¹ · 实测 ${sci(10 ** point.measured_log10)} s⁻¹ · `
+    + `残差 ${signed(point.residual_log10)}${point.z === null || point.z === undefined ? '' : ` · z ${fmt(point.z, 2)}`}`;
+}
+
+function scatterChart(points) {
+  const view = { width: 520, height: 390, left: 62, right: 18, top: 22, bottom: 46 };
+  const values = points.flatMap((point) => [point.predicted_log10, point.measured_log10]);
+  let low = Math.min(...values);
+  let high = Math.max(...values);
+  if (!(high > low)) { high += 0.5; low -= 0.5; }
+  const pad = (high - low) * 0.08;
+  low -= pad;
+  high += pad;
+  const sx = (value) => view.left + ((value - low) / (high - low)) * (view.width - view.left - view.right);
+  const sy = (value) => view.height - view.bottom
+    - ((value - low) / (high - low)) * (view.height - view.top - view.bottom);
+  const order = versionOrder(points);
+  const tickValues = ticks(low, high, 5).filter((value) => value >= low && value <= high);
+  const yTicks = tickValues.map((value) => `<line class="gridline" x1="${view.left}" y1="${sy(value).toFixed(1)}"
+      x2="${view.width - view.right}" y2="${sy(value).toFixed(1)}"/>
+    <text x="${view.left - 7}" y="${sy(value).toFixed(1)}" text-anchor="end" dominant-baseline="middle">${esc(sci(10 ** value))}</text>`).join('');
+  const xTicks = tickValues.map((value) => `<line class="axis" x1="${sx(value).toFixed(1)}" y1="${view.height - view.bottom}"
+      x2="${sx(value).toFixed(1)}" y2="${view.height - view.bottom + 4}"/>
+    <text x="${sx(value).toFixed(1)}" y="${view.height - view.bottom + 16}" text-anchor="middle">${esc(sci(10 ** value))}</text>`).join('');
+  const dots = points.map((point) => `<circle cx="${sx(point.predicted_log10).toFixed(1)}"
+      cy="${sy(point.measured_log10).toFixed(1)}" r="4.5" style="fill:${versionColor(point.version, order)};${
+      isOutside(point) ? 'stroke:var(--bad);stroke-width:2' : 'opacity:.85'}"><title>${pointTitle(point)}</title></circle>`).join('');
+  const middle = (low + high) / 2;
+  return `<svg viewBox="0 0 ${view.width} ${view.height}" role="img" aria-label="预测对实测的散点图">
+    ${yTicks}${xTicks}
+    <line class="diag" x1="${sx(low)}" y1="${sy(low)}" x2="${sx(high)}" y2="${sy(high)}"/>
+    <text x="${sx(middle)}" y="${sy(middle) - 7}" text-anchor="middle"
+      transform="rotate(-45 ${sx(middle).toFixed(1)} ${(sy(middle) - 7).toFixed(1)})">预测 = 实测</text>
+    <line class="axis" x1="${view.left}" y1="${view.height - view.bottom}" x2="${view.width - view.right}" y2="${view.height - view.bottom}"/>
+    ${dots}
+    <text x="${view.width - view.right}" y="${view.height - 6}" text-anchor="end">预测 kcat (s⁻¹，对数刻度)</text>
+    <text x="${view.left}" y="${view.top - 7}">实测 kcat (s⁻¹，对数刻度)</text>
+  </svg>`;
+}
+
+function legendHtml(points) {
+  const order = versionOrder(points);
+  if (order.length < 2) return '';
+  return `<div class="legend">${order.map((version) =>
+    `<span><i style="background:${versionColor(version, order)}"></i>${esc(version)}</span>`).join('')}</div>`;
+}
+
+// Each residual as a bar in scoring order, under the RMSE of everything so far.
+function residualChart(points) {
+  const view = { width: 520, height: 300, left: 62, right: 18, top: 30, bottom: 38 };
+  let reach = Math.max(0.1, ...points.map((point) => Math.abs(point.residual_log10))) * 1.15;
+  // keep the running RMSE inside the plot as well
+  let squares = 0;
+  points.forEach((point, index) => {
+    squares += point.residual_log10 ** 2;
+    reach = Math.max(reach, Math.sqrt(squares / (index + 1)) * 1.15);
+  });
+  const slot = (view.width - view.left - view.right) / Math.max(points.length, 1);
+  const bar = Math.min(18, slot * 0.7);
+  const zeroY = (view.top + view.height - view.bottom) / 2;
+  const y = (value) => zeroY - (value / reach) * (zeroY - view.top);
+  const centre = (index) => view.left + slot * (index + 0.5);
+  const bars = points.map((point, index) => {
+    const top = Math.min(y(point.residual_log10), zeroY);
+    return `<rect class="bar${isOutside(point) ? ' outside' : ''}" x="${(centre(index) - bar / 2).toFixed(1)}"
+      y="${top.toFixed(1)}" width="${Math.max(1, bar).toFixed(1)}" height="${Math.abs(y(point.residual_log10) - zeroY).toFixed(1)}">
+      <title>${pointTitle(point)}</title></rect>`;
+  }).join('');
+  squares = 0;
+  const running = points.map((point, index) => {
+    squares += point.residual_log10 ** 2;
+    return { x: centre(index), value: Math.sqrt(squares / (index + 1)) };
+  });
+  const path = running.map((item, index) => `${index ? 'L' : 'M'}${item.x.toFixed(1)},${y(item.value).toFixed(1)}`).join('');
+  const label = (value) => `<text x="${view.left - 7}" y="${y(value).toFixed(1)}" text-anchor="end" dominant-baseline="middle">${esc(signed(value, 2))}</text>`;
+  return `<svg viewBox="0 0 ${view.width} ${view.height}" role="img" aria-label="按打分先后的残差与累计 RMSE">
+    <line class="gridline" x1="${view.left}" y1="${y(reach)}" x2="${view.width - view.right}" y2="${y(reach)}"/>
+    <line class="gridline" x1="${view.left}" y1="${y(-reach)}" x2="${view.width - view.right}" y2="${y(-reach)}"/>
+    <line class="zero" x1="${view.left}" y1="${zeroY}" x2="${view.width - view.right}" y2="${zeroY}"/>
+    ${label(reach)}${label(0)}${label(-reach)}
+    ${bars}<path class="run" d="${path}"/>
+    <text x="${view.left}" y="${view.top - 14}">柱：每条记录的残差（实测 − 预测，log10）</text>
+    <text x="${view.left}" y="${view.top - 3}">线：到此为止的累计 RMSE</text>
+    <text x="${view.width - view.right}" y="${view.height - 8}" text-anchor="end">按打分先后 →</text>
+  </svg>`;
+}
+
+function zHistogram(points) {
+  const values = points.map((point) => point.z).filter((value) => value !== null && value !== undefined);
+  if (!values.length) return '';
+  const view = { width: 900, height: 190, left: 46, right: 16, top: 16, bottom: 32 };
+  const reach = Math.min(6, Math.max(2.5, Math.ceil(Math.max(...values.map(Math.abs))) + 0.5));
+  const bins = 24;
+  const width = (2 * reach) / bins;
+  const counts = new Array(bins).fill(0);
+  let capped = 0;
+  for (const value of values) {
+    if (Math.abs(value) > reach) { capped += 1; continue; }
+    counts[Math.min(bins - 1, Math.floor((value + reach) / width))] += 1;
+  }
+  const peak = Math.max(1, ...counts);
+  const sx = (value) => view.left + ((value + reach) / (2 * reach)) * (view.width - view.left - view.right);
+  const bars = counts.map((count, index) => {
+    const x = sx(-reach + index * width);
+    const height = (count / peak) * (view.height - view.top - view.bottom);
+    return `<rect class="bar" x="${x.toFixed(1)}" y="${(view.height - view.bottom - height).toFixed(1)}"
+      width="${Math.max(0.5, sx(-reach + (index + 1) * width) - x - 1).toFixed(1)}" height="${height.toFixed(1)}"/>`;
+  }).join('');
+  const guide = (value, cls) => `<line class="${cls}" x1="${sx(value).toFixed(1)}" y1="${view.top}" x2="${sx(value).toFixed(1)}" y2="${view.height - view.bottom}"/>`;
+  const tickValues = ticks(-reach, reach, 8).filter((value) => Math.abs(value) <= reach);
+  return `<svg viewBox="0 0 ${view.width} ${view.height}" role="img" aria-label="归一化误差 z 的分布">
+    <line class="axis" x1="${view.left}" y1="${view.height - view.bottom}" x2="${view.width - view.right}" y2="${view.height - view.bottom}"/>
+    ${bars}${guide(-1, 'marker')}${guide(1, 'marker')}${guide(-1.96, 'limit')}${guide(1.96, 'limit')}
+    <text x="${sx(-1.96).toFixed(1)}" y="${view.top - 4}" text-anchor="middle">−1.96</text>
+    <text x="${sx(1.96).toFixed(1)}" y="${view.top - 4}" text-anchor="middle">+1.96</text>
+    ${tickValues.map((value) => `<text x="${sx(value).toFixed(1)}" y="${view.height - view.bottom + 15}" text-anchor="middle">${esc(signed(value, 1))}</text>`).join('')}
+    <text x="${view.width - view.right}" y="${view.height - 3}" text-anchor="end">z${capped ? `（另有 ${capped} 条超出图示范围）` : ''}</text>
+  </svg>`;
+}
+
+function groupTable(rows, name) {
+  if (!rows.length) return '<div class="empty">这一组还没有已打分的记录。</div>';
+  const body = rows.map((row) => `<tr>
+      <td>${esc(row.key)}</td><td class="num">${row.n}</td>
+      <td class="num">${fmt(row.rmse_log10, 3)}</td><td class="num">${signed(row.bias_log10)}</td>
+      <td class="num">${coverageText(row)}</td></tr>`).join('');
+  return `<table><thead><tr><th>${esc(GROUP_LABEL[name])}</th><th>n</th><th>RMSE（log10）</th>
+      <th>平均偏差（log10）</th><th>95% 覆盖率</th></tr></thead><tbody>${body}</tbody></table>`;
+}
+
+function renderLedger() {
+  const data = state.ledger;
+  if (!data) return;
+  const models = data.models || {};
+  const head = element('ledger-head');
+  const body = element('ledger-body');
+  const waiting = models.waiting
+    ? `<button class="${data.n ? 'ghost' : 'primary'}" id="btn-ledger-catch-up">补打分（${models.waiting} 条）</button>` : '';
+  if (!data.n) {
+    head.innerHTML = `<div class="banner">
+      <div><b>误差账本</b> · 还没有已打分的记录<br>
+        <span class="muted">学习流的合格记录入库时，由当时的工作模型打一次分；预测与实测之差（残差）随即冻结并记入这里。
+        ${models.available === false ? `<br>当前工作模型不可用：${esc(models.error || '')}` : ''}</span></div>
+      <div class="banner-actions">${waiting}<button class="ghost" id="btn-ledger-refresh">刷新</button></div>
+    </div>`;
+    body.innerHTML = '';
+  } else {
+    const overall = data.overall;
+    const uncertainty = overall.uncertainty;
+    head.innerHTML = `<div class="banner">
+      <div><b>误差账本</b> · ${data.n} 条已打分的记录<br>${esc(data.residual_definition)}${
+        data.excluded_not_ready
+          ? `<br><span class="muted">另有 ${data.excluded_not_ready} 条已打分、但现已不满足工作模型门槛，未计入。</span>` : ''}</div>
+      <div class="banner-actions">${waiting}<button class="ghost" id="btn-ledger-refresh">刷新</button></div>
+    </div>`;
+    body.innerHTML = `
+      <div class="kpis">
+        ${kpi('已打分的记录', data.n, '条；样本少时这些数字波动很大，请连同 n 一起读')}
+        ${kpi('RMSE', fmt(overall.rmse_log10, 3), `log10 单位，约合 ×${fmt(overall.rmse_factor, 2)} 的典型偏差`)}
+        ${kpi('平均偏差', signed(overall.bias_log10), `实测平均是预测的 ×${fmt(overall.bias_factor, 2)}；为正表示模型低估`)}
+        ${kpi('95% 区间覆盖率', uncertainty ? pct(100 * uncertainty.coverage['95'], 1) : '—',
+          uncertainty ? `名义 95%（n = ${uncertainty.n}）；归一化误差 ${fmt(uncertainty.z_rmse, 2)}，接近 1 表示模型自报的不确定度与实际相符`
+            : '模型没有给出不确定度')}
+      </div>
+      <div class="two">
+        <div class="chart"><h4>预测 vs 实测（log10 kcat）</h4>${scatterChart(data.points)}${legendHtml(data.points)}</div>
+        <div class="chart"><h4>残差与累计 RMSE</h4>${residualChart(data.points)}</div>
+      </div>
+      ${uncertainty ? `<div class="chart" style="margin-top:14px">
+        <h4>归一化误差 z = 残差 / 模型不确定度（±1.96 之间应覆盖约 95%）</h4>${zHistogram(data.points)}</div>` : ''}
+      <div class="panel" style="margin-top:14px">
+        <div class="toolbar"><label for="ledger-group" style="margin:0">分组查看</label>
+          <select id="ledger-group">${Object.entries(GROUP_LABEL).map(([key, label]) =>
+            `<option value="${key}"${key === state.ledgerGroup ? ' selected' : ''}>${label}</option>`).join('')}</select>
+          <span class="note" style="margin:0">每个数字都带 n；n 小于 5 的分组仅供参考。</span></div>
+        ${groupTable((data.groups || {})[state.ledgerGroup] || [], state.ledgerGroup)}
+      </div>
+      <p class="note">${esc(data.claim_boundary)}</p>`;
+    element('ledger-group').addEventListener('change', (event) => {
+      state.ledgerGroup = event.target.value;
+      renderLedger();
+    });
+  }
+  wire('btn-ledger-refresh', () => loadLedger().catch(report));
+  wire('btn-ledger-catch-up', () => catchUp().then(loadLedger).catch(report));
+}
+
+// ---------- the working-model lineage, and the retraining that extends it ----------
+
+async function loadModels() {
+  // each version's live error stands beside its offline one, and the runs
+  // beside the lineage they extend
+  const [models, ledgerData, retrain] = await Promise.all([
+    api('/api/lab/models'), api('/api/lab/ledger'), fetchRetrain()]);
+  state.models = models;
+  state.ledger = ledgerData;
+  const first = state.retrainSeen === null;
+  const known = state.retrainSeen || new Set();
+  state.retrain = retrain;
+  state.modelsLoaded = true;
+  // reading the ledger's numbers for the table is not the same as drawing the ledger tab:
+  // that is read again whenever it is opened after this
+  state.ledgerLoaded = false;
+  // a run that ended since this page last looked is said out loud, once
+  const ended = (retrain.runs || []).filter((run) => run.decision && !known.has(run.run_id));
+  state.retrainSeen = new Set((retrain.runs || []).filter((run) => run.decision).map((run) => run.run_id));
+  renderModels();
+  if (!first && ended.length) showNotice(ended.map(runHeadline).join(' '));
+  scheduleRetrainPoll();
+}
+
+// /api/lab/retrain wraps what it returns; this is the status by itself.
+async function fetchRetrain() {
+  return (await api('/api/lab/retrain')).retrain;
+}
+
+// While a run is in progress and this tab is open, look again every two seconds.
+function scheduleRetrainPoll() {
+  clearTimeout(retrainTimer);
+  if (!state.retrain || !state.retrain.running || element('sec-models').hidden) return;
+  retrainTimer = setTimeout(async () => {
+    try {
+      state.retrain = await fetchRetrain();
+      if (state.retrain.running) {
+        renderModels();
+        scheduleRetrainPoll();
+      } else {
+        // it ended: the lineage may have a new version, and the ledger a new version column
+        await loadModels();
+      }
+    } catch (error) { report(error); }
+  }, 2000);
+}
+
+function renderModels() {
+  const info = state.models;
+  if (!info) return;
+  const box = element('models-body');
+  if (!info.configured) {
+    box.innerHTML = `<div class="banner"><div><b>工作模型</b><br><span class="muted">${esc(info.error)}</span></div></div>`;
+    return;
+  }
+  box.innerHTML = `${runningBanner()}${retrainPanel()}${activeCard()}${lineagePanel()}`;
+  wire('btn-retrain-refresh', () => loadModels().catch(report));
+  wire('btn-retrain-start', startRetrain);
+  wire('btn-retrain-settings', saveRetrainSettings);
+  wire('btn-models-catch-up', () => catchUp().then(() => {
+    if (!element('sec-ledger').hidden) return loadLedger();
+  }).then(loadModels).catch(report));
+}
+
+function runningBanner() {
+  const info = state.retrain;
+  const running = info && info.running;
+  if (!running) return '';
+  const progress = running.progress || {};
+  const fraction = Math.max(0, Math.min(1, Number(progress.fraction) || 0));
+  const counts = running.split || {};
+  return `<div class="banner">
+    <div style="flex:1 1 440px"><b>正在重训 ${esc(running.version)}</b> ·
+      ${esc((info.stage_labels || {})[progress.stage] || progress.stage || '')}<br>
+      <span class="muted">${esc(progress.detail || '')}</span>
+      <div class="progress"><i style="width:${(fraction * 100).toFixed(1)}%"></i></div>
+      <span class="muted small">训练 ${counts.train || 0} 条 · 留出 ${counts.heldout || 0} 条${
+        counts.dropped ? ` · 本轮不参加 ${counts.dropped} 条` : ''}。
+        训练在后台进行，上传和打分照常。</span></div>
+    <div class="banner-actions"><button class="ghost" id="btn-retrain-refresh">刷新</button></div>
+  </div>`;
+}
+
+function retrainPanel() {
+  const info = state.retrain;
+  if (!info) return '';
+  if (!info.configured) {
+    return `<div class="banner"><div><b>持续重训</b>：这台服务器没有接入<br>
+      <span class="muted">${esc(info.error)}</span></div></div>`;
+  }
+  const settings = info.settings || {};
+  const plan = info.plan || {};
+  const corpus = info.corpus || {};
+  const owner = state.role === 'owner';
+  const running = Boolean(info.running);
+  const cards = [
+    ['合格且已打分的实验记录', plan.eligible || 0, settings.min_total, '学习流、通过门槛、带有冻结的打分'],
+    ['当前版本没训练过的新记录', plan.unseen || 0, settings.min_new, '候选版本只在这些记录上与当前版本比较'],
+  ].map(([name, value, need, note]) => {
+    const met = value >= need;
+    const share = need ? Math.min(1, value / need) : 1;
+    return `<div class="kpi"><div class="k">${esc(name)}</div>
+      <div class="v">${value} <small class="muted" style="font-size:13px;font-weight:400">/ 满 ${need}</small>${
+        met ? ' <span class="pill ok">已达到</span>' : ''}</div>
+      <div class="progress${met ? ' ok' : ''}"><i style="width:${(share * 100).toFixed(1)}%"></i></div>
+      <div class="s">${esc(note)}</div></div>`;
+  }).join('');
+  const reasons = plan.reasons || [];
+  const splitText = plan.feasible
+    ? `按现在的数据划分：训练 ${plan.train} 条，留出 ${plan.heldout} 条作验证${
+      plan.dropped ? `，另有 ${plan.dropped} 条已训练过的旧记录本轮不参加` : ''}（${plan.groups} 个独立组）。`
+    : '';
+  const corpusText = corpus.available
+    ? `开发语料：可用${corpus.train ? `（训练分区 ${corpus.train} 行，锚点 ${corpus.anchor} 条）` : ''}。`
+    : `开发语料不可用，重训无法开始：${corpus.error || ''}`;
+  const gate = info.gate || {};
+  const hp = info.hyperparameters || {};
+  const blocked = plan.feasible ? '' : (reasons.slice(-1)[0] || '');
+  return `<div class="panel" style="margin-bottom:14px">
+    <h2>持续重训</h2>
+    <div class="kpis">${cards}</div>
+    ${reasons.length ? `<ul class="tight muted" style="font-size:12.5px">${
+      reasons.map((text) => `<li>${esc(text)}</li>`).join('')}</ul>`
+      : '<p class="note">启动条件已满足；下一条新记录入库时自动开始重训。</p>'}
+    ${splitText ? `<p class="note">${esc(splitText)}</p>` : ''}
+    <p class="note${corpus.available ? '' : ' bad-text'}">${esc(corpusText)}</p>
+    ${owner ? `<div class="inline">
+      <label for="rt-mode">启动方式</label>
+      <select id="rt-mode"><option value="auto"${settings.mode === 'auto' ? ' selected' : ''}>达到条件自动重训</option>
+        <option value="manual"${settings.mode === 'manual' ? ' selected' : ''}>只手动启动</option></select>
+      <label for="rt-total">合格记录满</label>
+      <input id="rt-total" type="number" min="10" step="1" value="${Number(settings.min_total)}">
+      <label for="rt-new">条，且新记录满</label>
+      <input id="rt-new" type="number" min="4" step="1" value="${Number(settings.min_new)}">
+      <span class="muted">条</span>
+      <button class="ghost" id="btn-retrain-settings">保存条件</button>
+      <button class="primary" id="btn-retrain-start"${plan.feasible && !running ? '' : ' disabled'}${
+        blocked ? ` title="${esc(blocked)}"` : running ? ' title="已有一个重训任务在运行"' : ''}>立即重训</button>
+      <span class="muted small">「立即重训」不受启动条件限制，但同样要过验收门。改动只有负责人能做，并留痕。</span>
+    </div>` : '<p class="note">启动重训、修改启动条件、切换版本，只有负责人能做。</p>'}
+    <details><summary>验收门与训练配方（写死在代码里，不是设置）</summary>
+      <ul class="tight small">
+        <li>留出：${esc(gate.heldout_rule || '')}；至少 ${gate.min_heldout} 条，约为新记录的 ${
+          Math.round(100 * (gate.heldout_share || 0))}%；训练集至少 ${gate.min_train} 条。</li>
+        <li>锚点：${esc(gate.anchor_rule || '')}（容差 ${gate.anchor_tolerance_log10} log10）。整条版本线总共只让出这么多。</li>
+        <li>${esc(gate.finite_rule || '')}。</li>
+        <li>微调：从当前版本的权重出发，学习率 ${hp.learning_rate}、${hp.epochs} 个 epoch、批大小 ${
+          hp.batch_size}、余弦退火；与实验记录酶-底物对相同的语料行必定回放，另取 ${
+          info.replay_size} 行防遗忘。</li>
+        <li>划分：${esc(info.split_rule || '')}。</li>
+      </ul>
+      <p class="note">${esc(info.boundary || '')}</p>
+    </details>
+  </div>${runsPanel(info)}`;
+}
+
+function runsPanel(info) {
+  const rows = (info.runs || []).slice().reverse().map((run) => runRow(run, info)).join('');
+  if (!rows) return '';
+  return `<div class="panel" style="margin-bottom:14px">
+    <h2>重训记录</h2>
+    <table><thead><tr><th>版本</th><th>开始</th><th>从哪个版本出发</th><th>数据</th>
+      <th>留出 RMSE<br><span class="muted small">当前 → 候选</span></th>
+      <th>锚点 RMSE<br><span class="muted small">当前 → 候选</span></th><th>结论</th><th></th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    <p class="note">RMSE 的单位是 log10 kcat。留出记录是当前版本没训练过的；锚点是先验训练时的公开验证分区。
+      每次重训的开始时间、划分与结局都在事件日志里，先记划分、后训练。</p>
+  </div>`;
+}
+
+function recordName(id) {
+  const info = ((state.retrain || {}).records || {})[id];
+  return info ? `${info.measurement_id}${info.construct_id ? `（${info.construct_id}）` : ''}` : id;
+}
+
+function runRow(run, info) {
+  const gate = run.gate || {};
+  const held = gate.heldout || {};
+  const anchor = gate.anchor || {};
+  const split = run.split || {};
+  const judged = run.decision === 'accepted' || run.decision === 'rejected';
+  const inProgress = Boolean(info.running) && info.running.run_id === run.run_id;
+  let verdict;
+  if (run.decision === 'accepted') {
+    verdict = `<span class="pill ok">通过</span> ${run.activated ? '<span class="pill dim">已生效</span>'
+      : '<span class="pill warn">等待负责人切换</span>'}`;
+  } else if (run.decision === 'rejected') verdict = '<span class="pill bad">未通过</span>';
+  else if (run.decision === 'failed') verdict = '<span class="pill bad">失败</span>';
+  else verdict = `<span class="pill warn">${inProgress ? '进行中' : '中断'}</span>`;
+  const metrics = judged
+    ? `<td class="num">${fmt(held.previous_rmse, 3)} → <b>${fmt(held.candidate_rmse, 3)}</b><br>
+         <span class="muted small">n = ${held.n}，规则：候选不高于当前</span></td>
+       <td class="num">${fmt(anchor.previous_rmse, 3)} → <b>${fmt(anchor.candidate_rmse, 3)}</b><br>
+         <span class="muted small">n = ${anchor.n}，容差 +${anchor.tolerance_log10}${
+           anchor.baseline_rmse ? `；先验 ${fmt(anchor.baseline_rmse, 3)}` : ''}</span></td>`
+    : '<td class="num">—</td><td class="num">—</td>';
+  const heldout = split.heldout || [];
+  const dropped = split.dropped || [];
+  const aside = heldout.concat(dropped);
+  const names = aside.length ? `<details><summary>留出了哪些记录</summary><ul class="tight small">${
+    aside.map((id) => `<li>${esc(recordName(id))}${
+      dropped.includes(id) ? ' <span class="muted">（已训练过的旧记录，本轮不参加）</span>' : ''}</li>`).join('')
+  }</ul></details>` : '';
+  const replay = run.replay || {};
+  const data = judged || run.decision === 'failed'
+    ? `训练 ${(split.train || []).length} · 留出 ${heldout.length} 条${
+      dropped.length ? ` · 不参加 ${dropped.length}` : ''}${
+      replay.n ? `<br><span class="muted small">回放 ${replay.n} 行（与实验记录相同的有 ${replay.matched} 行）</span>` : ''}${names}`
+    : `训练 ${(split.train || []).length} · 留出 ${heldout.length} 条${names}`;
+  const minutes = run.elapsed_s ? `${Math.max(1, Math.round(run.elapsed_s / 60))} 分钟` : '';
+  return `<tr><td class="mono">${esc(run.version)}</td>
+    <td>${esc(when(run.started_at))}<br><span class="muted small">${run.manual ? '手动' : '自动'}${
+      minutes ? ` · ${minutes}` : ''}</span></td>
+    <td class="mono">${esc((run.parent || {}).version || '')}</td>
+    <td>${data}</td>${metrics}
+    <td>${verdict}${run.reason ? `<br><span class="muted small">${esc(run.reason)}</span>` : ''}</td>
+    <td>${activateButton(run.version, (info.active || {}).version, run.decision === 'accepted')}</td></tr>`;
+}
+
+function runHeadline(run) {
+  if (run.decision === 'accepted') {
+    return `${run.version} 重训通过验收门${run.activated ? '，已生效：从现在起由它打分' : '，等待负责人切换'}。`;
+  }
+  if (run.decision === 'rejected') return `${run.version} 重训未通过验收门，当前版本不变：${run.reason || ''}`;
+  if (run.decision === 'failed') return `${run.version} 重训失败，当前版本不变：${run.reason || ''}`;
+  return `${run.version} 的重训中断了，当前版本不变。`;
+}
+
+async function startRetrain() {
+  showError('');
+  const button = element('btn-retrain-start');
+  button.disabled = true;
+  button.textContent = '正在启动…';
+  try {
+    const result = await api('/api/lab/retrain/start', {});
+    await loadModels();
+    showNotice(`已开始重训 ${result.started.version}：训练 ${result.started.train} 条，留出 ${
+      result.started.heldout} 条作验证。通过验收门它才会生效。`);
+  } catch (error) {
+    report(error);
+    renderModels();
+  }
+}
+
+async function saveRetrainSettings() {
+  showError('');
+  try {
+    await api('/api/lab/retrain/settings', {
+      mode: element('rt-mode').value,
+      min_total: Number(element('rt-total').value),
+      min_new: Number(element('rt-new').value),
+    });
+    await loadModels();
+    showNotice('重训的启动条件已保存并留痕。验收门不随设置改变。');
+  } catch (error) { report(error); }
+}
+
+// Switching versions takes a second click, so a slip cannot hand scoring to another model.
+async function activateVersion(button) {
+  showError('');
+  const version = button.dataset.activate;
+  if (button.dataset.confirm !== '1') {
+    button.dataset.confirm = '1';
+    button.textContent = `再点一次，确认切换到 ${version}`;
+    return;
+  }
+  button.disabled = true;
+  try {
+    await api('/api/lab/model-activate', { version, note: '在「模型」页签上手动切换' });
+    await loadModels();
+    showNotice(`工作模型已切换到 ${version}：从现在起入库的记录由它打分。`);
+  } catch (error) {
+    report(error);
+  }
+}
+
+function activateButton(version, active, allowed) {
+  if (state.role !== 'owner' || !allowed || version === active) return '';
+  return `<button class="ghost small" data-activate="${esc(version)}">切换到 ${esc(version)}</button>`;
+}
+
+function activeCard() {
+  const info = state.models;
+  const active = info.active;
+  return active ? `
+    <div class="panel" style="margin-bottom:14px">
+      <h2 style="margin-bottom:8px">当前生效的工作模型 <span class="pill ok">${esc(active.version)}</span></h2>
+      <div class="facts">
+        <div class="fact"><span class="k">版本</span><span class="v">${esc(active.label)}</span></div>
+        <div class="fact"><span class="k">生效时间</span><span class="v" style="font-size:14px">${esc(when(active.since))}</span>
+          ${active.implicit ? '<span class="s small muted">从未激活过别的版本，一直使用冻结的先验</span>' : ''}</div>
+        <div class="fact"><span class="k">文件</span><span class="v mono" style="font-size:12.5px">${esc(active.path)}</span></div>
+        <div class="fact"><span class="k">SHA256</span><span class="v mono" style="font-size:12.5px">${esc(shortHash(active.sha256))}</span></div>
+        <div class="fact"><span class="k">离线验证误差</span><span class="v">${
+          active.reference ? `RMSE ${fmt(active.reference.rmse_log10, 3)} <small>n = ${active.reference.n}</small>` : '—'}</span>
+          ${active.reference ? `<span class="s small muted">${esc(active.reference.note)}</span>` : ''}</div>
+        <div class="fact"><span class="k">等待打分</span><span class="v">${info.waiting} <small>条</small></span>
+          ${info.ineligible ? `<span class="s small muted">另有 ${info.ineligible} 条有标签但未过门槛</span>` : ''}</div>
+      </div>
+      ${active.note ? `<p class="note">${esc(active.note)}</p>` : ''}
+    </div>` : `<div class="banner">
+      <div><b>当前没有可运行的工作模型</b><br><span class="muted">${esc(info.error || '')}</span><br>
+        记录照常入库，只是不打分；模型恢复后可以补打分。</div>
+      ${info.waiting ? '<div class="banner-actions"><button class="primary" id="btn-models-catch-up">补打分</button></div>' : ''}
+    </div>`;
+}
+
+function lineagePanel() {
+  const info = state.models;
+  const byVersion = {};
+  for (const row of ((state.ledger && state.ledger.groups) || {}).version || []) byVersion[row.key] = row;
+  const active = (info.active || {}).version;
+  const accepted = new Set((state.retrain && state.retrain.runs || [])
+    .filter((run) => run.decision === 'accepted').map((run) => run.version));
+  const rows = (info.history || []).map((item) => {
+    const stats = byVersion[item.version];
+    return `<tr><td class="mono">${esc(item.version)}</td><td>${esc(item.label)}</td><td>${esc(item.note || '')}</td>
+      <td>${esc(when(item.since))}</td><td class="num">${item.scored}</td>
+      <td class="num">${stats ? fmt(stats.rmse_log10, 3) : '—'}</td>
+      <td class="num">${stats ? signed(stats.bias_log10) : '—'}</td><td class="num">${coverageText(stats)}</td>
+      <td class="num">${item.reference ? fmt(item.reference.rmse_log10, 3) : '—'}</td>
+      <td>${item.replaced ? '<span class="pill dim">已被替换</span>' : '<span class="pill ok">当前</span>'}</td>
+      <td>${activateButton(item.version, active, item.version === 'v0' || accepted.has(item.version))}</td></tr>`;
+  }).join('');
+  return `<div class="panel">
+    <h2>版本线</h2>
+    <p class="note">v0 是冻结的先验，只读引用，不参与任何重训。之后每次重训产生一个新版本：通过验收门即自动生效，
+      负责人也可以切换版本或退回先验，每一次切换都留痕。
+      每条记录只在入库时由当时生效的版本打一次分，所以一个版本的名下误差就是它生效以来在新数据上的误差（前瞻误差），
+      不是它在训练集上的误差。「离线验证」是该版本在公开验证分区上的误差，只作参照。</p>
+    <table><thead><tr><th>版本</th><th>名称</th><th>说明</th><th>生效时间</th><th>打分条数</th>
+      <th>前瞻 RMSE</th><th>平均偏差</th><th>95% 覆盖率</th><th>离线验证 RMSE</th><th>状态</th><th></th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="11" class="muted">还没有任何版本打过分。</td></tr>'}</tbody></table>
+    <p class="note">工作模型的误差是工程反馈，用于决定何时重训；它不进入任何受冻结协议约束的结论。</p>
+  </div>`;
+}
+
+// ---------- start ----------
+(async function init() {
+  element('tabs').addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-id]');
+    if (!button) return;
+    const id = button.dataset.id;
+    if (id === 'records' && !state.records.length) loadRecords().catch(report);
+    if (id === 'ledger' && !state.ledgerLoaded) loadLedger().catch(report);
+    // the model tab always reloads: a run may have started or ended while it was closed
+    if (id === 'models') loadModels().catch(report);
+    showTab(id);
+  });
+  // "补打分" sits in several places; every copy does the same thing
+  document.querySelector('main').addEventListener('click', (event) => {
+    if (!event.target.closest('[data-catch-up]')) return;
+    catchUp().then(() => {
+      if (!element('sec-ledger').hidden) return loadLedger();
+    }).catch(report);
+  });
+  element('models-body').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-activate]');
+    if (button) activateVersion(button);
+  });
+  element('f-campaign').addEventListener('change', (event) => {
+    state.campaignId = event.target.value;
+    renderCampaignInfo();
+  });
+  element('f-level').addEventListener('change', (event) => {
+    state.mode = event.target.value;
+    renderHelp();
+  });
+  element('f-files').addEventListener('change', onFilesChosen);
+  element('btn-preview').addEventListener('click', runPreview);
+  element('nc-program').addEventListener('change', syncNewCampaignLane);
+  element('btn-new-campaign').addEventListener('click', createCampaign);
+  element('feedback-body').addEventListener('click', onFeedbackClick);
+  element('btn-refresh-records').addEventListener('click', () => loadRecords().catch(report));
+  wire('btn-homology', runHomology);
+  // the server answers with a download; the campaign filter, when one is set, scopes it
+  wire('btn-export', () => {
+    const campaign = state.filters.campaign_id;
+    location.href = `/api/lab/export${campaign ? `?campaign_id=${encodeURIComponent(campaign)}` : ''}`;
+  });
+  element('link-logout').addEventListener('click', async (event) => {
+    // the link is the no-script fallback; with script the session is ended first
+    event.preventDefault();
+    try { await api('/api/auth/logout', {}); } catch (error) { /* the cookie is expired server-side anyway */ }
+    location.href = '/login';
+  });
+  for (const [id, key] of Object.entries(FILTER_KEYS)) {
+    element(id).addEventListener('change', (event) => {
+      state.filters[key] = event.target.value;
+      loadRecords().catch(report);
+    });
+  }
+  element('records-table').addEventListener('click', (event) => {
+    const row = event.target.closest('tr[data-record]');
+    if (!row) return;
+    state.selected = row.dataset.record;
+    renderRecords();
+    renderDetail(state.records.find((view) => view.record_id === state.selected) || null);
+  });
+
+  try {
+    const role = await api('/api/auth/role');
+    state.role = role.role;
+    state.lan = role.lan === true;
+    state.meta = await api('/api/lab/meta');
+    element('link-workbench').hidden = role.role !== 'owner';
+    // a session only exists on a LAN-bound server, so only there is there something to end
+    element('link-logout').hidden = !state.lan;
+    renderFilterOptions();
+    await reloadCampaigns();
+    renderNewCampaign();
+    renderHelp();
+    renderFileList();
+    const integrity = await refreshStoreInfo();
+    if (!integrity.ok) showError(`完整性检查发现问题：${(integrity.issues || []).join('；')}`);
+  } catch (error) {
+    report(error);
+  }
+})();
+</script>
+</body>
+</html>

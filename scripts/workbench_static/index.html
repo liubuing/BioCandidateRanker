@@ -86,6 +86,7 @@ pre.out { background: #10141b; color: #d6e2f2; border-radius: 8px; padding: 14px
   <h1 data-i18n="title"></h1>
   <span class="meta" id="health"></span>
   <span class="spacer"></span>
+  <a href="/lab" data-i18n="labLink"></a>
   <a href="/dashboard" target="_blank" data-i18n="dashboardLink"></a>
   <button id="lang-btn" title="切换语言"></button>
 </header>
@@ -218,6 +219,7 @@ const I18N = {
   zh: {
     title: 'BioCandidateRanker 工作台',
     dashboardLink: '就绪度面板 ↗',
+    labLink: '实验数据录入',
     tab_predict: '预测', tab_batch: '批量', tab_models: '模型',
     tab_fba: '代谢通量', tab_governance: '治理',
     fbaTitle: '基因组尺度代谢通量（FBA）',
@@ -299,6 +301,7 @@ const I18N = {
   en: {
     title: 'BioCandidateRanker Workbench',
     dashboardLink: 'Readiness dashboard ↗',
+    labLink: 'Lab intake',
     tab_predict: 'Predict', tab_batch: 'Batch', tab_models: 'Models',
     tab_fba: 'Metabolic flux', tab_governance: 'Governance',
     fbaTitle: 'Genome-scale metabolic flux (FBA)',
@@ -411,6 +414,8 @@ function showError(msg) {
 async function api(path, body) {
   const response = await fetch(path, body === undefined
     ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  // On a LAN-bound server the session may have expired or the server restarted.
+  if (response.status === 401) { location.href = '/login'; throw new Error('login required'); }
   const payload = await response.json();
   if (!response.ok) throw new Error(payload.error || response.statusText);
   return payload;
